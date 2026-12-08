@@ -4,7 +4,8 @@ import { sendBookingConfirmation, formatEmailDate, formatEmailTime } from '@/lib
 import { buildGCalUrlFromISO } from '@/lib/gcal'
 import { sendTelegramMessage, tplNewBooking, tplReminderClient as tgTplConfirmClient } from '@/lib/telegram'
 import { sendViberMessage, tplNewBooking as viberTplNewBooking } from '@/lib/viber'
-import { sendWhatsAppMessage, tplBookingConfirmation as waTplBookingConfirmation } from '@/lib/whatsapp'
+import { sendWhatsAppMessage } from '@/lib/whatsapp'
+import { waConfirmation, waLang, waOwnerNewBooking } from '@/lib/wa-messages'
 
 // Telegram confirmation template for client
 function tplConfirmClient(opts: {
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
 
     const { data: appt, error: apptErr } = await supabase
       .from('appointments')
-      .select('id, starts_at, business_id, source, services(name, duration_min), employees(name), clients(name, email, whatsapp_number, telegram_id, viber_user_id)')
+      .select('id, starts_at, business_id, source, services(name, duration_min), employees(name), clients(name, email, phone, whatsapp_number, telegram_id, viber_user_id)')
       .eq('id', appointmentId)
       .single()
 
@@ -86,6 +87,7 @@ export async function POST(req: NextRequest) {
     const client = appt.clients as unknown as {
       name: string
       email: string | null
+      phone: string | null
       whatsapp_number: string | null
       telegram_id: string | null
       viber_user_id: string | null
@@ -95,7 +97,7 @@ export async function POST(req: NextRequest) {
 
     const { data: biz } = await supabase
       .from('businesses')
-      .select('name, address, slug, timezone, telegram_bot_token, telegram_chat_id, viber_bot_token, viber_chat_id, meta_whatsapp_phone_number_id, meta_whatsapp_access_token')
+      .select('id, name, address, slug, timezone, currency, notification_language, owner_whatsapp, telegram_bot_token, telegram_chat_id, viber_bot_token, viber_chat_id, meta_whatsapp_phone_number_id, meta_whatsapp_access_token')
       .eq('id', appt.business_id)
       .single()
 
@@ -167,24 +169,42 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // ── WhatsApp → клиенту ──────────────────────────────────────────────────
-    const waCredentials = biz?.meta_whatsapp_phone_number_id && biz?.meta_whatsapp_access_token
-      ? { phoneNumberId: biz.meta_whatsapp_phone_number_id, accessToken: biz.meta_whatsapp_access_token }
-      : undefined
-    if (client?.whatsapp_number) {
-      await sendWhatsAppMessage(
-        client.whatsapp_number,
-        waTplBookingConfirmation({
+    // ── WhatsApp (fork Duollab: the business's own number via WAHA) ─────────
+    // Clients who book on the public page only leave `phone`; in Brazil that is
+    // their WhatsApp, so it's the fallback when whatsapp_number is empty.
+    const lang = waLang(biz?.notification_language)
+    const clientWa = client?.whatsapp_number || client?.phone
+    if (biz && client && clientWa) {
+      const { data: waSent } = await supabase
+        .from('notification_log').select('id')
+        .eq('ref_id', appt.id).eq('type', 'confirm').eq('channel', 'whatsapp')
+        .maybeSingle()
+      if (!waSent) {
+        const r = await sendWhatsAppMessage(biz, clientWa, waConfirmation(lang, {
           clientName: client.name,
           serviceName: service?.name ?? '—',
-          date,
-          time,
-          businessName: biz?.name ?? '',
+          businessName: biz.name,
+          startsAt: appt.starts_at,
+          timezone: tz,
           employeeName: employee?.name,
-          address: biz?.address ?? undefined,
-        }),
-        waCredentials
-      )
+          address: biz.address,
+        }))
+        if (r.ok) {
+          await supabase.from('notification_log').insert({ business_id: appt.business_id, ref_id: appt.id, type: 'confirm', channel: 'whatsapp' })
+        }
+      }
+    }
+
+    // ── WhatsApp → owner (new booking alert) ────────────────────────────────
+    if (biz?.owner_whatsapp) {
+      await sendWhatsAppMessage(biz, biz.owner_whatsapp, waOwnerNewBooking(lang, {
+        clientName: client?.name ?? '—',
+        clientPhone: clientWa ?? null,
+        serviceName: service?.name ?? '—',
+        startsAt: appt.starts_at,
+        timezone: tz,
+        employeeName: employee?.name,
+      }))
     }
 
     // ── Email → клиенту ─────────────────────────────────────────────────────

@@ -745,8 +745,8 @@
       },
       "ownerWhatsapp": {
         "label": "Tu número de WhatsApp (para alertas)",
-        "description": "Ingresa tu número personal de WhatsApp para recibir alertas de stock bajo y otras notificaciones. Formato: +521234567890",
-        "placeholder": "+521234567890"
+        "description": "Tu WhatsApp personal, para recibir avisos de nuevas reservas y de stock bajo. Incluye el código de país, p. ej. +5511999999999.",
+        "placeholder": "+5511999999999"
       },
       "save": "Guardar",
       "saving": "Guardando…",
@@ -775,6 +775,37 @@
         "birthday": "Nombre de plantilla de cumpleaños",
         "birthdayPlaceholder": "ej. happy_birthday",
         "language": "Idioma de la plantilla"
+      },
+      "waha": {
+        "label": "WhatsApp",
+        "description": "Conecta el WhatsApp de tu negocio: confirmaciones, recordatorios y avisos salen de tu propio número.",
+        "connected": "Conectado",
+        "notConnected": "No conectado",
+        "connecting": "Esperando conexión",
+        "unavailable": "La conexión de WhatsApp no está disponible en este momento. Inténtalo más tarde.",
+        "qrButton": "Conectar con código QR",
+        "codeButton": "Recibir código",
+        "or": "o conecta con tu número",
+        "phoneLabel": "Número de WhatsApp del negocio (con código de área)",
+        "phonePlaceholder": "+5511999999999",
+        "qrSteps": "En el móvil, abre WhatsApp › Dispositivos vinculados › Vincular un dispositivo y apunta la cámara al código de abajo.",
+        "qrAlt": "Código QR para conectar WhatsApp",
+        "qrLoading": "Generando código QR…",
+        "codeSteps": "En el móvil, abre WhatsApp › Dispositivos vinculados › Vincular un dispositivo › Vincular con el número de teléfono y escribe este código:",
+        "cancel": "Cancelar",
+        "expired": "Se acabó el tiempo para conectar. Genera un código nuevo.",
+        "retry": "Generar de nuevo",
+        "number": "Número conectado: {phone}",
+        "test": "Enviar mensaje de prueba",
+        "testSent": "Mensaje de prueba enviado a {phone}.",
+        "disconnect": "Desconectar",
+        "disconnectConfirm": "¿Desconectar WhatsApp? Los mensajes automáticos se detienen hasta que vuelvas a conectar.",
+        "errors": {
+          "notConnected": "WhatsApp no está conectado.",
+          "noWhatsapp": "Este número no tiene WhatsApp.",
+          "badPhone": "Revisa el número: incluye el código de país y de área.",
+          "generic": "No se pudo contactar con WhatsApp ahora. Inténtalo de nuevo en un momento."
+        }
       }
     },
     "modules": {

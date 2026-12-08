@@ -745,8 +745,8 @@
       },
       "ownerWhatsapp": {
         "label": "Il tuo numero WhatsApp (per gli avvisi)",
-        "description": "Inserisci il tuo numero WhatsApp personale per ricevere avvisi sulle scorte in esaurimento e altre notifiche per il proprietario. Formato: +393001234567",
-        "placeholder": "+393001234567"
+        "description": "Il tuo WhatsApp personale, per ricevere avvisi di nuove prenotazioni e scorte basse. Includi il prefisso internazionale, es. +5511999999999.",
+        "placeholder": "+5511999999999"
       },
       "save": "Salva",
       "saving": "Salvataggio in corso…",
@@ -775,6 +775,37 @@
         "birthday": "Nome del modello di compleanno",
         "birthdayPlaceholder": "es. happy_birthday",
         "language": "Lingua del modello"
+      },
+      "waha": {
+        "label": "WhatsApp",
+        "description": "Collega il WhatsApp della tua attività: conferme, promemoria e avvisi partono dal tuo numero.",
+        "connected": "Collegato",
+        "notConnected": "Non collegato",
+        "connecting": "In attesa di collegamento",
+        "unavailable": "Il collegamento WhatsApp non è disponibile al momento. Riprova più tardi.",
+        "qrButton": "Collega con codice QR",
+        "codeButton": "Ricevi codice",
+        "or": "oppure collega con il numero",
+        "phoneLabel": "Numero WhatsApp dell'attività (con prefisso)",
+        "phonePlaceholder": "+5511999999999",
+        "qrSteps": "Sul telefono, apri WhatsApp › Dispositivi collegati › Collega un dispositivo e inquadra il codice qui sotto.",
+        "qrAlt": "Codice QR per collegare WhatsApp",
+        "qrLoading": "Generazione del codice QR…",
+        "codeSteps": "Sul telefono, apri WhatsApp › Dispositivi collegati › Collega un dispositivo › Collega con il numero di telefono e digita questo codice:",
+        "cancel": "Annulla",
+        "expired": "Il tempo per collegarsi è scaduto. Genera un nuovo codice.",
+        "retry": "Genera di nuovo",
+        "number": "Numero collegato: {phone}",
+        "test": "Invia messaggio di prova",
+        "testSent": "Messaggio di prova inviato a {phone}.",
+        "disconnect": "Scollega",
+        "disconnectConfirm": "Scollegare WhatsApp? I messaggi automatici si fermano finché non ti ricolleghi.",
+        "errors": {
+          "notConnected": "WhatsApp non è collegato.",
+          "noWhatsapp": "Questo numero non ha WhatsApp.",
+          "badPhone": "Controlla il numero: includi prefisso internazionale e locale.",
+          "generic": "Impossibile contattare WhatsApp ora. Riprova tra poco."
+        }
       }
     },
     "modules": {

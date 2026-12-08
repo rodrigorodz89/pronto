@@ -4,7 +4,8 @@ import { createClient as createServerClient } from '@/lib/supabase/server'
 import { sendLowStockAlert } from '@/lib/email'
 import { sendTelegramMessage, tplLowStock } from '@/lib/telegram'
 import { sendViberMessage, tplLowStock as viberTplLowStock } from '@/lib/viber'
-import { sendWhatsAppMessage, tplLowStock as waTplLowStock } from '@/lib/whatsapp'
+import { sendWhatsAppMessage } from '@/lib/whatsapp'
+import { waLang, waLowStock } from '@/lib/wa-messages'
 
 export async function POST(req: NextRequest) {
   // Verify the caller is an authenticated user who owns the business for this item.
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
     // FIX: include owner_id so we can fall back to auth email when businesses.email is null
     const { data: biz } = await supabase
       .from('businesses')
-      .select('owner_id, name, email, telegram_bot_token, telegram_chat_id, viber_bot_token, viber_chat_id, owner_whatsapp')
+      .select('id, currency, notification_language, owner_id, name, email, telegram_bot_token, telegram_chat_id, viber_bot_token, viber_chat_id, owner_whatsapp')
       .eq('id', item.business_id)
       .single()
 
@@ -92,8 +93,9 @@ export async function POST(req: NextRequest) {
     // ── WhatsApp → владельцу ─────────────────────────────────────────────────
     if (biz?.owner_whatsapp) {
       await sendWhatsAppMessage(
+        biz,
         biz.owner_whatsapp,
-        waTplLowStock({
+        waLowStock(waLang(biz.notification_language), {
           itemName: item.name,
           quantity: item.quantity,
           unit: item.unit,

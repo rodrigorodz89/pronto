@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Plus, Pencil, Trash2, Check, Loader2, CheckCircle2, AlertCircle, Users, Eye, EyeOff } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { MODULES, ModuleKey } from '@/lib/modules'
+import { WhatsAppConnect } from './whatsapp-connect'
 
 const clean = (s: string, max = 500) => s?.trim().slice(0, max) ?? ''
 
@@ -76,8 +77,6 @@ export function SettingsTabs({ business: initial, services: initServices, employ
   const [viberLink, setViberLink] = useState<OwnerLink | null>(null)
   const [linkError, setLinkError] = useState<{ telegram: string; viber: string }>({ telegram: '', viber: '' })
   const linkTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({})
-  const [waStatus, setWaStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
-  const [waMsg, setWaMsg] = useState('')
   const [biz, setBiz] = useState(initial)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -342,23 +341,6 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     }
     setEmpForm({}); setEditingEmp(null)
     router.refresh()
-  }
-
-  async function connectWhatsApp() {
-    setWaStatus('loading')
-    setWaMsg('')
-    const { error } = await supabase.from('businesses').update({
-      meta_whatsapp_phone_number_id: biz.meta_whatsapp_phone_number_id,
-      meta_whatsapp_access_token: biz.meta_whatsapp_access_token,
-    }).eq('id', biz.id)
-    if (error) {
-      setWaStatus('error')
-      setWaMsg(error.message)
-    } else {
-      setWaStatus('ok')
-      setWaMsg('WhatsApp credentials saved successfully.')
-      router.refresh()
-    }
   }
 
   async function requestOwnerLink(ch: 'telegram' | 'viber') {
@@ -1178,108 +1160,19 @@ export function SettingsTabs({ business: initial, services: initServices, employ
 
             <hr className="border-gray-100" />
 
-            {/* WhatsApp */}
+            {/* WhatsApp — the barbershop's own number (fork Duollab; replaces the Meta Cloud API form) */}
+            <WhatsAppConnect />
+
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm font-medium text-gray-900">{t('notifications.whatsapp.label')}</span>
-                {biz.meta_whatsapp_phone_number_id && biz.meta_whatsapp_access_token
-                  ? <Badge variant="success"><CheckCircle2 className="w-3 h-3 mr-1" />{t('notifications.whatsapp.connected')}</Badge>
-                  : <Badge variant="secondary">{t('notifications.whatsapp.notSet')}</Badge>}
-              </div>
-              <p className="text-xs text-gray-500 mb-3">{t('notifications.whatsapp.description')}</p>
-              <ol className="text-xs text-gray-500 space-y-1 mb-3 list-decimal list-inside">
-                <li dangerouslySetInnerHTML={{ __html: t.raw('notifications.whatsapp.step1') }} />
-                <li dangerouslySetInnerHTML={{ __html: t.raw('notifications.whatsapp.step2') }} />
-                <li dangerouslySetInnerHTML={{ __html: (t.raw('notifications.whatsapp.step3') as string).replace('{saveButton}', `<strong>${t('notifications.whatsapp.saveButton')}</strong>`) }} />
-                <li>{t('notifications.whatsapp.step4')}</li>
-              </ol>
-              <div className="space-y-2 mb-2">
-                <input
-                  type="text"
-                  autoComplete="off"
-                  value={biz.meta_whatsapp_phone_number_id ?? ''}
-                  onChange={(e) => setBiz((b) => ({ ...b, meta_whatsapp_phone_number_id: e.target.value || null }))}
-                  placeholder={t('notifications.whatsapp.phoneNumberIdPlaceholder')}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <input
-                  type="password"
-                  autoComplete="new-password"
-                  value={biz.meta_whatsapp_access_token ?? ''}
-                  onChange={(e) => setBiz((b) => ({ ...b, meta_whatsapp_access_token: e.target.value || null }))}
-                  placeholder={t('notifications.whatsapp.accessTokenPlaceholder')}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-              <Button
-                onClick={connectWhatsApp}
-                disabled={waStatus === 'loading' || !biz.meta_whatsapp_phone_number_id || !biz.meta_whatsapp_access_token}
-                variant="outline"
-              >
-                {waStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : t('notifications.whatsapp.saveButton')}
-              </Button>
-              {waStatus === 'ok' && (
-                <div className="mt-2 flex items-start gap-2 text-xs text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" />{waMsg}
-                </div>
-              )}
-              {waStatus === 'error' && (
-                <div className="mt-2 flex items-start gap-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                  <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{waMsg}
-                </div>
-              )}
-            </div>
-
-            {!!(biz.meta_whatsapp_phone_number_id && biz.meta_whatsapp_access_token) && (
-              <div>
-                <label className="text-xs font-medium text-gray-500">{t('notifications.ownerWhatsapp.label')}</label>
-                <p className="text-xs text-gray-400 mb-2">{t('notifications.ownerWhatsapp.description')}</p>
-                <input
-                  type="tel"
-                  value={biz.owner_whatsapp ?? ''}
-                  onChange={(e) => setBiz((b) => ({ ...b, owner_whatsapp: e.target.value || null }))}
-                  placeholder={t('notifications.ownerWhatsapp.placeholder')}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-            )}
-
-            <hr className="border-gray-100" />
-
-            {/* WhatsApp Templates */}
-            <div>
-              <h3 className="text-sm font-medium text-gray-900 mb-1">{t('notifications.waTemplates.heading')}</h3>
-              <p className="text-xs text-gray-500 mb-3">{t('notifications.waTemplates.description')}</p>
-              <div className="space-y-3">
-                {([
-                  { field: 'wa_template_confirmation' as const, label: t('notifications.waTemplates.confirmation'), placeholder: t('notifications.waTemplates.confirmationPlaceholder') },
-                  { field: 'wa_template_reminder' as const, label: t('notifications.waTemplates.reminder'), placeholder: t('notifications.waTemplates.reminderPlaceholder') },
-                  { field: 'wa_template_thankyou' as const, label: t('notifications.waTemplates.thankyou'), placeholder: t('notifications.waTemplates.thankyouPlaceholder') },
-                  { field: 'wa_template_reactivation' as const, label: t('notifications.waTemplates.reengagement'), placeholder: t('notifications.waTemplates.reengagementPlaceholder') },
-                  { field: 'wa_template_birthday' as const, label: t('notifications.waTemplates.birthday'), placeholder: t('notifications.waTemplates.birthdayPlaceholder') },
-                ]).map(({ field, label, placeholder }) => (
-                  <div key={field}>
-                    <label className="text-xs font-medium text-gray-500">{label}</label>
-                    <input
-                      type="text"
-                      value={(biz[field] as string) ?? ''}
-                      onChange={(e) => setBiz((b) => ({ ...b, [field]: e.target.value || null }))}
-                      placeholder={placeholder}
-                      className="w-full mt-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                ))}
-                <div>
-                  <label className="text-xs font-medium text-gray-500">{t('notifications.waTemplates.language')}</label>
-                  <input
-                    type="text"
-                    value={biz.wa_template_language ?? ''}
-                    onChange={(e) => setBiz((b) => ({ ...b, wa_template_language: e.target.value || null }))}
-                    placeholder="en"
-                    className="w-full mt-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-              </div>
+              <label className="text-xs font-medium text-gray-500">{t('notifications.ownerWhatsapp.label')}</label>
+              <p className="text-xs text-gray-400 mb-2">{t('notifications.ownerWhatsapp.description')}</p>
+              <input
+                type="tel"
+                value={biz.owner_whatsapp ?? ''}
+                onChange={(e) => setBiz((b) => ({ ...b, owner_whatsapp: e.target.value || null }))}
+                placeholder={t('notifications.ownerWhatsapp.placeholder')}
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
             </div>
 
             <Button onClick={saveBusiness} disabled={saving}>

@@ -745,8 +745,8 @@
       },
       "ownerWhatsapp": {
         "label": "Seu número do WhatsApp (para alertas)",
-        "description": "Digite seu número pessoal do WhatsApp para receber alertas de estoque baixo e outras notificações. Formato: +5511999999999",
-        "placeholder": "+5511999999999"
+        "description": "Seu WhatsApp pessoal, para receber aviso de novo agendamento e de estoque baixo. Pode digitar com DDD, como (11) 99999-8888.",
+        "placeholder": "(11) 99999-8888"
       },
       "save": "Salvar",
       "saving": "Salvando…",
@@ -775,6 +775,37 @@
         "birthday": "Nome do template de aniversário",
         "birthdayPlaceholder": "ex. happy_birthday",
         "language": "Idioma do template"
+      },
+      "waha": {
+        "label": "WhatsApp",
+        "description": "Conecte o WhatsApp da barbearia: confirmações, lembretes e avisos saem do seu próprio número.",
+        "connected": "Conectado",
+        "notConnected": "Não conectado",
+        "connecting": "Aguardando conexão",
+        "unavailable": "A conexão de WhatsApp não está disponível no momento. Tente mais tarde.",
+        "qrButton": "Conectar com QR code",
+        "codeButton": "Receber código",
+        "or": "ou conecte pelo número",
+        "phoneLabel": "Número do WhatsApp da barbearia (com DDD)",
+        "phonePlaceholder": "(11) 99999-8888",
+        "qrSteps": "No celular, abra o WhatsApp › Dispositivos conectados › Conectar dispositivo e aponte a câmera para o código abaixo.",
+        "qrAlt": "QR code para conectar o WhatsApp",
+        "qrLoading": "Gerando QR code…",
+        "codeSteps": "No celular, abra o WhatsApp › Dispositivos conectados › Conectar dispositivo › Conectar com número de telefone e digite este código:",
+        "cancel": "Cancelar",
+        "expired": "O tempo para conectar acabou. Gere um novo código.",
+        "retry": "Gerar de novo",
+        "number": "Número conectado: {phone}",
+        "test": "Enviar mensagem de teste",
+        "testSent": "Mensagem de teste enviada para {phone}.",
+        "disconnect": "Desconectar",
+        "disconnectConfirm": "Desconectar o WhatsApp? As mensagens automáticas param até você conectar de novo.",
+        "errors": {
+          "notConnected": "O WhatsApp não está conectado.",
+          "noWhatsapp": "Esse número não tem WhatsApp.",
+          "badPhone": "Confira o número: digite o DDD e o número.",
+          "generic": "Não foi possível falar com o WhatsApp agora. Tente de novo em instantes."
+        }
       }
     },
     "modules": {

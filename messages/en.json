@@ -745,8 +745,8 @@
       },
       "ownerWhatsapp": {
         "label": "Your WhatsApp number (for alerts)",
-        "description": "Enter your personal WhatsApp number to receive low-stock alerts and other owner notifications. Format: +79001234567",
-        "placeholder": "+79001234567"
+        "description": "Your personal WhatsApp, to get new booking and low stock alerts. Include the country code, e.g. +5511999999999.",
+        "placeholder": "+5511999999999"
       },
       "save": "Save",
       "saving": "Saving…",
@@ -775,6 +775,37 @@
         "birthday": "Birthday template name",
         "birthdayPlaceholder": "e.g. happy_birthday",
         "language": "Template language"
+      },
+      "waha": {
+        "label": "WhatsApp",
+        "description": "Connect your business WhatsApp: confirmations, reminders and alerts are sent from your own number.",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "connecting": "Waiting for connection",
+        "unavailable": "WhatsApp connection is not available right now. Please try again later.",
+        "qrButton": "Connect with QR code",
+        "codeButton": "Get code",
+        "or": "or connect with your number",
+        "phoneLabel": "Business WhatsApp number (with country code)",
+        "phonePlaceholder": "+5511999999999",
+        "qrSteps": "On your phone, open WhatsApp › Linked devices › Link a device and point the camera at the code below.",
+        "qrAlt": "QR code to connect WhatsApp",
+        "qrLoading": "Generating QR code…",
+        "codeSteps": "On your phone, open WhatsApp › Linked devices › Link a device › Link with phone number instead and type this code:",
+        "cancel": "Cancel",
+        "expired": "Time to connect ran out. Generate a new code.",
+        "retry": "Generate again",
+        "number": "Connected number: {phone}",
+        "test": "Send test message",
+        "testSent": "Test message sent to {phone}.",
+        "disconnect": "Disconnect",
+        "disconnectConfirm": "Disconnect WhatsApp? Automatic messages stop until you connect again.",
+        "errors": {
+          "notConnected": "WhatsApp is not connected.",
+          "noWhatsapp": "This number has no WhatsApp.",
+          "badPhone": "Check the number: include the country and area code.",
+          "generic": "Couldn't reach WhatsApp right now. Please try again in a moment."
+        }
       }
     },
     "modules": {
