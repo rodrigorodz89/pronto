@@ -108,7 +108,7 @@ export function Sidebar({ businessName }: SidebarProps) {
         <button
           onClick={() => setOpen(true)}
           className="p-1.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
-          aria-label="Open menu"
+          aria-label={t('openMenu')}
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -151,7 +151,7 @@ export function Sidebar({ businessName }: SidebarProps) {
             className="p-1.5 rounded-lg text-white/40 hover:text-white/70 transition-colors"
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.08)' }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = '' }}
-            aria-label="Close menu"
+            aria-label={t('closeMenu')}
           >
             <X className="w-5 h-5" />
           </button>

@@ -204,7 +204,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
     try {
       const matrix = await parseFile(file)
       if (matrix.length < 2) {
-        setImportError('File appears empty or could not be parsed.')
+        setImportError(t('import.emptyFile'))
         return
       }
       const hdrs     = matrix[0].map(String)
@@ -212,7 +212,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
       const map      = detectColumns(hdrs)
 
       if (map.name === -1) {
-        setImportError('No "name" column found. Please check your file headers.')
+        setImportError(t('import.noNameColumn'))
         return
       }
 
@@ -222,9 +222,9 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
       setParsedRows(rowsToParsed(dataRows, map))
       setStep('preview')
     } catch {
-      setImportError('Failed to read file.')
+      setImportError(t('import.readFailed'))
     }
-  }, [])
+  }, [t])
 
   function handleFileInput(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]

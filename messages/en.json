@@ -187,7 +187,8 @@
       "upgradeTitle": "You're all set — ready to upgrade?",
       "upgradeSubtitle": "You started with the {plan} plan. Here's what you unlock:",
       "upgradeCtaButton": "Continue to payment →",
-      "upgradeLaterButton": "Maybe later, stay on Free"
+      "upgradeLaterButton": "Maybe later, stay on Free",
+      "dismiss": "Dismiss checklist"
     },
     "step2": {
       "heading": "Set up notifications",
@@ -296,10 +297,11 @@
     "offlineMode": "Offline mode",
     "offlineSyncAuto": "Sales will sync automatically when you reconnect.",
     "offlinePendingCount": "{count} pending",
-    "offlineSyncing": "Syncing {count} offline sales…",
-    "offlinePendingSync": "{count} offline sales pending sync",
+    "offlineSyncing": "Syncing {count} offline sale{count, plural, one {} other {s}}…",
+    "offlinePendingSync": "{count} offline sale{count, plural, one {} other {s}} pending sync",
     "offlineSyncNow": "Sync now",
     "offlineSavedReceipt": "Saved offline. Will sync when internet is restored.",
+    "saveOffline": "Save offline · {amount}",
     "durationMin": "{min} min"
   },
   "crm": {
@@ -345,9 +347,12 @@
       "result": "Import complete",
       "imported": "{count} imported",
       "skipped": "{count} skipped (duplicates or empty names)",
-      "limitReached": "Plan limit reached. Upgrade to import more products."
+      "limitReached": "Plan limit reached. Upgrade to import more products.",
+      "emptyFile": "File appears empty or could not be parsed.",
+      "readFailed": "Failed to read file.",
+      "noNameColumn": "No \"name\" column found. Please check your file headers."
     },
-    "searchPlaceholder": "Search by name, SKU or barcode...",
+    "searchPlaceholder": "Search by name or SKU…",
     "itemsTotal": "{count} items total",
     "showingOf": "Showing {filtered} of {total} items",
     "showingLowStock": "Showing {count} low stock items",
@@ -485,6 +490,12 @@
       "deleteConfirm": "Delete this appointment?",
       "deleteConfirmYes": "Delete",
       "unassigned": "Unassigned"
+    },
+    "errors": {
+      "noStaff": "No active staff available to take this booking. Add an employee in Settings, or select a specific employee.",
+      "slotTaken": "This time slot is already booked for the selected employee. Please choose a different time.",
+      "saveFailed": "Failed to save the appointment. Please try again.",
+      "assignFailed": "Failed to update employee. Please try again."
     }
   },
   "settings": {
@@ -798,6 +809,7 @@
   },
   "publicBooking": {
     "bookAnAppointment": "Book an appointment",
+    "pageTitle": "Book at {name}",
     "stepSelectService": "Select service",
     "stepChooseSpecialist": "Choose specialist",
     "stepDatetime": "Date & time",
@@ -885,14 +897,16 @@
     "previewName": "Name",
     "previewPhone": "Phone",
     "previewEmail": "Email",
+    "previewNotes": "Notes",
     "moreRows": "…and {count} more row{count, plural, one {} other {s}}",
     "back": "Back",
     "importing": "Importing…",
     "importButton": "Import {count} client{count, plural, one {} other {s}}",
     "doneTitle": "Import complete",
-    "imported": "{count} client{count, plural, one {} other {s}} imported",
+    "imported": "<b>{count}</b> client{count, plural, one {} other {s}} imported",
     "skipped": "{count} skipped (duplicates or empty names)",
     "done": "Done",
+    "platformOther": "Other",
     "platformHints": {
       "fresha": "Clients → Options (top right) → Export → CSV",
       "vagaro": "More → Reports → Customers → Action → Export Excel, then save as CSV",
@@ -900,6 +914,13 @@
       "mindbody": "Reports → Clients → Mailing Lists → Export → CSV",
       "square": "Customers → Customer Directory → Export",
       "other": "Export your client list as CSV with columns: name, phone, email"
+    },
+    "errors": {
+      "emptyFile": "File appears empty or could not be parsed.",
+      "readFailed": "Failed to read file.",
+      "importFailed": "Import failed. Please try again.",
+      "network": "Network error. Please try again.",
+      "freeLimit": "You've reached the {limit}-client limit on the Free plan. Upgrade to Starter to import unlimited clients."
     }
   },
   "datePicker": {
@@ -966,7 +987,8 @@
       "telegramShareTitle": "Share this link with the client to connect Telegram notifications",
       "telegramConnectFirst": "Connect Telegram bot in Settings first",
       "copiedLink": "✓ Copied",
-      "copyLink": "Copy link"
+      "copyLink": "Copy link",
+      "phonePlaceholder": "+1 234 567 8900"
     },
     "phoneInvalid": "Please enter a valid phone number (digits only)",
     "dateInvalid": "Please enter a valid date",
@@ -1000,7 +1022,7 @@
       "online": "Online",
       "from": "From",
       "to": "To",
-      "clientPlaceholder": "Client or item name...",
+      "clientPlaceholder": "Client name…",
       "apply": "Apply",
       "clear": "Clear"
     },
@@ -1034,6 +1056,7 @@
     "cancelButton": "Cancel",
     "deleteButton": "Delete item",
     "deleteConfirm": "Delete this inventory item?",
+    "lowStock": "Low stock",
     "fields": {
       "name": "Name",
       "sku": "SKU",
@@ -1154,7 +1177,9 @@
       "tagsPlaceholder": "vip, regular…"
     },
     "submitButton": "Add client",
-    "cancelButton": "Cancel"
+    "cancelButton": "Cancel",
+    "phoneInvalid": "Please enter a valid phone number (digits only)",
+    "dateInvalid": "Please enter a valid date"
   },
   "analytics": {
     "title": "Analytics",

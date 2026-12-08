@@ -56,18 +56,18 @@ const statusColors: Record<string, string> = {
   no_show: 'bg-gray-100 text-gray-500',
 }
 
-function validatePhone(phone: string): string | null {
+function validatePhone(phone: string, invalidMsg: string): string | null {
   if (!phone) return null
-  if (!/^[\d\s+\-()]+$/.test(phone)) return 'Please enter a valid phone number (digits only)'
+  if (!/^[\d\s+\-()]+$/.test(phone)) return invalidMsg
   const digits = phone.replace(/\D/g, '')
-  if (digits.length < 7 || digits.length > 15) return 'Please enter a valid phone number (digits only)'
+  if (digits.length < 7 || digits.length > 15) return invalidMsg
   return null
 }
 
-function validateBirthday(birthday: string): string | null {
+function validateBirthday(birthday: string, invalidMsg: string): string | null {
   if (!birthday) return null
   const d = new Date(birthday + 'T00:00:00')
-  if (isNaN(d.getTime()) || d.getFullYear() < 1900 || d > new Date()) return 'Please enter a valid date'
+  if (isNaN(d.getTime()) || d.getFullYear() < 1900 || d > new Date()) return invalidMsg
   return null
 }
 
@@ -104,8 +104,8 @@ export function ClientDetailView({ client: initial, appointments, currency, time
   }
 
   async function save() {
-    const phoneErr = validatePhone(form.phone)
-    const bdErr = validateBirthday(form.birthday)
+    const phoneErr = validatePhone(form.phone, t('phoneInvalid'))
+    const bdErr = validateBirthday(form.birthday, t('dateInvalid'))
     if (phoneErr || bdErr) {
       setEditErrors({ phone: phoneErr ?? undefined, birthday: bdErr ?? undefined })
       return
@@ -208,7 +208,7 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                     value={form.phone}
                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                     onBlur={() => {
-                      const e = validatePhone(form.phone)
+                      const e = validatePhone(form.phone, t('phoneInvalid'))
                       setEditErrors((prev) => ({ ...prev, phone: e ?? undefined }))
                     }}
                     className={`w-full mt-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${editErrors.phone ? 'border-red-400' : 'border-gray-200'}`}
@@ -230,7 +230,7 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                     className="mt-1"
                     onBlur={(e) => {
                       if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-                        const err = validateBirthday(form.birthday)
+                        const err = validateBirthday(form.birthday, t('dateInvalid'))
                         setEditErrors((prev) => ({ ...prev, birthday: err ?? undefined }))
                       }
                     }}
@@ -251,7 +251,7 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                     type="tel"
                     value={form.whatsapp_number}
                     onChange={(e) => setForm((f) => ({ ...f, whatsapp_number: e.target.value }))}
-                    placeholder="+79001234567"
+                    placeholder={t('fields.phonePlaceholder')}
                     className="w-full mt-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
@@ -290,10 +290,10 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                             type="button"
                             onClick={copyTelegramLink}
                             disabled={!telegramInviteLink}
-                            title={telegramInviteLink ? 'Share this link with the client to connect Telegram notifications' : 'Connect Telegram bot in Settings first'}
+                            title={telegramInviteLink ? t('fields.telegramShareTitle') : t('fields.telegramConnectFirst')}
                             className="text-xs px-2 py-0.5 rounded border border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                           >
-                            {copied ? '✓ Copied' : 'Copy link'}
+                            {copied ? t('fields.copiedLink') : t('fields.copyLink')}
                           </button>
                         </div>
                       )}
@@ -356,10 +356,10 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                             type="button"
                             onClick={copyTelegramLink}
                             disabled={!telegramInviteLink}
-                            title={telegramInviteLink ? 'Share this link with the client to connect Telegram notifications' : 'Connect Telegram bot in Settings first'}
+                            title={telegramInviteLink ? t('fields.telegramShareTitle') : t('fields.telegramConnectFirst')}
                             className="text-xs px-2 py-0.5 rounded border border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                           >
-                            {copied ? '✓ Copied' : 'Copy link'}
+                            {copied ? t('fields.copiedLink') : t('fields.copyLink')}
                           </button>
                         </div>
                       )}

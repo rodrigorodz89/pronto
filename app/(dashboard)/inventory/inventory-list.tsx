@@ -48,7 +48,7 @@ export function InventoryList({ items, currency, initialFilter }: Props) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name or SKU…"
+          placeholder={t('searchPlaceholder')}
           className="w-full max-w-sm pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         />
       </div>

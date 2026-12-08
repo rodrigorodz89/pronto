@@ -207,7 +207,7 @@ export function OnboardingChecklist({ businessId, enabledModules }: Props) {
       <button
         onClick={dismiss}
         className="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-xl leading-none"
-        aria-label="Dismiss checklist"
+        aria-label={t('dismiss')}
       >
         ×
       </button>

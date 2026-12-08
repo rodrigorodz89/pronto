@@ -187,7 +187,8 @@
       "upgradeTitle": "¡Todo listo! ¿Quieres mejorar tu plan?",
       "upgradeSubtitle": "Empezaste con el plan {plan}. Esto es lo que desbloqueas:",
       "upgradeCtaButton": "Continuar al pago →",
-      "upgradeLaterButton": "Quizás después, seguir en el plan Gratis"
+      "upgradeLaterButton": "Quizás después, seguir en el plan Gratis",
+      "dismiss": "Descartar lista de primeros pasos"
     },
     "step2": {
       "heading": "Configura las notificaciones",
@@ -296,10 +297,11 @@
     "offlineMode": "Modo sin conexión",
     "offlineSyncAuto": "Las ventas se sincronizarán automáticamente cuando vuelva la conexión.",
     "offlinePendingCount": "{count} pendiente(s)",
-    "offlineSyncing": "Sincronizando {count} venta(s) offline…",
-    "offlinePendingSync": "{count} venta(s) offline pendiente(s) de sincronización",
+    "offlineSyncing": "Sincronizando {count} {count, plural, one {venta offline} other {ventas offline}}…",
+    "offlinePendingSync": "{count} {count, plural, one {venta offline pendiente} other {ventas offline pendientes}} de sincronización",
     "offlineSyncNow": "Sincronizar ahora",
     "offlineSavedReceipt": "Guardado sin conexión. Se sincronizará cuando haya internet.",
+    "saveOffline": "Guardar sin conexión · {amount}",
     "durationMin": "{min} min"
   },
   "crm": {
@@ -345,9 +347,12 @@
       "result": "Importación completa",
       "imported": "{count} importado{count, plural, one {} other {s}}",
       "skipped": "{count} omitido{count, plural, one {} other {s}} (duplicados o sin nombre)",
-      "limitReached": "Límite del plan alcanzado. Actualiza tu plan para importar más productos."
+      "limitReached": "Límite del plan alcanzado. Actualiza tu plan para importar más productos.",
+      "emptyFile": "El archivo parece estar vacío o no se pudo procesar.",
+      "readFailed": "No se pudo leer el archivo.",
+      "noNameColumn": "No se encontró la columna \"nombre\". Revisa los encabezados del archivo."
     },
-    "searchPlaceholder": "Buscar por nombre, SKU o código de barras...",
+    "searchPlaceholder": "Buscar por nombre o SKU…",
     "itemsTotal": "{count} productos en total",
     "showingOf": "Mostrando {filtered} de {total}",
     "showingLowStock": "Mostrando {count} con stock bajo",
@@ -485,6 +490,12 @@
       "deleteConfirm": "¿Eliminar esta reserva?",
       "deleteConfirmYes": "Eliminar",
       "unassigned": "Sin asignar"
+    },
+    "errors": {
+      "noStaff": "No hay personal activo disponible para esta reserva. Agrega un empleado en Configuración o selecciona un empleado específico.",
+      "slotTaken": "Este horario ya está reservado para el empleado seleccionado. Elige otro horario.",
+      "saveFailed": "No se pudo guardar la reserva. Inténtalo de nuevo.",
+      "assignFailed": "No se pudo actualizar el empleado. Inténtalo de nuevo."
     }
   },
   "settings": {
@@ -798,6 +809,7 @@
   },
   "publicBooking": {
     "bookAnAppointment": "Reservar una cita",
+    "pageTitle": "Reserva en {name}",
     "stepSelectService": "Seleccionar servicio",
     "stepChooseSpecialist": "Elegir especialista",
     "stepDatetime": "Fecha y hora",
@@ -879,20 +891,22 @@
     "howToExport": "Cómo exportar: ",
     "dropZone": "Arrastra el archivo CSV aquí o haz clic para buscar",
     "dropZoneFormats": "Acepta archivos .csv",
-    "rowsFound": "{count} fila(s) encontrada(s)",
+    "rowsFound": "{count} {count, plural, one {fila encontrada} other {filas encontradas}}",
     "changeFile": "Cambiar archivo",
     "noPhoneWarn": "No se detectó columna de teléfono. Los clientes se importarán sin número de teléfono (sin deduplicación).",
     "previewName": "Nombre",
     "previewPhone": "Teléfono",
     "previewEmail": "Correo",
-    "moreRows": "…y {count} fila(s) más",
+    "previewNotes": "Notas",
+    "moreRows": "…y {count} {count, plural, one {fila más} other {filas más}}",
     "back": "Atrás",
     "importing": "Importando…",
-    "importButton": "Importar {count} cliente(s)",
+    "importButton": "Importar {count} {count, plural, one {cliente} other {clientes}}",
     "doneTitle": "Importación completada",
-    "imported": "{count} cliente(s) importado(s)",
-    "skipped": "{count} omitido(s) (duplicados o nombres vacíos)",
+    "imported": "<b>{count}</b> {count, plural, one {cliente importado} other {clientes importados}}",
+    "skipped": "{count} {count, plural, one {omitido} other {omitidos}} (duplicados o sin nombre)",
     "done": "Listo",
+    "platformOther": "Otra",
     "platformHints": {
       "fresha": "Clients → Options (top right) → Export → CSV",
       "vagaro": "More → Reports → Customers → Action → Export Excel, then save as CSV",
@@ -900,6 +914,13 @@
       "mindbody": "Reports → Clients → Mailing Lists → Export → CSV",
       "square": "Customers → Customer Directory → Export",
       "other": "Exporta tu lista de clientes como CSV con columnas: name, phone, email"
+    },
+    "errors": {
+      "emptyFile": "El archivo parece estar vacío o no se pudo procesar.",
+      "readFailed": "No se pudo leer el archivo.",
+      "importFailed": "No se pudo importar. Inténtalo de nuevo.",
+      "network": "Error de conexión. Inténtalo de nuevo.",
+      "freeLimit": "Has alcanzado el límite de {limit} clientes del plan Gratis. Mejora al plan Starter para importar clientes ilimitados."
     }
   },
   "datePicker": {
@@ -966,7 +987,8 @@
       "telegramShareTitle": "Comparte este enlace con el cliente para conectar notificaciones de Telegram",
       "telegramConnectFirst": "Primero conecta el bot de Telegram en Configuración",
       "copiedLink": "✓ Copiado",
-      "copyLink": "Copiar enlace"
+      "copyLink": "Copiar enlace",
+      "phonePlaceholder": "+52 55 1234 5678"
     },
     "phoneInvalid": "Ingresa un número de teléfono válido (solo dígitos)",
     "dateInvalid": "Ingresa una fecha válida",
@@ -1000,7 +1022,7 @@
       "online": "Online",
       "from": "Desde",
       "to": "Hasta",
-      "clientPlaceholder": "Cliente o producto...",
+      "clientPlaceholder": "Nombre del cliente…",
       "apply": "Aplicar",
       "clear": "Limpiar"
     },
@@ -1034,6 +1056,7 @@
     "cancelButton": "Cancelar",
     "deleteButton": "Eliminar producto",
     "deleteConfirm": "¿Eliminar este producto del inventario?",
+    "lowStock": "Stock bajo",
     "fields": {
       "name": "Nombre",
       "sku": "SKU",
@@ -1154,7 +1177,9 @@
       "tagsPlaceholder": "vip, regular…"
     },
     "submitButton": "Agregar cliente",
-    "cancelButton": "Cancelar"
+    "cancelButton": "Cancelar",
+    "phoneInvalid": "Ingresa un número de teléfono válido (solo dígitos)",
+    "dateInvalid": "Ingresa una fecha válida"
   },
   "analytics": {
     "title": "Analítica",

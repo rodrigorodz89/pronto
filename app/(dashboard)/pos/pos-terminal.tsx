@@ -326,7 +326,7 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
               <p className="text-sm text-gray-500 mb-1">{t('success.receipt')} {receiptNumber}</p>
               {isOfflineReceipt && (
                 <p className="text-xs text-orange-600 bg-orange-50 rounded-lg px-3 py-2 mb-3">
-                  Saved offline. Will sync when internet is restored.
+                  {t('offlineSavedReceipt')}
                 </p>
               )}
               <p className="text-2xl font-bold text-gray-900 mb-6">{formatCurrency(successAmount, currency)}</p>
@@ -399,10 +399,10 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
       {!isOnline && (
         <div className="flex items-center gap-2 px-4 py-2 bg-orange-50 border-b border-orange-200 text-orange-800 text-sm">
           <WifiOff className="w-4 h-4 shrink-0" />
-          <span className="font-medium">Offline mode</span>
-          <span className="text-orange-600">— Sales will sync automatically when you reconnect.</span>
+          <span className="font-medium">{t('offlineMode')}</span>
+          <span className="text-orange-600">— {t('offlineSyncAuto')}</span>
           {pendingCount > 0 && (
-            <span className="ml-auto font-semibold">{pendingCount} pending</span>
+            <span className="ml-auto font-semibold">{t('offlinePendingCount', { count: pendingCount })}</span>
           )}
         </div>
       )}
@@ -416,12 +416,12 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
           )}
           <span>
             {syncing
-              ? `Syncing ${pendingCount} offline sale${pendingCount > 1 ? 's' : ''}…`
-              : `${pendingCount} offline sale${pendingCount > 1 ? 's' : ''} pending sync`}
+              ? t('offlineSyncing', { count: pendingCount })
+              : t('offlinePendingSync', { count: pendingCount })}
           </span>
           {!syncing && (
             <button onClick={syncQueue} className="ml-auto text-blue-600 hover:text-blue-800 font-medium underline">
-              Sync now
+              {t('offlineSyncNow')}
             </button>
           )}
           {syncError && <span className="text-red-600 text-xs ml-2">{syncError}</span>}
@@ -603,7 +603,7 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
                 ? t('processing')
                 : isOnline
                   ? t('chargeButton')
-                  : `Save offline · ${formatCurrency(total, currency)}`}
+                  : t('saveOffline', { amount: formatCurrency(total, currency) })}
             </Button>
           </div>
         </div>

@@ -5,18 +5,36 @@ import { notFound } from 'next/navigation'
 import { PublicBookingForm } from './booking-form'
 import { getTelegramBotInfo } from '@/lib/telegram'
 import { getViberBotInfo } from '@/lib/viber'
+import { NextIntlClientProvider, createTranslator } from 'next-intl'
+
+// The public booking page speaks the business's language (the one it chose for
+// client notifications), not the visitor's browser language: a Brazilian
+// barbershop's clients should see Portuguese even on an English phone.
+const PUBLIC_LOCALES = ['en', 'es', 'it', 'pt'] as const
+type PublicLocale = (typeof PUBLIC_LOCALES)[number]
+const DEFAULT_PUBLIC_LOCALE: PublicLocale = 'pt'
+
+function publicLocale(lang: string | null | undefined): PublicLocale {
+  return (PUBLIC_LOCALES as readonly string[]).includes(lang ?? '') ? (lang as PublicLocale) : DEFAULT_PUBLIC_LOCALE
+}
+
+async function loadMessages(locale: PublicLocale) {
+  return (await import(`../../../messages/${locale}.json`)).default
+}
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const supabase = createServiceClient()
   const { data } = await supabase
     .from('businesses')
-    .select('name')
+    .select('name, notification_language')
     .eq('slug', params.slug)
     .maybeSingle()
 
+  const locale = publicLocale(data?.notification_language)
+  const t = createTranslator({ locale, messages: await loadMessages(locale), namespace: 'publicBooking' })
   return {
-    title: data ? `Book at ${data.name}` : 'Book appointment',
+    title: data ? t('pageTitle', { name: data.name }) : t('bookAnAppointment'),
   }
 }
 
@@ -27,11 +45,15 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
   // Public data — brand_color included for warm/premium design
   const { data: business } = await supabase
     .from('businesses')
-    .select('id, name, type, phone, logo_url, currency, slug, timezone, address, brand_color')
+    .select('id, name, type, phone, logo_url, currency, slug, timezone, address, brand_color, notification_language')
     .eq('slug', params.slug)
     .maybeSingle()
 
   if (!business) notFound()
+
+  const locale = publicLocale(business.notification_language)
+  const messages = await loadMessages(locale)
+  const t = createTranslator({ locale, messages, namespace: 'publicBooking' })
 
   // Tokens fetched server-side only — never serialised to the client
   const { data: bizTokens } = await supabase
@@ -78,7 +100,9 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
   const brandColor = business.brand_color || '#2D2926'
 
   return (
+    <NextIntlClientProvider locale={locale} messages={messages}>
     <div
+      lang={locale}
       style={{
         '--brand': brandColor,
         '--brand-light': `${brandColor}18`,
@@ -97,7 +121,7 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
           )}
           <div>
             <div style={{ fontSize: 15, fontWeight: 500, color: '#2D2926' }}>{business.name}</div>
-            <div style={{ fontSize: 12, color: '#9A8E85' }}>Book an appointment</div>
+            <div style={{ fontSize: 12, color: '#9A8E85' }}>{t('bookAnAppointment')}</div>
           </div>
         </div>
       </header>
@@ -116,5 +140,6 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
         </div>
       </div>
     </div>
+    </NextIntlClientProvider>
   )
 }

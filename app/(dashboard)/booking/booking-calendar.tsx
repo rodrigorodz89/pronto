@@ -6,7 +6,7 @@ import { formatInBusinessTimezone, uses12HourClock } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { DatePicker } from '@/components/ui/date-picker'
 import { ChevronLeft, ChevronRight, ExternalLink, CreditCard, Palette } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import {
   DndContext,
@@ -156,6 +156,7 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
   const supabase = createClient()
   const router = useRouter()
   const t = useTranslations('booking')
+  const uiLocale = useLocale()
   const [weekStart, setWeekStart] = useState(() => getMonday(new Date()))
   const [origin, setOrigin] = useState('')
   useEffect(() => { setOrigin(window.location.origin) }, [])
@@ -189,7 +190,8 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
   }, [businessHours, appointments, timezone])
   const [showForm, setShowForm] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
-  const locale = typeof navigator !== 'undefined' ? navigator.language : 'en-US'
+  // Same locale on server and client (the browser's language caused a hydration mismatch and AM/PM on pt screens)
+  const locale = uiLocale
   const is12h = uses12HourClock(locale)
 
   // hour/minute always stored in 24h internally; period only used when is12h
@@ -375,11 +377,11 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
         .catch(() => {/* non-critical */})
     } else if (error) {
       if (error.message?.includes('no_staff_available')) {
-        setFormError('No active staff available to take this booking. Add an employee in Settings, or select a specific employee.')
+        setFormError(t('errors.noStaff'))
       } else if (error.message?.includes('slot_already_booked')) {
-        setFormError('This time slot is already booked for the selected employee. Please choose a different time.')
+        setFormError(t('errors.slotTaken'))
       } else {
-        setFormError('Failed to save the appointment. Please try again.')
+        setFormError(t('errors.saveFailed'))
       }
     }
     setSaving(false)
@@ -408,7 +410,7 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
       body: JSON.stringify({ employee_id: employeeId || null }),
     })
     if (!res.ok) {
-      setAssignError('Failed to update employee. Please try again.')
+      setAssignError(t('errors.assignFailed'))
       return
     }
     const updated = await res.json()
@@ -445,8 +447,8 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
         <div className="flex items-center gap-2">
           <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-gray-100"><ChevronLeft className="w-4 h-4" /></button>
           <span className="text-sm font-medium text-gray-700 w-40 text-center">
-            {weekDates[0].toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} –{' '}
-            {weekDates[6].toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            {weekDates[0].toLocaleDateString(uiLocale, { month: 'short', day: 'numeric' })} –{' '}
+            {weekDates[6].toLocaleDateString(uiLocale, { month: 'short', day: 'numeric', year: 'numeric' })}
           </span>
           <button onClick={() => navigate(1)} className="p-1.5 rounded-lg hover:bg-gray-100"><ChevronRight className="w-4 h-4" /></button>
           <button onClick={() => { const m = getMonday(new Date()); setWeekStart(m); loadWeek(m) }}
@@ -464,7 +466,7 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
             <button
               onClick={() => setShowLegend((v) => !v)}
               className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500"
-              title="Color legend"
+              title={t('calendar.colorLegend')}
             >
               <Palette className="w-4 h-4" />
             </button>

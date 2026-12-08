@@ -10,18 +10,18 @@ interface Props {
   businessId: string
 }
 
-function validatePhone(phone: string): string | null {
+function validatePhone(phone: string, invalidMsg: string): string | null {
   if (!phone) return null
-  if (!/^[\d\s+\-()]+$/.test(phone)) return 'Please enter a valid phone number (digits only)'
+  if (!/^[\d\s+\-()]+$/.test(phone)) return invalidMsg
   const digits = phone.replace(/\D/g, '')
-  if (digits.length < 7 || digits.length > 15) return 'Please enter a valid phone number (digits only)'
+  if (digits.length < 7 || digits.length > 15) return invalidMsg
   return null
 }
 
-function validateBirthday(birthday: string): string | null {
+function validateBirthday(birthday: string, invalidMsg: string): string | null {
   if (!birthday) return null
   const d = new Date(birthday + 'T00:00:00')
-  if (isNaN(d.getTime()) || d.getFullYear() < 1900 || d > new Date()) return 'Please enter a valid date'
+  if (isNaN(d.getTime()) || d.getFullYear() < 1900 || d > new Date()) return invalidMsg
   return null
 }
 
@@ -42,12 +42,12 @@ export function NewClientForm({ businessId }: Props) {
   const [errors, setErrors] = useState<{ phone?: string; birthday?: string }>({})
 
   function blurPhone() {
-    const e = validatePhone(form.phone)
+    const e = validatePhone(form.phone, t('phoneInvalid'))
     setErrors((prev) => ({ ...prev, phone: e ?? undefined }))
   }
 
   function blurBirthday() {
-    const e = validateBirthday(form.birthday)
+    const e = validateBirthday(form.birthday, t('dateInvalid'))
     setErrors((prev) => ({ ...prev, birthday: e ?? undefined }))
   }
 
@@ -55,8 +55,8 @@ export function NewClientForm({ businessId }: Props) {
     e.preventDefault()
     if (!form.name.trim()) return
 
-    const phoneErr = validatePhone(form.phone)
-    const bdErr = validateBirthday(form.birthday)
+    const phoneErr = validatePhone(form.phone, t('phoneInvalid'))
+    const bdErr = validateBirthday(form.birthday, t('dateInvalid'))
     if (phoneErr || bdErr) {
       setErrors({ phone: phoneErr ?? undefined, birthday: bdErr ?? undefined })
       return

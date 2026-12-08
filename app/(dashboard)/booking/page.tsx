@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { Header } from '@/components/layout/header'
+import { getTranslations } from 'next-intl/server'
 import { BookingCalendar } from './booking-calendar'
 import { getAuthUser } from '@/lib/auth-user'
 import { getBusinessForOwner } from '@/lib/business'
@@ -50,9 +51,11 @@ export default async function BookingPage() {
         .eq('business_id', business.id),
     ])
 
+  const tNav = await getTranslations('sidebar')
+
   return (
     <>
-      <Header title="Booking" />
+      <Header title={tNav('booking')} />
       <BookingCalendar
         businessId={business.id}
         slug={business.slug}

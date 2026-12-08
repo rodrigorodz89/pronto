@@ -1,9 +1,10 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { ShoppingBag, Download } from 'lucide-react'
 import { DatePicker } from '@/components/ui/date-picker'
+import { currencyLocale } from '@/lib/utils'
 
 type Period = 'today' | '7d' | '30d'
 const PERIODS: Period[] = ['today', '7d', '30d']
@@ -31,21 +32,22 @@ interface SalesData {
 }
 
 function fmt(n: number, currency: string) {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat(currencyLocale(currency), {
     style: 'currency',
     currency,
     maximumFractionDigits: 2,
   }).format(n)
 }
 
-function fmtDate(iso: string) {
+function fmtDate(iso: string, locale: string) {
   const d = new Date(iso)
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) +
-    ', ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })
+  return d.toLocaleDateString(locale, { month: 'short', day: 'numeric' }) +
+    ', ' + d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hour12: false })
 }
 
 export function SalesTab() {
   const t = useTranslations('inventory')
+  const uiLocale = useLocale()
 
   const [period, setPeriod] = useState<Period>('7d')
   const [data, setData] = useState<SalesData | null>(null)
@@ -273,7 +275,7 @@ export function SalesTab() {
                 <tbody>
                   {data!.recentSales.map((sale, i) => (
                     <tr key={i} className="border-b border-gray-50 last:border-0">
-                      <td className="py-2 text-gray-500 whitespace-nowrap pr-3">{fmtDate(sale.date)}</td>
+                      <td className="py-2 text-gray-500 whitespace-nowrap pr-3">{fmtDate(sale.date, uiLocale)}</td>
                       <td className="py-2 text-gray-400 text-xs hidden sm:table-cell pr-3">{sale.receipt}</td>
                       <td className="py-2 text-gray-700 max-w-[180px] truncate">{sale.linesSummary}</td>
                       <td className="py-2 text-right font-medium text-gray-900 whitespace-nowrap">{fmt(sale.total, currency)}</td>

@@ -5,8 +5,22 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+// Fork Duollab: dates and times default to Brazilian format ("9 de dez. de 2026",
+// 24h clock). Callers that pass a locale explicitly are unaffected.
+export const DEFAULT_DATE_LOCALE = 'pt-BR'
+
+// Number style follows the currency, so BRL reads "R$ 45,90" (pt-BR) instead of
+// en-US's "R$45.90". Currencies not listed keep the original en-US style.
+const CURRENCY_LOCALES: Record<string, string> = {
+  BRL: 'pt-BR',
+}
+
+export function currencyLocale(currency: string): string {
+  return CURRENCY_LOCALES[currency?.toUpperCase()] ?? 'en-US'
+}
+
 export function formatCurrency(amount: number, currency = 'USD'): string {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat(currencyLocale(currency), {
     style: 'currency',
     currency,
     minimumFractionDigits: 0,
@@ -14,8 +28,8 @@ export function formatCurrency(amount: number, currency = 'USD'): string {
   }).format(amount)
 }
 
-export function formatDate(date: string | Date): string {
-  return new Intl.DateTimeFormat('en-US', {
+export function formatDate(date: string | Date, locale = DEFAULT_DATE_LOCALE): string {
+  return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -27,7 +41,7 @@ export function uses12HourClock(locale: string): boolean {
   return /am|pm/i.test(sample)
 }
 
-export function formatTime(date: string | Date, locale = 'en-US'): string {
+export function formatTime(date: string | Date, locale = DEFAULT_DATE_LOCALE): string {
   return new Intl.DateTimeFormat(locale, {
     hour: '2-digit',
     minute: '2-digit',
@@ -39,7 +53,7 @@ export function formatInBusinessTimezone(
   date: string | Date,
   timezone: string,
   part: 'date' | 'time' = 'date',
-  locale = 'en-US'
+  locale = DEFAULT_DATE_LOCALE
 ): string {
   const opts: Intl.DateTimeFormatOptions = { timeZone: timezone }
   if (part === 'date') {

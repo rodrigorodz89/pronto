@@ -163,7 +163,7 @@ export function InventoryDetailView({ item: initial, movements: initialMovements
               <span className="flex items-center gap-2">
                 {item.name}
                 {isLow
-                  ? <Badge variant="warning">Low stock</Badge>
+                  ? <Badge variant="warning">{t('lowStock')}</Badge>
                   : <Badge variant="success">OK</Badge>}
               </span>
               <div className="flex items-center gap-1">

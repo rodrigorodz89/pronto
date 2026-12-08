@@ -6,7 +6,7 @@ import { formatCurrency, uses12HourClock } from '@/lib/utils'
 import { CalendarPlus, Loader2 } from 'lucide-react'
 import { buildGCalUrl } from '@/lib/gcal'
 import { DatePicker } from '@/components/ui/date-picker'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { computeEffectiveHours, type DayHours } from '@/lib/booking-availability'
 
 interface Service { id: string; name: string; description: string | null; price: number; duration_min: number; category: string | null; capacity: number }
@@ -215,15 +215,15 @@ export function PublicBookingForm({ business, services, employees, workingHours,
   async function submit() {
     if (!selectedService || !date || !time || !contact.name) return
     if (!contact.phone && !contact.email) {
-      setBookingError('Please enter at least a phone number or email so we can confirm your booking.')
+      setBookingError(t('errorContactRequired'))
       return
     }
     if (contact.phone && !/^[\d\s\+\-\(\)\.]{7,}$/.test(contact.phone)) {
-      setBookingError('Please enter a valid phone number (digits only, e.g. +1 234 567 8900).')
+      setBookingError(t('errorPhone'))
       return
     }
     if (contact.email && !contact.email.includes('@')) {
-      setBookingError('Please enter a valid email address (e.g. name@example.com).')
+      setBookingError(t('errorEmail'))
       return
     }
     setSaving(true)
@@ -263,7 +263,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
 
       if (res.status === 429) {
         setSaving(false)
-        setBookingError('Too many booking attempts. Please wait a few minutes and try again.')
+        setBookingError(t('errorRateLimit'))
         return
       }
 
@@ -276,7 +276,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
       setSaving(false)
     } catch {
       setSaving(false)
-      setBookingError('Something went wrong. Please try again or contact the business directly.')
+      setBookingError(t('errorGeneric'))
     }
   }
 
@@ -306,7 +306,8 @@ export function PublicBookingForm({ business, services, employees, workingHours,
     setBookingError(null)
   }
 
-  const locale = typeof navigator !== 'undefined' ? navigator.language : 'en-US'
+  // Times follow the page language (the business's language), not the visitor's browser.
+  const locale = useLocale()
   const is12h = uses12HourClock(locale)
 
   function formatSlot(slot: string): string {
@@ -384,7 +385,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'white', border: '0.5px solid #E8E0D8', borderRadius: 10, padding: '11px 20px', fontSize: 14, color: '#2D2926', textDecoration: 'none', fontWeight: 500 }}
           >
             <CalendarPlus style={{ width: 16, height: 16 }} />
-            Add to Google Calendar
+            {t('addToGoogleCalendar')}
           </a>
           <button onClick={resetAll}
             style={{ background: 'white', border: '0.5px solid #E8E0D8', borderRadius: 10, padding: '11px 20px', fontSize: 14, color: '#2D2926', cursor: 'pointer', fontWeight: 500 }}>
@@ -401,7 +402,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
       {/* ── Step 1: Service ───────────────────────────────────────────────── */}
       {step === 'service' && (
         <div>
-          <StepBadge label="Select service" />
+          <StepBadge label={t('stepSelectService')} />
           <SectionTitle text={t('selectService.heading')} />
           {services.length === 0 ? (
             <p style={{ fontSize: 14, color: '#9A8E85' }}>{t('selectService.empty')}</p>
@@ -426,7 +427,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
       {step === 'employee' && selectedService && (
         <div>
           <BackLink label={t('selectEmployee.back')} onClick={handleBackFromEmployee} />
-          <StepBadge label="Choose specialist" />
+          <StepBadge label={t('stepChooseSpecialist')} />
           <SectionTitle text={t('selectEmployee.heading')} />
           <p style={{ fontSize: 13, color: '#9A8E85', marginTop: -8, marginBottom: 14 }}>{selectedService.name}</p>
 
@@ -456,7 +457,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
       {step === 'datetime' && selectedService && (
         <div>
           <BackLink label={t('datetime.back')} onClick={handleBackFromDatetime} />
-          <StepBadge label="Date & time" />
+          <StepBadge label={t('stepDatetime')} />
           <SectionTitle text={t('datetime.heading')} />
 
           {slotTakenError && (
@@ -539,7 +540,7 @@ export function PublicBookingForm({ business, services, employees, workingHours,
       {step === 'contact' && (
         <div>
           <BackLink label={t('contact.back')} onClick={() => setStep('datetime')} />
-          <StepBadge label="Your details" />
+          <StepBadge label={t('stepYourDetails')} />
           <SectionTitle text={t('contact.heading')} />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
