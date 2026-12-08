@@ -27,8 +27,6 @@ interface Props {
   workingHours: DayHours[]
   /** Today's date (YYYY-MM-DD) in the business's timezone, computed on the server. */
   todayIso: string
-  telegramBotUsername: string | null
-  viberBotUri: string | null
 }
 
 type Step = 'service' | 'employee' | 'datetime' | 'contact' | 'done'
@@ -104,7 +102,7 @@ function Notice({ tone, children }: { tone: 'warn' | 'error' | 'muted'; children
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-export function PublicBookingForm({ business, services, employees, workingHours, todayIso, telegramBotUsername, viberBotUri }: Props) {
+export function PublicBookingForm({ business, services, employees, workingHours, todayIso }: Props) {
   const supabase = createClient()
   const t = useTranslations('publicBooking')
 
@@ -119,8 +117,6 @@ export function PublicBookingForm({ business, services, employees, workingHours,
   const [saving, setSaving] = useState(false)
   const [slotTakenError, setSlotTakenError] = useState(false)
   const [bookingError, setBookingError] = useState<string | null>(null)
-  const [clientId, setClientId] = useState<string | null>(null)
-  const [clientHasTelegram, setClientHasTelegram] = useState(false)
 
   const [availableSlots, setAvailableSlots] = useState<string[]>([])
   const [slotSpotsLeft, setSlotSpotsLeft] = useState<Record<string, number>>({})
@@ -307,8 +303,6 @@ export function PublicBookingForm({ business, services, employees, workingHours,
       if (!res.ok) throw new Error(await res.text())
 
       const data = await res.json()
-      setClientId(data.clientId ?? null)
-      setClientHasTelegram(data.hasTelegram ?? false)
       setStep('done')
       setSaving(false)
     } catch {
@@ -347,8 +341,6 @@ export function PublicBookingForm({ business, services, employees, workingHours,
     setTime('')
     setContact({ name: '', phone: '', email: '' })
     setAvailableSlots([])
-    setClientId(null)
-    setClientHasTelegram(false)
     setBookingError(null)
   }
 
@@ -417,12 +409,6 @@ export function PublicBookingForm({ business, services, employees, workingHours,
 
   // ─── Done screen ──────────────────────────────────────────────────────────
   if (step === 'done') {
-    const telegramLink = telegramBotUsername && clientId
-      ? `https://t.me/${telegramBotUsername}?start=client_${clientId}`
-      : null
-    const viberLink = viberBotUri && clientId
-      ? `viber://pa?chatURI=${viberBotUri}&context=client_${clientId}`
-      : null
 
     return (
       <div className="py-2 text-center">
@@ -436,27 +422,6 @@ export function PublicBookingForm({ business, services, employees, workingHours,
           {summary(true)}
         </div>
 
-        {/* Messenger opt-in — hidden if client already has Telegram connected */}
-        {!clientHasTelegram && (telegramLink || viberLink) && (
-          <div className="mb-5 rounded-2xl border border-white/[0.08] p-4 text-left">
-            <p className="text-sm font-semibold text-zinc-100">{t('success.optInHeading')}</p>
-            <p className="mb-3 mt-1 text-xs text-zinc-400">{t('success.optInSub')}</p>
-            <div className="flex flex-col gap-2">
-              {telegramLink && (
-                <a href={telegramLink} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z" /></svg>
-                  {t('success.telegramButton')}
-                </a>
-              )}
-              {viberLink && (
-                <a href={viberLink} target="_blank" rel="noopener noreferrer" className={primaryBtn}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.983.02C8.764.02 3.14 1.016.824 7.236c-.9 2.38-.9 4.944-.9 6.764v.02c0 2.62.44 5.04 1.72 6.72C2.9 22.22 4.74 23 7.4 23h.12c.6 0 1.2-.08 1.68-.28.08-.04.12-.12.12-.2v-2.16c0-.12-.08-.2-.2-.2-.04 0-.12 0-.16.04-.64.28-1.28.36-1.96.36-1.88 0-3.04-.6-3.72-1.84-.6-1.12-.76-2.6-.76-4.36v-.02c0-1.6.04-3.88.72-5.84 1.84-5.08 6.56-5.76 8.76-5.76h.04c2.2 0 6.92.68 8.76 5.76.68 1.96.72 4.24.72 5.84v.02c0 1.76-.16 3.24-.76 4.36-.68 1.24-1.84 1.84-3.72 1.84-.68 0-1.32-.08-1.96-.36-.04-.04-.12-.04-.16-.04-.12 0-.2.08-.2.2v2.16c0 .08.04.16.12.2.48.2 1.08.28 1.68.28h.12c2.66 0 4.5-.78 5.76-2.26 1.28-1.68 1.72-4.1 1.72-6.72v-.02c0-1.82 0-4.38-.9-6.76C20.86 1.016 15.224.02 12.004.02h-.02z" /></svg>
-                  {t('success.viberButton')}
-                </a>
-              )}
-            </div>
-          </div>
-        )}
 
         <div className="flex flex-col gap-2">
           <a

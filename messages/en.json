@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Pronto — Business Management for Service SMBs",
-    "description": "Self-hosted POS, CRM, Inventory & Omnichannel Notifications. Your data, your server. Zero commission. One command install."
+    "title": "Duollab Barber — Barbershop management",
+    "description": "Online booking, checkout, clients, inventory, commissions and WhatsApp reminders for your barbershop."
   },
   "brand": {
-    "name": "Pronto",
-    "tagline": "Business management · Zero commission"
+    "name": "Duollab Barber",
+    "tagline": "Barbershop management"
   },
   "nav": {
     "pricing": "Pricing",
@@ -33,7 +33,7 @@
     "pricingSubheading": "Or self-host for free —",
     "pricingSubheadingLink": "clone on GitHub",
     "mostPopular": "Most popular",
-    "footer": "Pronto © 2026 · MIT License",
+    "footer": "Duollab Barber © 2026 · MIT License",
     "plans": {
       "free": {
         "name": "Free",
@@ -127,7 +127,7 @@
     }
   },
   "onboarding": {
-    "logo": "Pronto",
+    "logo": "Duollab Barber",
     "intro": "Let's set up your business in 3 steps",
     "steps": {
       "businessType": "Business type",
@@ -152,7 +152,7 @@
       "bizNamePlaceholder": "Maya's Salon",
       "businessTypeLabel": "Type of business",
       "continue": "Continue",
-      "slugLabel": "Your Pronto URL",
+      "slugLabel": "Your Duollab Barber URL",
       "slugHint": "Lowercase letters, numbers, and hyphens · 3–30 characters",
       "slugChecking": "Checking…",
       "slugAvailable": "Available ✓",
@@ -172,7 +172,7 @@
       "continue": "Continue"
     },
     "checklist": {
-      "title": "Get started with Pronto",
+      "title": "Get started with Duollab Barber",
       "progress": "{done} of {total} complete",
       "step1": "Business profile created",
       "step2": "Add your first service",
@@ -197,12 +197,12 @@
     },
     "step2": {
       "heading": "Set up notifications",
-      "subheading": "Email is ready out of the box. Optionally connect Telegram, Viber, or WhatsApp later in Settings → Notifications.",
+      "subheading": "Email is ready out of the box. Optionally connect the shop's WhatsApp later in Settings → Notifications.",
       "emailChannel": "Email (Resend / SMTP)",
       "emailChannelSub": "Booking confirmations & reminders",
       "emailChannelStatus": "Auto-enabled",
-      "messengerChannel": "Telegram · Viber · WhatsApp",
-      "messengerChannelSub": "Add tokens later in Settings → Notifications",
+      "messengerChannel": "WhatsApp",
+      "messengerChannelSub": "Connect the number later in Settings → Notifications",
       "messengerChannelStatus": "Optional",
       "back": "Back",
       "settingUp": "Setting up…",
@@ -307,7 +307,16 @@
     "offlineSyncNow": "Sync now",
     "offlineSavedReceipt": "Saved offline. Will sync when internet is restored.",
     "saveOffline": "Save offline · {amount}",
-    "durationMin": "{min} min"
+    "durationMin": "{min} min",
+    "saveClient": {
+      "title": "Save this customer to your client base?",
+      "name": "Name *",
+      "phone": "Phone",
+      "email": "Email",
+      "notes": "Notes",
+      "skip": "Skip",
+      "save": "Save client"
+    }
   },
   "crm": {
     "title": "Clients",
@@ -339,7 +348,7 @@
     "moreActions": "More actions",
     "import": {
       "title": "Import Products",
-      "uploadHint": "Already have a supplier price list in Excel or CSV? Upload it directly — Pronto will detect the columns automatically.",
+      "uploadHint": "Already have a supplier price list in Excel or CSV? Upload it directly — Duollab Barber will detect the columns automatically.",
       "dropzone": "Drop file here or click to browse",
       "dropzoneFormats": ".xlsx  ·  .xls  ·  .csv",
       "orSeparator": "or",
@@ -509,7 +518,9 @@
       "onlineLabel": "Online",
       "deleteConfirm": "Delete this appointment?",
       "deleteConfirmYes": "Delete",
-      "unassigned": "Unassigned"
+      "unassigned": "Unassigned",
+      "deleteYes": "Delete",
+      "deleteNo": "Cancel"
     },
     "errors": {
       "noStaff": "No active staff available to take this booking. Add an employee in Settings, or select a specific employee.",
@@ -639,7 +650,8 @@
       "coverFormats": "PNG, JPG or WebP · up to 5 MB",
       "coverErrorRemove": "Failed to remove cover photo.",
       "coverRemove": "Remove cover",
-      "coverRemoving": "Removing…"
+      "coverRemoving": "Removing…",
+      "currencyOther": "Other (enter manually)"
     },
     "services": {
       "empty": "No services yet",
@@ -712,31 +724,6 @@
         "resendApiKey": "API Key",
         "resendApiKeyPlaceholder": "re_...",
         "resendSignup": "Get a free API key at resend.com"
-      },
-      "telegram": {
-        "label": "Telegram Bot",
-        "connected": "Connected",
-        "notSet": "Not configured",
-        "description": "Create a bot via @BotFather and paste the token below.",
-        "placeholder": "123456789:AAABBB...",
-        "connectButton": "Connect",
-        "step1": "Open <a href=\"https://t.me/BotFather\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:underline\">@BotFather</a> in Telegram → <code class=\"bg-gray-100 px-1 rounded\">/newbot</code> → copy the token",
-        "step2": "Paste the token below and click Connect",
-        "step3": "Tap the button to open your bot. Press Start, and appointment notifications will come to this chat. The link is valid for 15 minutes.",
-        "newLink": "Get a new link"
-      },
-      "viber": {
-        "label": "Viber Bot",
-        "connected": "Connected",
-        "notSet": "Not configured",
-        "description": "Create a bot at partners.viber.com and paste the auth token.",
-        "placeholder": "Viber auth token",
-        "connectButton": "Connect",
-        "step1": "Go to <a href=\"https://developers.viber.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:underline\">developers.viber.com</a> → create a bot → copy the token",
-        "step2": "Paste the token below and click Connect",
-        "step3": "Tap the button to open your bot in Viber. Open the chat, and appointment notifications will come to this chat. The link is valid for 15 minutes.",
-        "openButton": "Open in Viber",
-        "newLink": "Get a new link"
       },
       "whatsapp": {
         "label": "WhatsApp (Meta Cloud API)",
@@ -852,7 +839,7 @@
         },
         "notifications": {
           "label": "Notifications",
-          "description": "Telegram, WhatsApp, Viber, Email reminders"
+          "description": "WhatsApp and email reminders"
         }
       }
     }
@@ -916,11 +903,7 @@
     "success": {
       "heading": "Booking confirmed!",
       "body": "Your appointment is confirmed. See you soon!",
-      "bookAnother": "Book another",
-      "optInHeading": "Get reminders in your messenger",
-      "optInSub": "Tap below to receive appointment reminders in Telegram or Viber — no registration needed.",
-      "telegramButton": "Get reminders in Telegram",
-      "viberButton": "Get reminders in Viber"
+      "bookAnother": "Book another"
     },
     "loadingTimes": "Loading available times…",
     "dayClosed": "This day is outside working hours. Please choose another date.",
@@ -999,12 +982,9 @@
     "done": "Done",
     "platformOther": "Other",
     "platformHints": {
-      "fresha": "Clients → Options (top right) → Export → CSV",
-      "vagaro": "More → Reports → Customers → Action → Export Excel, then save as CSV",
-      "booksy": "Customers → More Options → Export → CSV",
-      "mindbody": "Reports → Clients → Mailing Lists → Export → CSV",
-      "square": "Customers → Customer Directory → Export",
-      "other": "Export your client list as CSV or Excel with columns such as: name, phone, email"
+      "other": "in your old system, look for the option to export clients (usually under Clients or Reports) and download it as CSV or Excel.",
+      "excel": "open the sheet, make sure the first row has the column titles (Name, Phone, Email…) and upload the .xlsx file or save it as CSV.",
+      "google": "File → Download → Comma-separated values (.csv)."
     },
     "errors": {
       "emptyFile": "File appears empty or could not be parsed.",
@@ -1043,7 +1023,7 @@
   },
   "feedback": {
     "heading": "Share your feedback",
-    "subheading": "Help us improve Pronto",
+    "subheading": "Help us improve Duollab Barber",
     "placeholder": "What's on your mind?",
     "placeholderGood": "What do you like most?",
     "placeholderBad": "What's not working for you?",
@@ -1051,7 +1031,7 @@
     "submit": "Submit",
     "sending": "Sending…",
     "thanks": "Thank you for your feedback!",
-    "thanksSub": "It helps us make Pronto better.",
+    "thanksSub": "It helps us make Duollab Barber better.",
     "close": "Close"
   },
   "clientDetail": {
@@ -1071,15 +1051,6 @@
       "tags": "Tags",
       "tagsPlaceholder": "tag1, tag2…",
       "whatsappNumber": "WhatsApp",
-      "messengers": "Messengers",
-      "connected": "Connected ✓",
-      "notConnected": "Not connected",
-      "telegram": "Telegram",
-      "viber": "Viber",
-      "telegramShareTitle": "Share this link with the client to connect Telegram notifications",
-      "telegramConnectFirst": "Connect Telegram bot in Settings first",
-      "copiedLink": "✓ Copied",
-      "copyLink": "Copy link",
       "phonePlaceholder": "+1 234 567 8900"
     },
     "phoneInvalid": "Please enter a valid phone number (digits only)",
@@ -1137,7 +1108,7 @@
     "unassigned": "—",
     "empty": "No sales yet",
     "total": "Total for period:",
-    "itemCount": "{count} item",
+    "itemCount": "{count} items",
     "itemCountPlural": "{count} items",
     "moreItems": "+ {count} more"
   },
@@ -1334,5 +1305,19 @@
     },
     "submitButton": "Add item",
     "cancelButton": "Cancel"
+  },
+  "apiErrors": {
+    "unauthorized": "Your session expired. Please sign in again.",
+    "businessNotFound": "Business not found.",
+    "notFound": "Item not found.",
+    "invalidForm": "Invalid form data.",
+    "invalidJson": "Invalid data.",
+    "noFile": "No file provided.",
+    "invalidType": "File type not allowed. Use {types}.",
+    "tooLarge": "File too large. Maximum size is {max}.",
+    "uploadFailed": "Could not upload the file. Please try again.",
+    "dbError": "Could not save. Please try again.",
+    "serverError": "Server error. Please try again.",
+    "invalidLocale": "Invalid language."
   }
 }

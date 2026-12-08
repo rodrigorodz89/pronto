@@ -25,12 +25,9 @@ interface Props {
 
 // Hints come from csvImport.platformHints.<id>; label null = translated "Other".
 const PLATFORMS = [
-  { id: 'fresha',   label: 'Fresha' },
-  { id: 'vagaro',   label: 'Vagaro' },
-  { id: 'booksy',   label: 'Booksy' },
-  { id: 'mindbody', label: 'Mindbody' },
-  { id: 'square',   label: 'Square' },
-  { id: 'other',    label: null },
+  { id: 'excel',  label: 'Excel' },
+  { id: 'google', label: 'Google Planilhas' },
+  { id: 'other',  label: null },
 ] as const
 
 const FIELD_LABEL_KEYS = {

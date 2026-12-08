@@ -133,8 +133,6 @@ export async function POST(req: NextRequest) {
 
   // Upsert client
   let clientId: string | null = null
-  let hasTelegram = false
-  let hasViber = false
   if (phone || email) {
     // BUG-8: search by all provided fields combined — avoids duplicate clients when
     // both phone and email are submitted but each matches a different existing record.
@@ -166,8 +164,6 @@ export async function POST(req: NextRequest) {
 
     if (existing) {
       clientId = existing.id
-      hasTelegram = !!existing.telegram_id
-      hasViber = !!existing.viber_user_id
       // BUG-10: update both name and email if different from stored value
       const updates: { name?: string; email?: string } = {}
       if (name && name !== existing.name) updates.name = name
@@ -255,5 +251,5 @@ export async function POST(req: NextRequest) {
     console.error('[api/book] email/confirm fetch error:', err)
   })
 
-  return NextResponse.json({ appointmentId: appt.id, clientId, hasTelegram, hasViber })
+  return NextResponse.json({ appointmentId: appt.id, clientId })
 }

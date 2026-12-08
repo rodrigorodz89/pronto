@@ -83,8 +83,6 @@ function getStatusStripe(status: string): string {
 const SOURCE_BADGE: Record<string, { label: string; pill: string }> = {
   online:   { label: 'Online',   pill: 'bg-blue-100 text-blue-700' },
   manual:   { label: 'Manual',   pill: 'bg-gray-100 text-gray-500' },
-  telegram: { label: 'Telegram', pill: 'bg-sky-100 text-sky-700' },
-  viber:    { label: 'Viber',    pill: 'bg-purple-100 text-purple-700' },
 }
 interface Employee { id: string; name: string }
 interface Service { id: string; name: string; duration_min: number; price: number }
@@ -158,7 +156,7 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
   useEffect(() => { setOrigin(window.location.origin) }, [])
   const bookingUrl = useMemo(() => {
     if (process.env.NEXT_PUBLIC_DEPLOYMENT_MODE === 'saas') {
-      const baseDomain = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://trypronto.app')
+      const baseDomain = (process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000')
         .replace(/^https?:\/\//, '').replace(/\/$/, '')
       return `https://${slug}.${baseDomain}/book`
     }
@@ -780,20 +778,20 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
             )}
             {confirmDelete ? (
               <div className="rounded-xl border border-red-200 bg-red-50 p-3 mb-2">
-                <p className="text-sm text-red-700 font-medium mb-2">Delete this appointment?</p>
+                <p className="text-sm text-red-700 font-medium mb-2">{t('detail.deleteConfirm')}</p>
                 <div className="flex gap-2">
                   <Button
                     className="flex-1 bg-red-500 hover:bg-red-600 text-white h-8 text-sm"
                     onClick={() => deleteAppointment(selectedAppt.id)}
                   >
-                    Delete
+                    {t('detail.deleteYes')}
                   </Button>
                   <Button
                     variant="outline"
                     className="flex-1 h-8 text-sm"
                     onClick={() => setConfirmDelete(false)}
                   >
-                    Cancel
+                    {t('detail.deleteNo')}
                   </Button>
                 </div>
               </div>
@@ -803,7 +801,7 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
                 className="w-full mb-2 text-red-500 border-red-200 hover:bg-red-50 hover:text-red-600"
                 onClick={() => setConfirmDelete(true)}
               >
-                Delete appointment
+                {t('detail.deleteButton')}
               </Button>
             )}
             <Button variant="outline" className="w-full" onClick={() => { setSelectedAppt(null); setConfirmDelete(false); setAssignError(null) }}>{t('detail.close')}</Button>

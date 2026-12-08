@@ -27,24 +27,6 @@ import {
   formatEmailDate,
   formatEmailTime,
 } from '@/lib/email'
-import {
-  sendTelegramMessage,
-  tplThankYou,
-  tplReactivation as tgTplReactivation,
-  tplBirthday as tgTplBirthday,
-  tplReminderClient as tgTplReminderClient,
-  tplThankYouClient as tgTplThankYouClient,
-  tplReactivationClient as tgTplReactivationClient,
-  tplBirthdayClient as tgTplBirthdayClient,
-} from '@/lib/telegram'
-import {
-  sendViberMessage,
-  tplThankYou as viberTplThankYou,
-  tplReminderClient as viberTplReminderClient,
-  tplThankYouClient as viberTplThankYouClient,
-  tplReactivation as viberTplReactivation,
-  tplBirthday as viberTplBirthday,
-} from '@/lib/viber'
 import { sendWhatsAppMessage } from '@/lib/whatsapp'
 import { waLang, waReminder, waThankYou, waReactivation, waBirthday } from '@/lib/wa-messages'
 
@@ -113,18 +95,6 @@ export async function GET(req: NextRequest) {
     const date = formatEmailDate(a.starts_at, tz, biz?.notification_language)
     const time = formatEmailTime(a.starts_at, tz, biz?.notification_language)
 
-    // Telegram → клиенту (владельцу reminder не нужен — он уже получил уведомление при создании записи)
-    if (biz?.telegram_bot_token && client?.telegram_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, client.telegram_id,
-        tgTplReminderClient({ clientName: client.name, serviceName: service?.name ?? '—', date, time, businessName: biz.name, address: biz.address ?? undefined })
-      )
-    }
-    // Viber → клиенту
-    if (biz?.viber_bot_token && client?.viber_user_id) {
-      await sendViberMessage(biz.viber_bot_token, client.viber_user_id,
-        viberTplReminderClient({ clientName: client.name, serviceName: service?.name ?? '—', date, time, businessName: biz.name, address: biz.address ?? undefined })
-      )
-    }
     // WhatsApp → client (whatsapp_number, else phone)
     if (client && (client.whatsapp_number || client.phone)) {
       await sendWhatsAppMessage(biz, client.whatsapp_number || client.phone,
@@ -184,18 +154,6 @@ export async function GET(req: NextRequest) {
     const date = formatEmailDate(a.starts_at, tz, biz?.notification_language)
     const time = formatEmailTime(a.starts_at, tz, biz?.notification_language)
 
-    // Telegram → клиенту (владельцу reminder не нужен — он уже получил уведомление при создании записи)
-    if (biz?.telegram_bot_token && client?.telegram_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, client.telegram_id,
-        tgTplReminderClient({ clientName: client.name, serviceName: service?.name ?? '—', date, time, businessName: biz.name, address: biz.address ?? undefined, isOneHour: true })
-      )
-    }
-    // Viber → клиенту
-    if (biz?.viber_bot_token && client?.viber_user_id) {
-      await sendViberMessage(biz.viber_bot_token, client.viber_user_id,
-        viberTplReminderClient({ clientName: client.name, serviceName: service?.name ?? '—', date, time, businessName: biz.name, address: biz.address ?? undefined, isOneHour: true })
-      )
-    }
     // WhatsApp → client (whatsapp_number, else phone)
     if (client && (client.whatsapp_number || client.phone)) {
       await sendWhatsAppMessage(biz, client.whatsapp_number || client.phone,
@@ -248,30 +206,6 @@ export async function GET(req: NextRequest) {
     const service = a.services as unknown as { name: string } | null
     const bookingUrl = biz?.slug ? `${APP_URL}/book/${biz.slug}` : undefined
 
-    // Telegram → владельцу
-    if (biz?.telegram_bot_token && biz?.telegram_chat_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, biz.telegram_chat_id,
-        tplThankYou({ clientName: client?.name ?? 'Walk-in', serviceName: service?.name ?? '—' })
-      )
-    }
-    // Telegram → клиенту
-    if (biz?.telegram_bot_token && client?.telegram_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, client.telegram_id,
-        tgTplThankYouClient({ clientName: client.name, serviceName: service?.name ?? '—', businessName: biz.name, bookingUrl })
-      )
-    }
-    // Viber → владельцу
-    if (biz?.viber_bot_token && biz?.viber_chat_id) {
-      await sendViberMessage(biz.viber_bot_token, biz.viber_chat_id,
-        viberTplThankYou({ clientName: client?.name ?? 'Walk-in', serviceName: service?.name ?? '—' })
-      )
-    }
-    // Viber → клиенту
-    if (biz?.viber_bot_token && client?.viber_user_id) {
-      await sendViberMessage(biz.viber_bot_token, client.viber_user_id,
-        viberTplThankYouClient({ clientName: client.name, serviceName: service?.name ?? '—', businessName: biz.name, bookingUrl })
-      )
-    }
     // WhatsApp → client
     if (client && (client.whatsapp_number || client.phone)) {
       await sendWhatsAppMessage(biz, client.whatsapp_number || client.phone,
@@ -314,24 +248,6 @@ export async function GET(req: NextRequest) {
     const { data: biz } = await supabase.from('businesses').select('id, currency, notification_language, name, slug, telegram_bot_token, telegram_chat_id, viber_bot_token, meta_whatsapp_phone_number_id, meta_whatsapp_access_token').eq('id', c.business_id).single()
     const bookingUrl = biz?.slug ? `${APP_URL}/book/${biz.slug}` : undefined
 
-    // Telegram → владельцу
-    if (biz?.telegram_bot_token && biz?.telegram_chat_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, biz.telegram_chat_id,
-        tgTplReactivation({ clientName: c.name })
-      )
-    }
-    // Telegram → клиенту
-    if (biz?.telegram_bot_token && c.telegram_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, c.telegram_id,
-        tgTplReactivationClient({ clientName: c.name, businessName: biz.name, bookingUrl })
-      )
-    }
-    // Viber → клиенту
-    if (biz?.viber_bot_token && c.viber_user_id) {
-      await sendViberMessage(biz.viber_bot_token, c.viber_user_id,
-        viberTplReactivation({ clientName: c.name, businessName: biz.name, bookingUrl })
-      )
-    }
     // WhatsApp → client
     if (c.whatsapp_number || c.phone) {
       await sendWhatsAppMessage(biz, c.whatsapp_number || c.phone,
@@ -371,24 +287,6 @@ export async function GET(req: NextRequest) {
     const { data: biz } = await supabase.from('businesses').select('id, currency, notification_language, name, slug, telegram_bot_token, telegram_chat_id, viber_bot_token, meta_whatsapp_phone_number_id, meta_whatsapp_access_token').eq('id', c.business_id).single()
     const bookingUrl = biz?.slug ? `${APP_URL}/book/${biz.slug}` : undefined
 
-    // Telegram → владельцу
-    if (biz?.telegram_bot_token && biz?.telegram_chat_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, biz.telegram_chat_id,
-        tgTplBirthday({ clientName: c.name })
-      )
-    }
-    // Telegram → клиенту
-    if (biz?.telegram_bot_token && c.telegram_id) {
-      await sendTelegramMessage(biz.telegram_bot_token, c.telegram_id,
-        tgTplBirthdayClient({ clientName: c.name, businessName: biz.name, bookingUrl })
-      )
-    }
-    // Viber → клиенту
-    if (biz?.viber_bot_token && c.viber_user_id) {
-      await sendViberMessage(biz.viber_bot_token, c.viber_user_id,
-        viberTplBirthday({ clientName: c.name, businessName: biz.name, bookingUrl })
-      )
-    }
     // WhatsApp → client
     if (c.whatsapp_number || c.phone) {
       await sendWhatsAppMessage(biz, c.whatsapp_number || c.phone,

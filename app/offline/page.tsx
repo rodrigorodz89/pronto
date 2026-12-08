@@ -8,7 +8,7 @@ export const dynamic = 'force-static'
 
 export default function OfflinePage() {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body style={{ margin: 0, fontFamily: 'system-ui, sans-serif', background: '#f9fafb' }}>
         <div
           style={{
@@ -62,13 +62,13 @@ export default function OfflinePage() {
                 margin: '0 0 8px',
               }}
             >
-              You&apos;re offline
+              Você está sem internet
             </h1>
 
             {/* Message */}
             <p style={{ color: '#6b7280', fontSize: '15px', lineHeight: 1.6, margin: '0 0 24px' }}>
-              Check your internet connection. If you already opened the POS terminal this session,
-              you can still complete sales — they will sync automatically when you reconnect.
+              Confira a sua conexão. Se o caixa já estava aberto nesta sessão, você ainda pode
+              registrar vendas: elas serão sincronizadas quando a internet voltar.
             </p>
 
             {/* Action */}
@@ -85,11 +85,11 @@ export default function OfflinePage() {
                 textDecoration: 'none',
               }}
             >
-              Open POS Terminal
+              Abrir o caixa
             </a>
 
             <p style={{ color: '#9ca3af', fontSize: '13px', marginTop: '16px' }}>
-              Pronto — Your data, your server.
+              Duollab Barber
             </p>
           </div>
         </div>

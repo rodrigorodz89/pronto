@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import fs from 'fs'
 import path from 'path'
 
-const BASE_URL = 'https://trypronto.app'
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
 
 // Filesystem path segments that disqualify a page (route groups with these names)
 const EXCLUDED_FS_SEGMENTS = ['(dashboard)', 'api']
@@ -17,9 +17,6 @@ const EXCLUDED_ROUTE_PREFIXES = [
 // Priority map for known routes; everything else gets 0.6
 const ROUTE_PRIORITIES: Record<string, number> = {
   '/': 1.0,
-  '/es': 0.9,
-  '/es/precios': 0.8,
-  '/es/para': 0.85,
   '/register': 0.7,
   '/login': 0.5,
 }
@@ -91,7 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(({ file }) => !hasNoIndex(file))
     .map(({ route }) => ({
       url: `${BASE_URL}${route}`,
-      changeFrequency: (['/', '/es', '/es/para'].includes(route) ? 'weekly' : 'monthly') as MetadataRoute.Sitemap[number]['changeFrequency'],
+      changeFrequency: (route === '/' ? 'weekly' : 'monthly') as MetadataRoute.Sitemap[number]['changeFrequency'],
       priority: getPriority(route),
       lastModified: new Date(),
     }))

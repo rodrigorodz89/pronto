@@ -44,7 +44,6 @@ interface Props {
   currency: string
   timezone: string
   businessId: string
-  telegramBotUsername: string | null
 }
 
 const statusColors: Record<string, string> = {
@@ -71,7 +70,7 @@ function validateBirthday(birthday: string, invalidMsg: string): string | null {
   return null
 }
 
-export function ClientDetailView({ client: initial, appointments, currency, timezone, businessId, telegramBotUsername }: Props) {
+export function ClientDetailView({ client: initial, appointments, currency, timezone, businessId }: Props) {
   const supabase = createClient()
   const router = useRouter()
   const t = useTranslations('clientDetail')
@@ -87,21 +86,8 @@ export function ClientDetailView({ client: initial, appointments, currency, time
     whatsapp_number: initial.whatsapp_number ?? '',
   })
   const [saving, setSaving] = useState(false)
-  const [copied, setCopied] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [editErrors, setEditErrors] = useState<{ phone?: string; birthday?: string }>({})
-
-  const telegramInviteLink = telegramBotUsername
-    ? `https://t.me/${telegramBotUsername}?start=client_${initial.id}`
-    : null
-
-  function copyTelegramLink() {
-    if (!telegramInviteLink) return
-    navigator.clipboard.writeText(telegramInviteLink).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
-  }
 
   async function save() {
     const phoneErr = validatePhone(form.phone, t('phoneInvalid'))
@@ -276,35 +262,6 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                   </Button>
                 </div>
 
-                {/* Messenger connection status — read-only, set via bot /link command */}
-                <div className="pt-3 border-t border-gray-100 space-y-1.5">
-                  <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">{t('fields.messengers')}</p>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-500">Telegram</span>
-                    {client.telegram_id
-                      ? <span className="text-green-600 font-medium">{t('fields.connected')}</span>
-                      : (
-                        <div className="flex items-center gap-2">
-                          <span className="text-gray-400">{t('fields.notConnected')}</span>
-                          <button
-                            type="button"
-                            onClick={copyTelegramLink}
-                            disabled={!telegramInviteLink}
-                            title={telegramInviteLink ? t('fields.telegramShareTitle') : t('fields.telegramConnectFirst')}
-                            className="text-xs px-2 py-0.5 rounded border border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                          >
-                            {copied ? t('fields.copiedLink') : t('fields.copyLink')}
-                          </button>
-                        </div>
-                      )}
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-500">Viber</span>
-                    {client.viber_user_id
-                      ? <span className="text-green-600 font-medium">{t('fields.connected')}</span>
-                      : <span className="text-gray-400">{t('fields.notConnected')}</span>}
-                  </div>
-                </div>
               </div>
             ) : (
               <div className="space-y-3 text-sm">
@@ -341,36 +298,6 @@ export function ClientDetailView({ client: initial, appointments, currency, time
                     </a>
                   </div>
                 )}
-
-                {/* Messenger connection status */}
-                <div className="pt-2 border-t border-gray-100 space-y-1.5">
-                  <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">{t('fields.messengers')}</p>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Telegram</span>
-                    {client.telegram_id
-                      ? <span className="text-green-600 font-medium">{t('fields.connected')}</span>
-                      : (
-                        <div className="flex items-center gap-2">
-                          <span className="text-gray-400">{t('fields.notConnected')}</span>
-                          <button
-                            type="button"
-                            onClick={copyTelegramLink}
-                            disabled={!telegramInviteLink}
-                            title={telegramInviteLink ? t('fields.telegramShareTitle') : t('fields.telegramConnectFirst')}
-                            className="text-xs px-2 py-0.5 rounded border border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                          >
-                            {copied ? t('fields.copiedLink') : t('fields.copyLink')}
-                          </button>
-                        </div>
-                      )}
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Viber</span>
-                    {client.viber_user_id
-                      ? <span className="text-green-600 font-medium">{t('fields.connected')}</span>
-                      : <span className="text-gray-400">{t('fields.notConnected')}</span>}
-                  </div>
-                </div>
 
                 {client.notes && (
                   <div className="mt-3 p-3 bg-gray-50 rounded-lg text-gray-600 text-xs leading-relaxed">

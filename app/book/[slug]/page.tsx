@@ -3,8 +3,6 @@ export const dynamic = 'force-dynamic'
 import { createServiceClient } from '@/lib/supabase/service'
 import { notFound } from 'next/navigation'
 import { PublicBookingForm } from './booking-form'
-import { getTelegramBotInfo } from '@/lib/telegram'
-import { getViberBotInfo } from '@/lib/viber'
 import { NextIntlClientProvider, createTranslator } from 'next-intl'
 import { Clock, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react'
 import { computeEffectiveHours, type DayHours } from '@/lib/booking-availability'
@@ -61,19 +59,10 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
   const messages = await loadMessages(locale)
   const t = createTranslator({ locale, messages, namespace: 'publicBooking' })
 
-  // Tokens fetched server-side only — never serialised to the client
-  const { data: bizTokens } = await supabase
-    .from('businesses')
-    .select('telegram_bot_token, viber_bot_token')
-    .eq('id', business.id)
-    .maybeSingle()
-
   const [
     { data: services },
     { data: employees },
     { data: businessHours },
-    telegramInfo,
-    viberInfo,
   ] = await Promise.all([
     supabase
       .from('services')
@@ -92,16 +81,8 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
       .select('day_of_week, is_open, open_time, close_time, break_start, break_end')
       .eq('business_id', business.id)
       .order('day_of_week'),
-    bizTokens?.telegram_bot_token
-      ? getTelegramBotInfo(bizTokens.telegram_bot_token)
-      : Promise.resolve({ ok: false as const }),
-    bizTokens?.viber_bot_token
-      ? getViberBotInfo(bizTokens.viber_bot_token)
-      : Promise.resolve({ ok: false as const }),
   ])
 
-  const telegramBotUsername = telegramInfo.ok ? (telegramInfo as { ok: true; result: { username: string } }).result?.username ?? null : null
-  const viberBotUri = viberInfo.ok ? (viberInfo as { ok: true; uri?: string }).uri ?? null : null
 
   const { accent, onAccent } = accentColors(business.brand_color)
 
@@ -243,8 +224,6 @@ export default async function PublicBookingPage(props: { params: Promise<{ slug:
               employees={employees ?? []}
               workingHours={businessHours ?? []}
               todayIso={now.iso}
-              telegramBotUsername={telegramBotUsername}
-              viberBotUri={viberBotUri}
             />
           </section>
 

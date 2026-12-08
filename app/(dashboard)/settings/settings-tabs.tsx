@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -68,16 +68,6 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     ? searchParams.get('tab')
     : 'general') as Tab
   const [tab, setTab] = useState<Tab>(initialTab)
-  const [webhookStatus, setWebhookStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
-  const [webhookMsg, setWebhookMsg] = useState('')
-  const [viberWebhookStatus, setViberWebhookStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle')
-  const [viberWebhookMsg, setViberWebhookMsg] = useState('')
-  // One-time owner links (valid 15 minutes, work once) from /api/business/owner-chat-link; the owner chat is bound ONLY through them.
-  type OwnerLink = { url: string; expired: boolean; botName: string }
-  const [tgLink, setTgLink] = useState<OwnerLink | null>(null)
-  const [viberLink, setViberLink] = useState<OwnerLink | null>(null)
-  const [linkError, setLinkError] = useState<{ telegram: string; viber: string }>({ telegram: '', viber: '' })
-  const linkTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({})
   const [biz, setBiz] = useState(initial)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -275,7 +265,6 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     await supabase.from('businesses').update({
       name: bizName, slug: cleanSlug, type: biz.type, phone: biz.phone, email: biz.email, address: bizAddress,
       timezone: biz.timezone, currency: biz.currency,
-      telegram_bot_token: biz.telegram_bot_token, viber_bot_token: biz.viber_bot_token,
       owner_whatsapp: biz.owner_whatsapp,
       email_provider: biz.email_provider,
       smtp_host: biz.smtp_host, smtp_port: biz.smtp_port, smtp_user: biz.smtp_user,
@@ -344,88 +333,6 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     router.refresh()
   }
 
-  async function requestOwnerLink(ch: 'telegram' | 'viber') {
-    const set = ch === 'telegram' ? setTgLink : setViberLink
-    clearTimeout(linkTimers.current[ch])
-    try {
-      const res = await fetch('/api/business/owner-chat-link', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ channel: ch }),
-      })
-      const json = await res.json().catch(() => ({}))
-      if (!res.ok || !json.url) {
-        set(null)
-        setLinkError((e) => ({ ...e, [ch]: json.error ?? 'Unknown error' }))
-        return
-      }
-      setLinkError((e) => ({ ...e, [ch]: '' }))
-      set({ url: json.url, expired: false, botName: json.botName ?? '' })
-      linkTimers.current[ch] = setTimeout(
-        () => set((l) => (l ? { ...l, expired: true } : l)),
-        Math.max(0, Number(json.expiresIn ?? 0) * 1000 - 5000),
-      )
-    } catch {
-      set(null)
-      setLinkError((e) => ({ ...e, [ch]: 'Unknown error' }))
-    }
-  }
-
-  const ownerLinkBlock = (ch: 'telegram' | 'viber') => {
-    const link = ch === 'telegram' ? tgLink : viberLink
-    const err = linkError[ch]
-    if (!link && !err) return null
-    return (
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        {link && !link.expired && (
-          <Button asChild size="sm" className="h-auto min-h-8 max-w-full whitespace-normal break-all">
-            <a href={link.url} {...(ch === 'telegram' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-              {ch === 'telegram' ? link.botName || 'Telegram' : t('notifications.viber.openButton')}
-            </a>
-          </Button>
-        )}
-        {link?.expired && (
-          <Button variant="outline" size="sm" onClick={() => void requestOwnerLink(ch)}>
-            {t(`notifications.${ch}.newLink`)}
-          </Button>
-        )}
-        {err && <span className="text-xs text-red-700">{err}</span>}
-      </div>
-    )
-  }
-
-  async function connectViber() {
-    setViberWebhookStatus('loading')
-    setViberWebhookMsg('')
-    await supabase.from('businesses').update({ viber_bot_token: biz.viber_bot_token }).eq('id', biz.id)
-    const res = await fetch('/api/viber/set-webhook', { method: 'POST' })
-    const json = await res.json()
-    if (json.ok) {
-      setViberWebhookStatus('ok')
-      setViberWebhookMsg(`Connected! Bot: ${json.botName}.`)
-      void requestOwnerLink('viber')
-    } else {
-      setViberWebhookStatus('error')
-      setViberWebhookMsg(json.error ?? 'Unknown error')
-    }
-  }
-
-  async function connectTelegram() {
-    setWebhookStatus('loading')
-    setWebhookMsg('')
-    await supabase.from('businesses').update({ telegram_bot_token: biz.telegram_bot_token }).eq('id', biz.id)
-    const res = await fetch('/api/telegram/set-webhook', { method: 'POST' })
-    const json = await res.json()
-    if (json.ok) {
-      setWebhookStatus('ok')
-      setWebhookMsg(`Connected! Bot: @${json.botUsername}.`)
-      void requestOwnerLink('telegram')
-    } else {
-      setWebhookStatus('error')
-      setWebhookMsg(json.error ?? 'Unknown error')
-    }
-  }
-
   async function deleteEmployee(id: string) {
     await supabase.from('employees').delete().eq('id', id)
     setEmployees((prev) => prev.filter((e) => e.id !== id))
@@ -452,28 +359,28 @@ export function SettingsTabs({ business: initial, services: initServices, employ
   ]
 
   const CURRENCIES: { value: string; label: string }[] = [
-    { value: 'USD', label: '🇺🇸 USD — US Dollar' },
-    { value: 'AUD', label: '🇦🇺 AUD — Australian Dollar' },
-    { value: 'NZD', label: '🇳🇿 NZD — New Zealand Dollar' },
+    { value: 'BRL', label: '🇧🇷 BRL — Real brasileiro' },
+    { value: 'USD', label: '🇺🇸 USD — Dólar americano' },
     { value: 'EUR', label: '🇪🇺 EUR — Euro' },
-    { value: 'GBP', label: '🇬🇧 GBP — British Pound' },
-    { value: 'AED', label: '🇦🇪 AED — UAE Dirham' },
-    { value: 'SAR', label: '🇸🇦 SAR — Saudi Riyal' },
-    { value: 'TRY', label: '🇹🇷 TRY — Turkish Lira' },
-    { value: 'UAH', label: '🇺🇦 UAH — Ukrainian Hryvnia' },
-    { value: 'RUB', label: '🇷🇺 RUB — Russian Ruble' },
-    { value: 'KZT', label: '🇰🇿 KZT — Kazakhstani Tenge' },
-    { value: 'GEL', label: '🇬🇪 GEL — Georgian Lari' },
-    { value: 'BRL', label: '🇧🇷 BRL — Brazilian Real' },
-    { value: 'MXN', label: '🇲🇽 MXN — Mexican Peso' },
-    { value: 'INR', label: '🇮🇳 INR — Indian Rupee' },
-    { value: 'THB', label: '🇹🇭 THB — Thai Baht' },
-    { value: 'JPY', label: '🇯🇵 JPY — Japanese Yen' },
-    { value: 'CNY', label: '🇨🇳 CNY — Chinese Yuan' },
-    { value: 'PLN', label: '🇵🇱 PLN — Polish Złoty' },
-    { value: 'RON', label: '🇷🇴 RON — Romanian Leu' },
-    { value: 'ARS', label: '🇦🇷 ARS — Argentine Peso' },
-    { value: 'other', label: '✏️ Other (enter manually)' },
+    { value: 'ARS', label: '🇦🇷 ARS — Peso argentino' },
+    { value: 'MXN', label: '🇲🇽 MXN — Peso mexicano' },
+    { value: 'GBP', label: '🇬🇧 GBP — Libra esterlina' },
+    { value: 'AUD', label: '🇦🇺 AUD — Dólar australiano' },
+    { value: 'NZD', label: '🇳🇿 NZD — Dólar neozelandês' },
+    { value: 'AED', label: '🇦🇪 AED — Dirham dos Emirados' },
+    { value: 'SAR', label: '🇸🇦 SAR — Rial saudita' },
+    { value: 'TRY', label: '🇹🇷 TRY — Lira turca' },
+    { value: 'UAH', label: '🇺🇦 UAH — Hryvnia ucraniana' },
+    { value: 'RUB', label: '🇷🇺 RUB — Rublo russo' },
+    { value: 'KZT', label: '🇰🇿 KZT — Tenge cazaque' },
+    { value: 'GEL', label: '🇬🇪 GEL — Lari georgiano' },
+    { value: 'INR', label: '🇮🇳 INR — Rupia indiana' },
+    { value: 'THB', label: '🇹🇭 THB — Baht tailandês' },
+    { value: 'JPY', label: '🇯🇵 JPY — Iene japonês' },
+    { value: 'CNY', label: '🇨🇳 CNY — Yuan chinês' },
+    { value: 'PLN', label: '🇵🇱 PLN — Zloty polonês' },
+    { value: 'RON', label: '🇷🇴 RON — Leu romeno' },
+    { value: 'other', label: `✏️ ${t('general.currencyOther')}` },
   ]
 
   const isKnownCurrency = CURRENCIES.some((c) => c.value !== 'other' && c.value === biz.currency)
@@ -1073,90 +980,6 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                   </p>
                 </div>
               )}
-            </div>
-
-            <hr className="border-gray-100" />
-
-            {/* Telegram */}
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm font-medium text-gray-900">{t('notifications.telegram.label')}</span>
-                {biz.telegram_chat_id
-                  ? <Badge variant="success"><CheckCircle2 className="w-3 h-3 mr-1" />{t('notifications.telegram.connected')}</Badge>
-                  : <Badge variant="secondary">{t('notifications.telegram.notSet')}</Badge>}
-              </div>
-
-              <ol className="text-xs text-gray-500 space-y-1 mb-3 list-decimal list-inside">
-                <li dangerouslySetInnerHTML={{ __html: t.raw('notifications.telegram.step1') }} />
-                <li>{t('notifications.telegram.step2')}</li>
-                <li dangerouslySetInnerHTML={{ __html: t.raw('notifications.telegram.step3') }} />
-              </ol>
-
-              <div className="flex gap-2 min-w-0">
-                <input type="text" value={biz.telegram_bot_token ?? ''}
-                  onChange={(e) => setBiz((b) => ({ ...b, telegram_bot_token: e.target.value }))}
-                  placeholder={t('notifications.telegram.placeholder')}
-                  className="min-w-0 flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                <Button onClick={connectTelegram} disabled={webhookStatus === 'loading' || !biz.telegram_bot_token} variant="outline" className="shrink-0">
-                  {webhookStatus === 'loading'
-                    ? <Loader2 className="w-4 h-4 animate-spin" />
-                    : t('notifications.telegram.connectButton')}
-                </Button>
-              </div>
-
-              {webhookStatus === 'ok' && (
-                <div className="mt-2 flex items-start gap-2 text-xs text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" />{webhookMsg}
-                </div>
-              )}
-              {webhookStatus === 'error' && (
-                <div className="mt-2 flex items-start gap-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                  <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{webhookMsg}
-                </div>
-              )}
-              {ownerLinkBlock('telegram')}
-            </div>
-
-            <hr className="border-gray-100" />
-
-            {/* Viber */}
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm font-medium text-gray-900">{t('notifications.viber.label')}</span>
-                {initial.viber_chat_id
-                  ? <Badge variant="success"><CheckCircle2 className="w-3 h-3 mr-1" />{t('notifications.viber.connected')}</Badge>
-                  : <Badge variant="secondary">{t('notifications.viber.notSet')}</Badge>}
-              </div>
-
-              <ol className="text-xs text-gray-500 space-y-1 mb-3 list-decimal list-inside">
-                <li dangerouslySetInnerHTML={{ __html: t.raw('notifications.viber.step1') }} />
-                <li>{t('notifications.viber.step2')}</li>
-                <li dangerouslySetInnerHTML={{ __html: t.raw('notifications.viber.step3') }} />
-              </ol>
-
-              <div className="flex gap-2 min-w-0">
-                <input type="text" value={biz.viber_bot_token ?? ''}
-                  onChange={(e) => setBiz((b) => ({ ...b, viber_bot_token: e.target.value }))}
-                  placeholder={t('notifications.viber.placeholder')}
-                  className="min-w-0 flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                <Button onClick={connectViber} disabled={viberWebhookStatus === 'loading' || !biz.viber_bot_token} variant="outline" className="shrink-0">
-                  {viberWebhookStatus === 'loading'
-                    ? <Loader2 className="w-4 h-4 animate-spin" />
-                    : t('notifications.viber.connectButton')}
-                </Button>
-              </div>
-
-              {viberWebhookStatus === 'ok' && (
-                <div className="mt-2 flex items-start gap-2 text-xs text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" />{viberWebhookMsg}
-                </div>
-              )}
-              {viberWebhookStatus === 'error' && (
-                <div className="mt-2 flex items-start gap-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                  <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{viberWebhookMsg}
-                </div>
-              )}
-              {ownerLinkBlock('viber')}
             </div>
 
             <hr className="border-gray-100" />

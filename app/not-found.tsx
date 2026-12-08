@@ -22,9 +22,9 @@ export default function NotFound() {
       }}
     >
       <p style={{ fontSize: '2.5rem', fontWeight: 700, margin: 0 }}>404</p>
-      <h1 style={{ fontSize: '1.125rem', fontWeight: 600, margin: 0 }}>Page not found</h1>
+      <h1 style={{ fontSize: '1.125rem', fontWeight: 600, margin: 0 }}>Página não encontrada</h1>
       <p style={{ margin: 0, color: '#64748b', maxWidth: '28rem' }}>
-        The page you&rsquo;re looking for doesn&rsquo;t exist or may have moved.
+        A página que você procura não existe ou mudou de endereço.
       </p>
       <Link
         href="/"
@@ -39,7 +39,7 @@ export default function NotFound() {
           textDecoration: 'none',
         }}
       >
-        Go to homepage
+        Voltar para o início
       </Link>
     </main>
   )

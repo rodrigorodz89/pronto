@@ -2,53 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
 import { sendBookingConfirmation, formatEmailDate, formatEmailTime } from '@/lib/email'
 import { buildGCalUrlFromISO } from '@/lib/gcal'
-import { sendTelegramMessage, tplNewBooking, tplReminderClient as tgTplConfirmClient } from '@/lib/telegram'
-import { sendViberMessage, tplNewBooking as viberTplNewBooking } from '@/lib/viber'
 import { sendWhatsAppMessage } from '@/lib/whatsapp'
 import { waConfirmation, waLang, waOwnerNewBooking } from '@/lib/wa-messages'
-
-// Telegram confirmation template for client
-function tplConfirmClient(opts: {
-  clientName: string
-  serviceName: string
-  date: string
-  time: string
-  businessName: string
-  address?: string
-}): string {
-  const lines = [
-    `✅ <b>Booking confirmed!</b>`,
-    ``,
-    `👤 ${opts.clientName}`,
-    `📋 ${opts.serviceName}`,
-    `🕐 ${opts.date} at ${opts.time}`,
-    `🏠 ${opts.businessName}`,
-  ]
-  if (opts.address) lines.push(`📍 ${opts.address}`)
-  lines.push(``, `We'll remind you before the appointment.`)
-  return lines.join('\n')
-}
-
-function viberTplConfirmClient(opts: {
-  clientName: string
-  serviceName: string
-  date: string
-  time: string
-  businessName: string
-  address?: string
-}): string {
-  const lines = [
-    `✅ Booking confirmed!`,
-    ``,
-    `👤 ${opts.clientName}`,
-    `📋 ${opts.serviceName}`,
-    `🕐 ${opts.date} at ${opts.time}`,
-    `🏠 ${opts.businessName}`,
-  ]
-  if (opts.address) lines.push(`📍 ${opts.address}`)
-  lines.push(``, `We'll remind you before the appointment.`)
-  return lines.join('\n')
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -104,70 +59,6 @@ export async function POST(req: NextRequest) {
     const tz = biz?.timezone ?? 'UTC'
     const date = formatEmailDate(appt.starts_at, tz, biz?.notification_language)
     const time = formatEmailTime(appt.starts_at, tz, biz?.notification_language)
-
-    // ── Telegram → владельцу ────────────────────────────────────────────────
-    if (biz?.telegram_bot_token && biz?.telegram_chat_id) {
-      await sendTelegramMessage(
-        biz.telegram_bot_token,
-        biz.telegram_chat_id,
-        tplNewBooking({
-          clientName: client?.name ?? 'Walk-in',
-          serviceName: service?.name ?? '—',
-          date,
-          time,
-          employeeName: employee?.name,
-          source: appt.source ?? undefined,
-        })
-      )
-    }
-
-    // ── Telegram → клиенту (если уже подключён) ─────────────────────────────
-    if (biz?.telegram_bot_token && client?.telegram_id) {
-      await sendTelegramMessage(
-        biz.telegram_bot_token,
-        client.telegram_id,
-        tplConfirmClient({
-          clientName: client.name,
-          serviceName: service?.name ?? '—',
-          date,
-          time,
-          businessName: biz.name,
-          address: biz.address ?? undefined,
-        })
-      )
-    }
-
-    // ── Viber → владельцу ───────────────────────────────────────────────────
-    if (biz?.viber_bot_token && biz?.viber_chat_id) {
-      await sendViberMessage(
-        biz.viber_bot_token,
-        biz.viber_chat_id,
-        viberTplNewBooking({
-          clientName: client?.name ?? 'Walk-in',
-          serviceName: service?.name ?? '—',
-          date,
-          time,
-          employeeName: employee?.name,
-          source: appt.source ?? undefined,
-        })
-      )
-    }
-
-    // ── Viber → клиенту (если уже подключён) ────────────────────────────────
-    if (biz?.viber_bot_token && client?.viber_user_id) {
-      await sendViberMessage(
-        biz.viber_bot_token,
-        client.viber_user_id,
-        viberTplConfirmClient({
-          clientName: client.name,
-          serviceName: service?.name ?? '—',
-          date,
-          time,
-          businessName: biz.name,
-          address: biz.address ?? undefined,
-        })
-      )
-    }
 
     // ── WhatsApp (fork Duollab: the business's own number via WAHA) ─────────
     // Clients who book on the public page only leave `phone`; in Brazil that is
@@ -243,8 +134,8 @@ export async function POST(req: NextRequest) {
     await sendBookingConfirmation({
       lang: biz?.notification_language,
       to: recipientEmail,
-      clientName: client?.name ?? 'Guest',
-      businessName: biz?.name ?? 'Your appointment',
+      clientName: client?.name ?? '',
+      businessName: biz?.name ?? '',
       serviceName: service?.name ?? '—',
       date,
       time,

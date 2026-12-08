@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { apiError } from '@/lib/api-error'
 
 interface ImportRow {
   name?: string
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
   const supabase = await createClient()
   const { data: { user }, error: authError } = await supabase.auth.getUser()
   if (authError || !user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return await apiError('unauthorized', 401)
   }
 
   // ── Get business ──────────────────────────────────────────────────────────
@@ -32,7 +33,7 @@ export async function POST(req: NextRequest) {
 
   if (!business) {
     console.error('[clients/import] authenticated owner has no business row:', user.id)
-    return NextResponse.json({ error: 'Business not found' }, { status: 404 })
+    return await apiError('businessNotFound', 404)
   }
 
   // ── Parse body ────────────────────────────────────────────────────────────
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json()
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+    return await apiError('invalidJson', 400)
   }
 
   const rawRows: ImportRow[] = Array.isArray(body?.clients) ? body.clients : []
@@ -91,7 +92,7 @@ export async function POST(req: NextRequest) {
 
     if (error) {
       console.error('[import] upsert error (with phone):', error.message)
-      return NextResponse.json({ error: 'Database error' }, { status: 500 })
+      return await apiError('dbError', 500)
     }
 
     imported += data?.length ?? 0
@@ -116,7 +117,7 @@ export async function POST(req: NextRequest) {
 
     if (error) {
       console.error('[import] insert error (no phone):', error.message)
-      return NextResponse.json({ error: 'Database error' }, { status: 500 })
+      return await apiError('dbError', 500)
     }
 
     imported += data?.length ?? 0

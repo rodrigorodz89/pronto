@@ -16,7 +16,7 @@ export default function GlobalError({
   }
 
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body
         style={{
           margin: 0,
@@ -34,9 +34,9 @@ export default function GlobalError({
           background: '#fff',
         }}
       >
-        <h1 style={{ fontSize: '1.125rem', fontWeight: 600, margin: 0 }}>Something went wrong</h1>
+        <h1 style={{ fontSize: '1.125rem', fontWeight: 600, margin: 0 }}>Algo deu errado</h1>
         <p style={{ margin: 0, color: '#64748b', maxWidth: '28rem' }}>
-          An unexpected error occurred. Try again, or head back to the homepage.
+          Aconteceu um erro inesperado. Tente de novo ou volte para o início.
         </p>
         <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
           <button
@@ -52,7 +52,7 @@ export default function GlobalError({
               cursor: 'pointer',
             }}
           >
-            Try again
+            Tentar de novo
           </button>
           {/*
             Plain <a>, not next/link: global-error replaces the root layout, so
@@ -71,7 +71,7 @@ export default function GlobalError({
               textDecoration: 'none',
             }}
           >
-            Go to homepage
+            Voltar para o início
           </a>
         </div>
       </body>

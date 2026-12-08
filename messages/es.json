@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Pronto — Gestión empresarial para negocios de servicios",
-    "description": "POS, CRM, Inventario y Notificaciones omnicanal. Tus datos, tu servidor. Sin comisiones. Instalación en un comando."
+    "title": "Duollab Barber — Gestión para barberías",
+    "description": "Reservas online, caja, clientes, inventario, comisiones y recordatorios por WhatsApp para tu barbería."
   },
   "brand": {
-    "name": "Pronto",
-    "tagline": "Gestión empresarial · Sin comisiones"
+    "name": "Duollab Barber",
+    "tagline": "Gestión para barberías"
   },
   "nav": {
     "pricing": "Precios",
@@ -33,7 +33,7 @@
     "pricingSubheading": "O autoalójalo gratis —",
     "pricingSubheadingLink": "clona en GitHub",
     "mostPopular": "Más popular",
-    "footer": "Pronto © 2026 · Licencia MIT",
+    "footer": "Duollab Barber © 2026 · Licencia MIT",
     "plans": {
       "free": {
         "name": "Gratis",
@@ -127,7 +127,7 @@
     }
   },
   "onboarding": {
-    "logo": "Pronto",
+    "logo": "Duollab Barber",
     "intro": "Configura tu negocio en 3 pasos",
     "steps": {
       "businessType": "Tipo de negocio",
@@ -152,7 +152,7 @@
       "bizNamePlaceholder": "Salón de Maya",
       "businessTypeLabel": "Tipo de negocio",
       "continue": "Continuar",
-      "slugLabel": "Tu URL en Pronto",
+      "slugLabel": "Tu URL en Duollab Barber",
       "slugHint": "Letras minúsculas, números y guiones · 3–30 caracteres",
       "slugChecking": "Verificando…",
       "slugAvailable": "Disponible ✓",
@@ -172,7 +172,7 @@
       "continue": "Continuar"
     },
     "checklist": {
-      "title": "Comenzar con Pronto",
+      "title": "Comenzar con Duollab Barber",
       "progress": "{done} de {total} completado",
       "step1": "Perfil del negocio creado",
       "step2": "Agrega tu primer servicio",
@@ -197,12 +197,12 @@
     },
     "step2": {
       "heading": "Configura las notificaciones",
-      "subheading": "El correo funciona desde el primer momento. Opcionalmente conecta Telegram, Viber o WhatsApp después en Configuración → Notificaciones.",
+      "subheading": "El correo funciona desde el principio. Si quieres, conecta el WhatsApp de la barbería después en Configuración → Notificaciones.",
       "emailChannel": "Correo electrónico (Resend / SMTP)",
       "emailChannelSub": "Confirmaciones y recordatorios de reservas",
       "emailChannelStatus": "Activado automáticamente",
-      "messengerChannel": "Telegram · Viber · WhatsApp",
-      "messengerChannelSub": "Agrega los tokens después en Configuración → Notificaciones",
+      "messengerChannel": "WhatsApp",
+      "messengerChannelSub": "Conecta el número después en Configuración → Notificaciones",
       "messengerChannelStatus": "Opcional",
       "back": "Atrás",
       "settingUp": "Configurando…",
@@ -307,7 +307,16 @@
     "offlineSyncNow": "Sincronizar ahora",
     "offlineSavedReceipt": "Guardado sin conexión. Se sincronizará cuando haya internet.",
     "saveOffline": "Guardar sin conexión · {amount}",
-    "durationMin": "{min} min"
+    "durationMin": "{min} min",
+    "saveClient": {
+      "title": "¿Guardar este cliente en tu base?",
+      "name": "Nombre *",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "notes": "Notas",
+      "skip": "Ahora no",
+      "save": "Guardar cliente"
+    }
   },
   "crm": {
     "title": "Clientes",
@@ -339,7 +348,7 @@
     "moreActions": "Más acciones",
     "import": {
       "title": "Importar productos",
-      "uploadHint": "¿Tienes una lista de precios de proveedor en Excel o CSV? Súbela directamente — Pronto detectará las columnas automáticamente.",
+      "uploadHint": "¿Tienes una lista de precios de proveedor en Excel o CSV? Súbela directamente — Duollab Barber detectará las columnas automáticamente.",
       "dropzone": "Arrastra el archivo aquí o haz clic para buscar",
       "dropzoneFormats": ".xlsx  ·  .xls  ·  .csv",
       "orSeparator": "o",
@@ -505,11 +514,13 @@
       "employeeLabel": "Empleado:",
       "chargeButton": "Cobrar",
       "close": "Cerrar",
-      "deleteButton": "Eliminar reserva",
+      "deleteButton": "Eliminar cita",
       "onlineLabel": "Online",
-      "deleteConfirm": "¿Eliminar esta reserva?",
+      "deleteConfirm": "¿Eliminar esta cita?",
       "deleteConfirmYes": "Eliminar",
-      "unassigned": "Sin asignar"
+      "unassigned": "Sin asignar",
+      "deleteYes": "Eliminar",
+      "deleteNo": "Cancelar"
     },
     "errors": {
       "noStaff": "No hay personal activo disponible para esta reserva. Agrega un empleado en Configuración o selecciona un empleado específico.",
@@ -639,7 +650,8 @@
       "coverFormats": "PNG, JPG o WebP · hasta 5 MB",
       "coverErrorRemove": "Error al eliminar la foto de portada.",
       "coverRemove": "Quitar portada",
-      "coverRemoving": "Quitando…"
+      "coverRemoving": "Quitando…",
+      "currencyOther": "Otra (escribir)"
     },
     "services": {
       "empty": "Aún no hay servicios",
@@ -712,31 +724,6 @@
         "resendApiKey": "Clave API",
         "resendApiKeyPlaceholder": "re_...",
         "resendSignup": "Obtén una clave API gratis en resend.com"
-      },
-      "telegram": {
-        "label": "Bot de Telegram",
-        "connected": "Conectado",
-        "notSet": "No configurado",
-        "description": "Crea un bot con @BotFather y pega el token abajo.",
-        "placeholder": "123456789:AAABBB...",
-        "connectButton": "Conectar",
-        "step1": "Abre <a href=\"https://t.me/BotFather\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:underline\">@BotFather</a> en Telegram → <code class=\"bg-gray-100 px-1 rounded\">/newbot</code> → copia el token",
-        "step2": "Pega el token abajo y haz clic en Conectar",
-        "step3": "Toca el botón para abrir tu bot. Pulsa Start y las notificaciones de citas llegarán a este chat. El enlace es válido por 15 minutos.",
-        "newLink": "Obtener un nuevo enlace"
-      },
-      "viber": {
-        "label": "Bot de Viber",
-        "connected": "Conectado",
-        "notSet": "No configurado",
-        "description": "Crea un bot en partners.viber.com y pega el token de autenticación.",
-        "placeholder": "Token de autenticación de Viber",
-        "connectButton": "Conectar",
-        "step1": "Ve a <a href=\"https://developers.viber.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 hover:underline\">developers.viber.com</a> → crea un bot → copia el token",
-        "step2": "Pega el token abajo y haz clic en Conectar",
-        "step3": "Toca el botón para abrir tu bot en Viber. Abre el chat y las notificaciones de citas llegarán a este chat. El enlace es válido por 15 minutos.",
-        "openButton": "Abrir en Viber",
-        "newLink": "Obtener un nuevo enlace"
       },
       "whatsapp": {
         "label": "WhatsApp (Meta Cloud API)",
@@ -852,7 +839,7 @@
         },
         "notifications": {
           "label": "Notificaciones",
-          "description": "Telegram, WhatsApp, Viber, recordatorios por correo"
+          "description": "Recordatorios por WhatsApp y correo"
         }
       }
     }
@@ -916,11 +903,7 @@
     "success": {
       "heading": "¡Reserva confirmada!",
       "body": "Tu cita está confirmada. ¡Hasta pronto!",
-      "bookAnother": "Reservar de nuevo",
-      "optInHeading": "Recibe recordatorios en tu mensajero",
-      "optInSub": "Toca abajo para recibir recordatorios de citas por Telegram o Viber — sin registro.",
-      "telegramButton": "Recordatorios por Telegram",
-      "viberButton": "Recordatorios por Viber"
+      "bookAnother": "Reservar de nuevo"
     },
     "loadingTimes": "Cargando horarios disponibles…",
     "dayClosed": "Este día está fuera del horario de trabajo. Por favor elige otra fecha.",
@@ -999,12 +982,9 @@
     "done": "Listo",
     "platformOther": "Otra",
     "platformHints": {
-      "fresha": "Clients → Options (top right) → Export → CSV",
-      "vagaro": "More → Reports → Customers → Action → Export Excel, then save as CSV",
-      "booksy": "Customers → More Options → Export → CSV",
-      "mindbody": "Reports → Clients → Mailing Lists → Export → CSV",
-      "square": "Customers → Customer Directory → Export",
-      "other": "Exporta tu lista de clientes en CSV o Excel con columnas como: nombre, teléfono, email"
+      "other": "en tu sistema anterior, busca la opción de exportar clientes (normalmente en Clientes o Informes) y descárgala en CSV o Excel.",
+      "excel": "abre la hoja, comprueba que la primera fila tenga los títulos de las columnas (Nombre, Teléfono, Correo…) y sube el archivo .xlsx o guárdalo como CSV.",
+      "google": "Archivo → Descargar → Valores separados por comas (.csv)."
     },
     "errors": {
       "emptyFile": "El archivo parece estar vacío o no se pudo procesar.",
@@ -1043,7 +1023,7 @@
   },
   "feedback": {
     "heading": "Comparte tu opinión",
-    "subheading": "Ayúdanos a mejorar Pronto",
+    "subheading": "Ayúdanos a mejorar Duollab Barber",
     "placeholder": "¿Qué piensas?",
     "placeholderGood": "¿Qué es lo que más te gusta?",
     "placeholderBad": "¿Qué no está funcionando?",
@@ -1051,7 +1031,7 @@
     "submit": "Enviar",
     "sending": "Enviando…",
     "thanks": "¡Gracias por tu opinión!",
-    "thanksSub": "Nos ayuda a mejorar Pronto.",
+    "thanksSub": "Nos ayuda a mejorar Duollab Barber.",
     "close": "Cerrar"
   },
   "clientDetail": {
@@ -1071,15 +1051,6 @@
       "tags": "Etiquetas",
       "tagsPlaceholder": "etiqueta1, etiqueta2…",
       "whatsappNumber": "WhatsApp",
-      "messengers": "Mensajeros",
-      "connected": "Conectado ✓",
-      "notConnected": "No conectado",
-      "telegram": "Telegram",
-      "viber": "Viber",
-      "telegramShareTitle": "Comparte este enlace con el cliente para conectar notificaciones de Telegram",
-      "telegramConnectFirst": "Primero conecta el bot de Telegram en Configuración",
-      "copiedLink": "✓ Copiado",
-      "copyLink": "Copiar enlace",
       "phonePlaceholder": "+52 55 1234 5678"
     },
     "phoneInvalid": "Ingresa un número de teléfono válido (solo dígitos)",
@@ -1137,7 +1108,7 @@
     "unassigned": "—",
     "empty": "Aún no hay ventas",
     "total": "Total del período:",
-    "itemCount": "{count} producto",
+    "itemCount": "{count} artículos",
     "itemCountPlural": "{count} productos",
     "moreItems": "+ {count} más"
   },
@@ -1334,5 +1305,19 @@
     },
     "submitButton": "Agregar producto",
     "cancelButton": "Cancelar"
+  },
+  "apiErrors": {
+    "unauthorized": "Tu sesión expiró. Vuelve a entrar.",
+    "businessNotFound": "Negocio no encontrado.",
+    "notFound": "Elemento no encontrado.",
+    "invalidForm": "Datos del formulario no válidos.",
+    "invalidJson": "Datos no válidos.",
+    "noFile": "No se envió ningún archivo.",
+    "invalidType": "Tipo de archivo no permitido. Usa {types}.",
+    "tooLarge": "Archivo demasiado grande. El máximo es {max}.",
+    "uploadFailed": "No se pudo subir el archivo. Inténtalo de nuevo.",
+    "dbError": "No se pudo guardar. Inténtalo de nuevo.",
+    "serverError": "Error del servidor. Inténtalo de nuevo.",
+    "invalidLocale": "Idioma no válido."
   }
 }

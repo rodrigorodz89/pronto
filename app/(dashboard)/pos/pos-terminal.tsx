@@ -339,31 +339,31 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
           {showSaveModal && (
             <Card>
               <CardContent className="pt-5 pb-5">
-                <p className="text-sm font-semibold text-gray-900 mb-3">Save this customer to your client base?</p>
+                <p className="text-sm font-semibold text-gray-900 mb-3">{t('saveClient.title')}</p>
                 <div className="space-y-2">
                   <input
                     type="text"
-                    placeholder="Name *"
+                    placeholder={t('saveClient.name')}
                     value={saveForm.name}
                     onChange={(e) => setSaveForm((f) => ({ ...f, name: e.target.value }))}
                     className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <input
                     type="tel"
-                    placeholder="Phone"
+                    placeholder={t('saveClient.phone')}
                     value={saveForm.phone}
                     onChange={(e) => setSaveForm((f) => ({ ...f, phone: e.target.value }))}
                     className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <input
                     type="email"
-                    placeholder="Email"
+                    placeholder={t('saveClient.email')}
                     value={saveForm.email}
                     onChange={(e) => setSaveForm((f) => ({ ...f, email: e.target.value }))}
                     className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <textarea
-                    placeholder="Notes"
+                    placeholder={t('saveClient.notes')}
                     value={saveForm.notes}
                     onChange={(e) => setSaveForm((f) => ({ ...f, notes: e.target.value }))}
                     rows={2}
@@ -375,14 +375,14 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
                     onClick={() => setShowSaveModal(false)}
                     className="flex-1 border border-gray-200 rounded-lg py-2 text-sm text-gray-600 hover:bg-gray-50 transition-colors"
                   >
-                    Skip
+                    {t('saveClient.skip')}
                   </button>
                   <button
                     onClick={saveWalkinAsClient}
                     disabled={!saveForm.name.trim() || savingClient}
                     className="flex-1 bg-blue-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50"
                   >
-                    {savingClient ? '…' : 'Save client'}
+                    {savingClient ? '…' : t('saveClient.save')}
                   </button>
                 </div>
               </CardContent>

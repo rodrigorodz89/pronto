@@ -72,7 +72,7 @@ function assembleGCalUrl(
   const details = [
     `Service: ${serviceName}`,
     ...(employeeName ? [`With: ${employeeName}`] : []),
-    `Booked via Pronto`,
+    `Agendado pelo Duollab Barber`,
   ].join('\n')
 
   const parts = [

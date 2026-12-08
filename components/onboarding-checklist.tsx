@@ -88,7 +88,7 @@ export function OnboardingChecklist({ businessId, enabledModules }: Props) {
       supabase.from('appointments').select('id', { count: 'exact', head: true }).eq('business_id', businessId),
       supabase
         .from('businesses')
-        .select('telegram_bot_token, viber_bot_token, owner_whatsapp, smtp_host')
+        .select('owner_whatsapp, smtp_host')
         .eq('id', businessId)
         .maybeSingle(),
     ]).then(([svc, cli, appt, bizResult]) => {
@@ -100,9 +100,7 @@ export function OnboardingChecklist({ businessId, enabledModules }: Props) {
         hasClient: (cli.count ?? 0) > 0,
         hasBooking: (appt.count ?? 0) > 0,
         hasNotification: !!(
-          b?.telegram_bot_token ||
           b?.owner_whatsapp ||
-          b?.viber_bot_token ||
           (b?.smtp_host && b.smtp_host.trim() !== '')
         ),
       }

@@ -5,7 +5,6 @@ import { getTranslations } from 'next-intl/server'
 import { ClientDetailView } from './client-detail-view'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
-import { getTelegramBotInfo } from '@/lib/telegram'
 import { getAuthUser } from '@/lib/auth-user'
 import { getBusinessForOwner } from '@/lib/business'
 
@@ -26,13 +25,6 @@ export default async function ClientDetailPage(props: { params: Promise<{ id: st
     .maybeSingle()
 
   if (!client) notFound()
-
-  const telegramInfo = business.telegram_bot_token
-    ? await getTelegramBotInfo(business.telegram_bot_token)
-    : { ok: false as const }
-  const telegramBotUsername = telegramInfo.ok
-    ? (telegramInfo as { ok: true; result?: { username: string } }).result?.username ?? null
-    : null
 
   const { data: appointments } = await supabase
     .from('appointments')
@@ -58,7 +50,6 @@ export default async function ClientDetailPage(props: { params: Promise<{ id: st
         currency={business.currency}
         timezone={business.timezone}
         businessId={business.id}
-        telegramBotUsername={telegramBotUsername}
       />
     </>
   )

@@ -2,8 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { createClient as createServerClient } from '@/lib/supabase/server'
 import { sendLowStockAlert } from '@/lib/email'
-import { sendTelegramMessage, tplLowStock } from '@/lib/telegram'
-import { sendViberMessage, tplLowStock as viberTplLowStock } from '@/lib/viber'
 import { sendWhatsAppMessage } from '@/lib/whatsapp'
 import { waLang, waLowStock } from '@/lib/wa-messages'
 
@@ -61,34 +59,6 @@ export async function POST(req: NextRequest) {
       .select('id, currency, notification_language, owner_id, name, email, telegram_bot_token, telegram_chat_id, viber_bot_token, viber_chat_id, owner_whatsapp')
       .eq('id', item.business_id)
       .single()
-
-    // ── Telegram → владельцу ─────────────────────────────────────────────────
-    if (biz?.telegram_bot_token && biz?.telegram_chat_id) {
-      await sendTelegramMessage(
-        biz.telegram_bot_token,
-        biz.telegram_chat_id,
-        tplLowStock({
-          itemName: item.name,
-          quantity: item.quantity,
-          unit: item.unit,
-          threshold: item.low_stock_threshold,
-        })
-      )
-    }
-
-    // ── Viber → владельцу ────────────────────────────────────────────────────
-    if (biz?.viber_bot_token && biz?.viber_chat_id) {
-      await sendViberMessage(
-        biz.viber_bot_token,
-        biz.viber_chat_id,
-        viberTplLowStock({
-          itemName: item.name,
-          quantity: item.quantity,
-          unit: item.unit,
-          threshold: item.low_stock_threshold,
-        })
-      )
-    }
 
     // ── WhatsApp → владельцу ─────────────────────────────────────────────────
     if (biz?.owner_whatsapp) {

@@ -1,20 +1,21 @@
 import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { NextRequest, NextResponse } from 'next/server'
+import { apiError } from '@/lib/api-error'
 
 export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!user) return await apiError('unauthorized', 401)
 
     const { data: business } = await supabase
       .from('businesses').select('id').eq('owner_id', user.id)
       .order('created_at', { ascending: true }).limit(1).maybeSingle()
     if (!business) {
       console.error('[inventory/[id]/photo] authenticated owner has no business row:', user.id)
-      return NextResponse.json({ error: 'not_found' }, { status: 404 })
+      return await apiError('notFound', 404)
     }
 
     // Verify the item belongs to this business before touching Storage or the DB row.
@@ -24,19 +25,19 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
       .eq('id', params.id)
       .eq('business_id', business.id)
       .maybeSingle()
-    if (!item) return NextResponse.json({ error: 'not_found' }, { status: 404 })
+    if (!item) return await apiError('notFound', 404)
 
     const formData = await req.formData()
     const file = formData.get('file')
-    if (!(file instanceof File)) return NextResponse.json({ error: 'No file' }, { status: 400 })
+    if (!(file instanceof File)) return await apiError('noFile', 400)
 
     if (file.size > 2 * 1024 * 1024) {
-      return NextResponse.json({ error: 'File too large (max 2MB)' }, { status: 400 })
+      return await apiError('tooLarge', 400, { max: '2 MB' })
     }
 
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
     if (!allowedTypes.includes(file.type)) {
-      return NextResponse.json({ error: 'Invalid file type' }, { status: 400 })
+      return await apiError('invalidType', 400, { types: 'PNG, JPG, WebP' })
     }
 
     const ext = file.name.split('.').pop()
@@ -79,6 +80,6 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
     console.error('[inventory/[id]/photo POST] unhandled error:', msg)
-    return NextResponse.json({ error: `Server error: ${msg}` }, { status: 500 })
+    return await apiError('serverError', 500)
   }
 }
