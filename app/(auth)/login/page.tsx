@@ -10,6 +10,8 @@ export default async function LoginPage(
 ) {
   const searchParams = await props.searchParams;
   const t = await getTranslations('auth.login')
+  // Only offer Google when the provider is configured in Supabase (fork Duollab)
+  const googleOn = process.env.AUTH_GOOGLE_ENABLED === 'true'
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
@@ -21,6 +23,7 @@ export default async function LoginPage(
         </div>
       )}
 
+      {googleOn && (<>
       <form action={loginWithGoogle}>
         <input type="hidden" name="redirectTo" value={searchParams.redirectTo ?? '/dashboard'} />
         <button
@@ -45,6 +48,7 @@ export default async function LoginPage(
           <span className="bg-white px-2">{t('divider')}</span>
         </div>
       </div>
+      </>)}
 
       <form action={login} className="space-y-4">
         <input type="hidden" name="redirectTo" value={searchParams.redirectTo ?? '/dashboard'} />
