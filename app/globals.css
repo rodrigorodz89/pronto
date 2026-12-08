@@ -87,7 +87,8 @@
 }
 /* Exposed brick fading out of the dark, lit by a warm lamp (industrial theme) */
 .landing-pattern {
-  background-image: url('/landing/pattern.svg');
+  /* inline so a cached copy of an older file can never show up */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48' fill='none' stroke='%23C4694C' stroke-width='1.2' opacity='0.5'%3E%3Cpath d='M0 0.6H96M0 24H96M0.6 0V24M48.6 24V48'/%3E%3C/svg%3E");
   background-size: 96px 48px;
   -webkit-mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, rgba(0,0,0,0.55) 35%, transparent 70%);
   mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, rgba(0,0,0,0.55) 35%, transparent 70%);
