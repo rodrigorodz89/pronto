@@ -68,3 +68,26 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Landing page (fork Duollab): barber-pole stripes and hero pattern */
+.landing-pole {
+  background: repeating-linear-gradient(-45deg, #B3261E 0 14px, #FBF7F0 14px 28px, #1F3A93 28px 42px, #FBF7F0 42px 56px);
+  background-size: 79.2px 100%;
+  animation: landing-pole 2.4s linear infinite;
+}
+.landing-pole-v {
+  background: repeating-linear-gradient(-30deg, #B3261E 0 4px, #FBF7F0 4px 8px, #1F3A93 8px 12px, #FBF7F0 12px 16px);
+  background-size: 100% 32px;
+  animation: landing-pole-v 1.6s linear infinite;
+}
+@keyframes landing-pole { to { background-position: 79.2px 0; } }
+@keyframes landing-pole-v { to { background-position: 0 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .landing-pole, .landing-pole-v { animation: none; }
+}
+.landing-pattern {
+  background-image: url('/landing/pattern.svg');
+  background-size: 220px 220px;
+}
+
+.landing .font-serif { font-family: var(--font-display), Georgia, "Times New Roman", serif; }

@@ -7,60 +7,6 @@
     "name": "Duollab Barber",
     "tagline": "Gestión para barberías"
   },
-  "nav": {
-    "pricing": "Precios",
-    "github": "GitHub",
-    "signIn": "Iniciar sesión",
-    "startFree": "Empezar gratis"
-  },
-  "landing": {
-    "badge": "Código abierto · Licencia MIT · Docker en un comando",
-    "headline": "Gestión empresarial para negocios de servicios",
-    "subheadline": "POS · CRM · Inventario · Reservas · Notificaciones omnicanal.",
-    "pitch": "Tus datos, tu servidor. Sin comisiones.",
-    "ctaPrimary": "Comenzar gratis",
-    "ctaGithub": "Ver en GitHub",
-    "featuresHeading": "Todo lo que necesitas, nada más",
-    "features": {
-      "pos": "POS / Caja — 3 clics para completar una venta",
-      "crm": "CRM — historial completo del cliente en 1 segundo",
-      "inventory": "Inventario con alertas de stock bajo",
-      "booking": "Calendario + reservas online sin registro",
-      "notifications": "Notificaciones por Telegram y Viber (gratis)",
-      "hosting": "SaaS multitenant o autoalojado con Docker"
-    },
-    "pricingHeading": "Precios simples y transparentes",
-    "pricingSubheading": "O autoalójalo gratis —",
-    "pricingSubheadingLink": "clona en GitHub",
-    "mostPopular": "Más popular",
-    "footer": "Duollab Barber © 2026 · Licencia MIT",
-    "plans": {
-      "free": {
-        "name": "Gratis",
-        "price": "$0",
-        "limit": "1 empleado · 100 clientes",
-        "cta": "Comenzar"
-      },
-      "starter": {
-        "name": "Starter",
-        "price": "$19/mes",
-        "limit": "3 empleados · 1 000 clientes",
-        "cta": "Comenzar"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "$39/mes",
-        "limit": "15 empleados · ilimitado",
-        "cta": "Comenzar"
-      },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mes",
-        "limit": "Multisucursal · marca blanca",
-        "cta": "Contáctanos"
-      }
-    }
-  },
   "auth": {
     "login": {
       "heading": "Inicia sesión en tu cuenta",

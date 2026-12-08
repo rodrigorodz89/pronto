@@ -46,6 +46,8 @@ if (appHost && !allowedOrigins.includes(appHost)) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Dev only: lets the landing be previewed logged out at 127.0.0.1 (fork Duollab)
+  allowedDevOrigins: ['127.0.0.1'],
   output: 'standalone', // required for Docker multi-stage build
   agentRules: false, // repo has no CLAUDE.md convention; don't let Next scaffold one
   experimental: {

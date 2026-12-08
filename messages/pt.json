@@ -7,60 +7,6 @@
     "name": "Duollab Barber",
     "tagline": "Gestão para barbearias"
   },
-  "nav": {
-    "pricing": "Preços",
-    "github": "GitHub",
-    "signIn": "Entrar",
-    "startFree": "Começar grátis"
-  },
-  "landing": {
-    "badge": "Código aberto · Licença MIT · Docker em um comando",
-    "headline": "Gestão empresarial para negócios de serviços",
-    "subheadline": "PDV · CRM · Estoque · Agendamentos · Notificações omnicanal.",
-    "pitch": "Seus dados, seu servidor. Sem comissões.",
-    "ctaPrimary": "Começar grátis",
-    "ctaGithub": "Ver no GitHub",
-    "featuresHeading": "Tudo que você precisa, nada a mais",
-    "features": {
-      "pos": "PDV / Caixa — 3 cliques para concluir uma venda",
-      "crm": "CRM — histórico completo do cliente em 1 segundo",
-      "inventory": "Estoque com alertas de estoque baixo",
-      "booking": "Calendário + agendamento online sem cadastro",
-      "notifications": "Notificações por Telegram e Viber (grátis)",
-      "hosting": "SaaS multilocatário ou auto-hospedado com Docker"
-    },
-    "pricingHeading": "Preços simples e transparentes",
-    "pricingSubheading": "Ou hospede gratuitamente —",
-    "pricingSubheadingLink": "clone no GitHub",
-    "mostPopular": "Mais popular",
-    "footer": "Duollab Barber © 2026 · Licença MIT",
-    "plans": {
-      "free": {
-        "name": "Grátis",
-        "price": "$0",
-        "limit": "1 funcionário · 100 clientes",
-        "cta": "Começar"
-      },
-      "starter": {
-        "name": "Starter",
-        "price": "$19/mês",
-        "limit": "3 funcionários · 1 000 clientes",
-        "cta": "Começar"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "$39/mês",
-        "limit": "15 funcionários · ilimitado",
-        "cta": "Começar"
-      },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mês",
-        "limit": "Multiloja · marca branca",
-        "cta": "Fale conosco"
-      }
-    }
-  },
   "auth": {
     "login": {
       "heading": "Entre na sua conta",

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none" stroke="#C8A04A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.13">
+  <!-- scissors -->
+  <g transform="translate(22 24)"><circle cx="6" cy="6" r="5"/><circle cx="6" cy="26" r="5"/><path d="M10 9 34 26M10 23 34 6M19 16h0"/></g>
+  <!-- comb -->
+  <g transform="translate(130 30) rotate(18)"><rect x="0" y="0" width="44" height="8" rx="2"/><path d="M4 8v10M10 8v10M16 8v10M22 8v10M28 8v10M34 8v10M40 8v10"/></g>
+  <!-- star -->
+  <path transform="translate(96 96)" d="M10 0l3 7 7 .6-5.4 4.6 1.7 7L10 15.5 3.7 19.2l1.7-7L0 7.6 7 7z"/>
+  <!-- razor -->
+  <g transform="translate(26 140) rotate(-24)"><rect x="0" y="0" width="34" height="11" rx="2"/><path d="M34 5.5h22a4 4 0 0 1 0 8H40"/></g>
+  <!-- mustache -->
+  <path transform="translate(140 150)" d="M20 8c-4-6-10-8-14-4-3 3-5 2-6 0 0 6 6 10 12 8 4-1 6-3 8-4 2 1 4 3 8 4 6 2 12-2 12-8-1 2-3 3-6 0-4-4-10-2-14 4z"/>
+  <!-- pole -->
+  <g transform="translate(176 92)"><rect x="0" y="4" width="10" height="30" rx="2"/><path d="M0 12l10-6M0 20l10-6M0 28l10-6"/><path d="M-2 4h14M-2 34h14"/></g>
+</svg>

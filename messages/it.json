@@ -7,60 +7,6 @@
     "name": "Duollab Barber",
     "tagline": "Gestione per barbieri"
   },
-  "nav": {
-    "pricing": "Prezzi",
-    "github": "GitHub",
-    "signIn": "Accedi",
-    "startFree": "Inizia gratis"
-  },
-  "landing": {
-    "badge": "Open source · Licenza MIT · Docker in un solo comando",
-    "headline": "Gestione aziendale per attività di servizi",
-    "subheadline": "POS · CRM · Inventario · Prenotazioni · Notifiche omnicanale.",
-    "pitch": "I tuoi dati, il tuo server. Zero commissioni.",
-    "ctaPrimary": "Inizia gratuitamente",
-    "ctaGithub": "Visualizza su GitHub",
-    "featuresHeading": "Tutto quello che ti serve, niente di superfluo",
-    "features": {
-      "pos": "POS / Cassa — 3 clic per completare una vendita",
-      "crm": "CRM — cronologia cliente completa in 1 secondo",
-      "inventory": "Inventario con avvisi di scorte in esaurimento",
-      "booking": "Calendario + prenotazione online senza registrazione",
-      "notifications": "Notifiche Telegram e Viber (gratuite)",
-      "hosting": "SaaS multi-tenant o self-hosted tramite Docker"
-    },
-    "pricingHeading": "Prezzi semplici e trasparenti",
-    "pricingSubheading": "Oppure ospitalo sul tuo server gratuitamente —",
-    "pricingSubheadingLink": "clona su GitHub",
-    "mostPopular": "Più popolare",
-    "footer": "Duollab Barber © 2026 · Licenza MIT",
-    "plans": {
-      "free": {
-        "name": "Free",
-        "price": "$0",
-        "limit": "1 dipendente · 100 clienti",
-        "cta": "Inizia ora"
-      },
-      "starter": {
-        "name": "Starter",
-        "price": "$19/mese",
-        "limit": "3 dipendenti · 1.000 clienti",
-        "cta": "Inizia ora"
-      },
-      "pro": {
-        "name": "Pro",
-        "price": "$39/mese",
-        "limit": "15 dipendenti · illimitati",
-        "cta": "Inizia ora"
-      },
-      "agency": {
-        "name": "Agency",
-        "price": "$79/mese",
-        "limit": "Multi-sede · white-label",
-        "cta": "Contattaci"
-      }
-    }
-  },
   "auth": {
     "login": {
       "heading": "Accedi al tuo account",
