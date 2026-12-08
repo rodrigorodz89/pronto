@@ -608,7 +608,14 @@
       "logoFormats": "PNG, JPG, WebP, SVG · máx 2MB",
       "logoProOnly": "Disponible en el plan Pro →",
       "logoErrorRemove": "Error al eliminar el logo.",
-      "logoErrorNetwork": "Error de red: {message}"
+      "logoErrorNetwork": "Error de red: {message}",
+      "coverLabel": "Foto de portada",
+      "coverHint": "Aparece arriba en tu página de reservas. Usa una foto horizontal (ej. 1600×600).",
+      "coverUpload": "Subir foto de portada",
+      "coverFormats": "PNG, JPG o WebP · hasta 5 MB",
+      "coverErrorRemove": "Error al eliminar la foto de portada.",
+      "coverRemove": "Quitar portada",
+      "coverRemoving": "Quitando…"
     },
     "services": {
       "empty": "Aún no hay servicios",
@@ -869,7 +876,35 @@
     "errorPhone": "Por favor ingresa un número de teléfono válido (solo dígitos, ej. +52 55 1234 5678).",
     "errorEmail": "Por favor ingresa una dirección de correo válida (ej. nombre@ejemplo.com).",
     "errorRateLimit": "Demasiados intentos de reserva. Por favor espera unos minutos e intenta de nuevo.",
-    "errorGeneric": "Algo salió mal. Por favor intenta de nuevo o contacta al negocio directamente."
+    "errorGeneric": "Algo salió mal. Por favor intenta de nuevo o contacta al negocio directamente.",
+    "progress": "Paso {current} de {total}",
+    "hero": {
+      "openNow": "Abierto ahora · hasta las {time}",
+      "opensLater": "Abre hoy a las {time}",
+      "closedNow": "Cerrado ahora",
+      "closedToday": "Cerrado hoy",
+      "whatsapp": "WhatsApp",
+      "call": "Llamar",
+      "directions": "Cómo llegar"
+    },
+    "info": {
+      "hoursHeading": "Horario",
+      "closed": "Cerrado",
+      "today": "Hoy",
+      "addressHeading": "Dirección"
+    },
+    "summary": {
+      "heading": "Tu reserva"
+    },
+    "days": {
+      "today": "Hoy",
+      "tomorrow": "Mañana"
+    },
+    "periods": {
+      "morning": "Mañana",
+      "afternoon": "Tarde",
+      "evening": "Noche"
+    }
   },
   "contact": {
     "heading": "Contáctanos",

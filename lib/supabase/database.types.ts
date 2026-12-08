@@ -22,6 +22,7 @@ export type Database = {
           timezone: string
           currency: string
           logo_url: string | null
+          cover_url: string | null
           plan: string
           plan_expires_at: string | null
           telegram_bot_token: string | null
@@ -65,6 +66,7 @@ export type Database = {
           timezone?: string
           currency?: string
           logo_url?: string | null
+          cover_url?: string | null
           plan?: string
           plan_expires_at?: string | null
           telegram_bot_token?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           timezone?: string
           currency?: string
           logo_url?: string | null
+          cover_url?: string | null
           plan?: string
           plan_expires_at?: string | null
           telegram_bot_token?: string | null

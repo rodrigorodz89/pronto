@@ -608,7 +608,14 @@
       "logoFormats": "PNG, JPG, WebP, SVG · máx 2MB",
       "logoProOnly": "Disponível no plano Pro →",
       "logoErrorRemove": "Falha ao remover o logo.",
-      "logoErrorNetwork": "Erro de rede: {message}"
+      "logoErrorNetwork": "Erro de rede: {message}",
+      "coverLabel": "Foto de capa",
+      "coverHint": "Aparece no topo da sua página de agendamento. Use uma foto horizontal (ex.: 1600×600).",
+      "coverUpload": "Enviar foto de capa",
+      "coverFormats": "PNG, JPG ou WebP · até 5 MB",
+      "coverErrorRemove": "Falha ao remover a foto de capa.",
+      "coverRemove": "Remover capa",
+      "coverRemoving": "Removendo…"
     },
     "services": {
       "empty": "Nenhum serviço ainda",
@@ -869,7 +876,35 @@
     "errorPhone": "Por favor informe um número de telefone válido (somente dígitos, ex. +55 11 99999-9999).",
     "errorEmail": "Por favor informe um endereço de e-mail válido (ex. nome@exemplo.com).",
     "errorRateLimit": "Muitas tentativas de agendamento. Por favor aguarde alguns minutos e tente novamente.",
-    "errorGeneric": "Algo deu errado. Por favor tente novamente ou entre em contato com o estabelecimento."
+    "errorGeneric": "Algo deu errado. Por favor tente novamente ou entre em contato com o estabelecimento.",
+    "progress": "Etapa {current} de {total}",
+    "hero": {
+      "openNow": "Aberto agora · até {time}",
+      "opensLater": "Abre hoje às {time}",
+      "closedNow": "Fechado agora",
+      "closedToday": "Fechado hoje",
+      "whatsapp": "WhatsApp",
+      "call": "Ligar",
+      "directions": "Como chegar"
+    },
+    "info": {
+      "hoursHeading": "Horário de funcionamento",
+      "closed": "Fechado",
+      "today": "Hoje",
+      "addressHeading": "Endereço"
+    },
+    "summary": {
+      "heading": "Seu agendamento"
+    },
+    "days": {
+      "today": "Hoje",
+      "tomorrow": "Amanhã"
+    },
+    "periods": {
+      "morning": "Manhã",
+      "afternoon": "Tarde",
+      "evening": "Noite"
+    }
   },
   "contact": {
     "heading": "Fale conosco",

@@ -32,6 +32,7 @@ interface Business {
   brand_color: string | null
   notification_language: string | null
   logo_url: string | null
+  cover_url?: string | null
   enabled_modules: string[] | null
 }
 interface Service { id: string; name: string; description: string | null; price: number; duration_min: number; category: string | null; is_active: boolean; capacity: number }
@@ -122,6 +123,45 @@ export function SettingsTabs({ business: initial, services: initServices, employ
       setLogoError(t('general.logoErrorNetwork', { message: e instanceof Error ? e.message : 'please try again' }))
     } finally {
       setLogoUploading(false)
+    }
+  }
+
+  // Cover photo state (public booking page header, migration 039)
+  const [coverUrl, setCoverUrl] = useState<string | null>(initial.cover_url ?? null)
+  const [coverUploading, setCoverUploading] = useState(false)
+  const [coverError, setCoverError] = useState('')
+
+  async function uploadCover(file: File) {
+    setCoverError('')
+    setCoverUploading(true)
+    try {
+      const form = new FormData()
+      form.append('cover', file)
+      const res = await fetch('/api/business/cover', { method: 'POST', body: form })
+      let data: { cover_url?: string; error?: string } = {}
+      try { data = await res.json() } catch { /* non-JSON response */ }
+      if (!res.ok) {
+        setCoverError(data.error ?? `Upload failed (HTTP ${res.status})`)
+        return
+      }
+      setCoverUrl(data.cover_url ?? null)
+    } catch (e) {
+      setCoverError(t('general.logoErrorNetwork', { message: e instanceof Error ? e.message : 'please try again' }))
+    } finally {
+      setCoverUploading(false)
+    }
+  }
+
+  async function removeCover() {
+    setCoverError('')
+    setCoverUploading(true)
+    try {
+      await fetch('/api/business/cover', { method: 'DELETE' })
+      setCoverUrl(null)
+    } catch {
+      setCoverError(t('general.coverErrorRemove'))
+    } finally {
+      setCoverUploading(false)
     }
   }
 
@@ -643,6 +683,40 @@ export function SettingsTabs({ business: initial, services: initServices, employ
             )}
             {logoError && (
               <p className="text-xs text-red-500 mt-1">{logoError}</p>
+            )}
+          </div>
+          {/* Cover photo */}
+          <div className="pt-2">
+            <label className="text-xs font-medium text-gray-500">{t('general.coverLabel')}</label>
+            <p className="text-xs text-gray-400 mt-0.5 mb-2">{t('general.coverHint')}</p>
+            {coverUrl ? (
+              <div className="flex items-center gap-3">
+                <div className="w-40 h-20 rounded-lg border border-gray-200 bg-gray-100 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={coverUrl} alt={t('general.coverLabel')} className="w-full h-full object-cover" />
+                </div>
+                <button
+                  onClick={removeCover}
+                  disabled={coverUploading}
+                  className="text-sm text-red-500 hover:text-red-700 font-medium disabled:opacity-50"
+                >
+                  {coverUploading ? t('general.coverRemoving') : t('general.coverRemove')}
+                </button>
+              </div>
+            ) : (
+              <label className={`flex flex-col items-center justify-center w-full h-24 border-2 border-dashed rounded-lg cursor-pointer transition-colors ${coverUploading ? 'opacity-50 pointer-events-none' : 'border-gray-200 hover:border-blue-400 bg-gray-50 hover:bg-blue-50'}`}>
+                <span className="text-sm text-gray-500">{coverUploading ? t('general.logoUploading') : t('general.coverUpload')}</span>
+                <span className="text-xs text-gray-400 mt-1">{t('general.coverFormats')}</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadCover(f) }}
+                />
+              </label>
+            )}
+            {coverError && (
+              <p className="text-xs text-red-500 mt-1">{coverError}</p>
             )}
           </div>
 

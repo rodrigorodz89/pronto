@@ -1,0 +1,9 @@
+This project is a fork of Pronto (https://github.com/SGrappelli/pronto),
+licensed under the MIT License (see LICENSE).
+
+The dark visual design of the public booking page (app/book/[slug]/) is
+inspired by BarberLab (https://github.com/LuanPaD/BarberLab), Copyright its
+authors, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0). From BarberLab we took the look
+(dark palette with a green accent, service cards with icons, cover header);
+the code was written for this project and the booking logic is Pronto's.

@@ -608,7 +608,14 @@
       "logoFormats": "PNG, JPG, WebP, SVG · max 2MB",
       "logoProOnly": "Available on Pro plan →",
       "logoErrorRemove": "Failed to remove logo.",
-      "logoErrorNetwork": "Network error: {message}"
+      "logoErrorNetwork": "Network error: {message}",
+      "coverLabel": "Cover photo",
+      "coverHint": "Shown at the top of your booking page. Use a wide photo (e.g. 1600×600).",
+      "coverUpload": "Upload cover photo",
+      "coverFormats": "PNG, JPG or WebP · up to 5 MB",
+      "coverErrorRemove": "Failed to remove cover photo.",
+      "coverRemove": "Remove cover",
+      "coverRemoving": "Removing…"
     },
     "services": {
       "empty": "No services yet",
@@ -869,7 +876,35 @@
     "errorPhone": "Please enter a valid phone number (digits only, e.g. +1 234 567 8900).",
     "errorEmail": "Please enter a valid email address (e.g. name@example.com).",
     "errorRateLimit": "Too many booking attempts. Please wait a few minutes and try again.",
-    "errorGeneric": "Something went wrong. Please try again or contact the business directly."
+    "errorGeneric": "Something went wrong. Please try again or contact the business directly.",
+    "progress": "Step {current} of {total}",
+    "hero": {
+      "openNow": "Open now · until {time}",
+      "opensLater": "Opens today at {time}",
+      "closedNow": "Closed now",
+      "closedToday": "Closed today",
+      "whatsapp": "WhatsApp",
+      "call": "Call",
+      "directions": "Directions"
+    },
+    "info": {
+      "hoursHeading": "Opening hours",
+      "closed": "Closed",
+      "today": "Today",
+      "addressHeading": "Address"
+    },
+    "summary": {
+      "heading": "Your booking"
+    },
+    "days": {
+      "today": "Today",
+      "tomorrow": "Tomorrow"
+    },
+    "periods": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    }
   },
   "contact": {
     "heading": "Contact us",

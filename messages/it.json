@@ -608,11 +608,18 @@
       "logoFormats": "PNG, JPG, WebP, SVG · max 2MB",
       "logoProOnly": "Disponibile nel piano Pro →",
       "logoErrorRemove": "Impossibile rimuovere il logo.",
-      "logoErrorNetwork": "Errore di rete: {message}"
+      "logoErrorNetwork": "Errore di rete: {message}",
+      "coverLabel": "Foto di copertina",
+      "coverHint": "Appare in alto nella tua pagina di prenotazione. Usa una foto orizzontale (es. 1600×600).",
+      "coverUpload": "Carica foto di copertina",
+      "coverFormats": "PNG, JPG o WebP · fino a 5 MB",
+      "coverErrorRemove": "Impossibile rimuovere la foto di copertina.",
+      "coverRemove": "Rimuovi copertina",
+      "coverRemoving": "Rimozione…"
     },
     "services": {
       "empty": "Ancora nessun servizio",
-          "table": {
+      "table": {
         "name": "Nome",
         "category": "Categoria",
         "price": "Prezzo",
@@ -869,7 +876,35 @@
     "errorPhone": "Inserisci un numero di telefono valido (solo cifre, es. +39 300 123 4567).",
     "errorEmail": "Inserisci un indirizzo email valido (es. nome@esempio.com).",
     "errorRateLimit": "Troppi tentativi di prenotazione. Attendi qualche minuto e riprova.",
-    "errorGeneric": "Qualcosa è andato storto. Riprova o contatta direttamente l'attività."
+    "errorGeneric": "Qualcosa è andato storto. Riprova o contatta direttamente l'attività.",
+    "progress": "Passo {current} di {total}",
+    "hero": {
+      "openNow": "Aperto ora · fino alle {time}",
+      "opensLater": "Apre oggi alle {time}",
+      "closedNow": "Chiuso ora",
+      "closedToday": "Chiuso oggi",
+      "whatsapp": "WhatsApp",
+      "call": "Chiama",
+      "directions": "Indicazioni"
+    },
+    "info": {
+      "hoursHeading": "Orari di apertura",
+      "closed": "Chiuso",
+      "today": "Oggi",
+      "addressHeading": "Indirizzo"
+    },
+    "summary": {
+      "heading": "La tua prenotazione"
+    },
+    "days": {
+      "today": "Oggi",
+      "tomorrow": "Domani"
+    },
+    "periods": {
+      "morning": "Mattina",
+      "afternoon": "Pomeriggio",
+      "evening": "Sera"
+    }
   },
   "contact": {
     "heading": "Contattaci",
@@ -1159,7 +1194,7 @@
     }
   },
   "newClient": {
-      "title": "Nuovo cliente",
+    "title": "Nuovo cliente",
     "backToClients": "← Clienti",
     "fields": {
       "name": "Nome completo *",
