@@ -783,7 +783,8 @@
           "notConnected": "WhatsApp non è collegato.",
           "noWhatsapp": "Questo numero non ha WhatsApp.",
           "badPhone": "Controlla il numero: includi prefisso internazionale e locale.",
-          "generic": "Impossibile contattare WhatsApp ora. Riprova tra poco."
+          "generic": "Impossibile contattare WhatsApp ora. Riprova tra poco.",
+          "notAllowed": "In questo ambiente dimostrativo, la connessione WhatsApp viene abilitata da Duollab. Contattaci per attivarla."
         }
       }
     },

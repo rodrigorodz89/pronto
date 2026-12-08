@@ -13,8 +13,16 @@ import { waLang, waTest } from '@/lib/wa-messages'
 // Owner only. Errors are returned as codes; the screen shows our own texts and
 // never the vendor's (clients must not see which gateway is behind it).
 
-type Code = 'unauthorized' | 'not_found' | 'not_configured' | 'not_connected' | 'no_whatsapp' | 'bad_request' | 'error'
+type Code = 'unauthorized' | 'not_found' | 'not_configured' | 'not_allowed' | 'not_connected' | 'no_whatsapp' | 'bad_request' | 'error'
 const fail = (code: Code, status: number) => NextResponse.json({ error: code }, { status })
+
+// Optional guard for open installs (a public demo, for example): when
+// WHATSAPP_CONNECT_ALLOWLIST lists business ids, only those can pair a number.
+// Empty or unset = every barbershop can connect its own WhatsApp.
+function mayConnect(businessId: string) {
+  const list = (process.env.WHATSAPP_CONNECT_ALLOWLIST ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  return list.length === 0 || list.includes(businessId)
+}
 
 async function ownerBusiness() {
   const supabase = await createClient()
@@ -55,6 +63,7 @@ export async function POST(req: NextRequest) {
   try {
     switch (body?.action) {
       case 'connect': {
+        if (!mayConnect(biz.id)) return fail('not_allowed', 403)
         const phone = body.phone ? recipientDigits(body.phone, biz.currency) : null
         if (body.phone && (!phone || phone.length < 10 || phone.length > 15)) return fail('bad_request', 400)
         const r = await startPairing(name, biz.name, phone)

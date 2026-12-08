@@ -40,6 +40,7 @@ export function WhatsAppConnect() {
     if (code === 'no_whatsapp') return t('errors.noWhatsapp')
     if (code === 'bad_request') return t('errors.badPhone')
     if (code === 'not_configured') return t('unavailable')
+    if (code === 'not_allowed') return t('errors.notAllowed')
     return t('errors.generic')
   }, [t])
 
