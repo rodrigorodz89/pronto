@@ -1,0 +1,42 @@
+name: Imagem da demonstração
+
+# Fork Duollab: builds the Docker image outside the production server and
+# attaches it to a release. The server only downloads and loads it.
+# Trigger: push a tag demo-<n>.
+on:
+  push:
+    tags: ['demo-*']
+
+permissions:
+  contents: write
+
+jobs:
+  imagem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # NEXT_PUBLIC_* values are public by design (they ship in the browser bundle).
+      - name: Construir a imagem
+        run: |
+          test -n "${{ vars.DEMO_SUPABASE_URL }}" && test -n "${{ vars.DEMO_SUPABASE_ANON_KEY }}" && test -n "${{ vars.DEMO_APP_URL }}"
+          docker build \
+            --build-arg NEXT_PUBLIC_DEPLOYMENT_MODE=selfhosted \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL="${{ vars.DEMO_SUPABASE_URL }}" \
+            --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY="${{ vars.DEMO_SUPABASE_ANON_KEY }}" \
+            --build-arg NEXT_PUBLIC_SITE_URL="${{ vars.DEMO_APP_URL }}" \
+            --build-arg NEXT_PUBLIC_APP_URL="${{ vars.DEMO_APP_URL }}" \
+            --build-arg NEXT_PUBLIC_DEMO_SLUG=barbearia-demo \
+            -t "barbearia-app:${{ github.ref_name }}" .
+          docker save "barbearia-app:${{ github.ref_name }}" | gzip > barbearia-app.tar.gz
+          sha256sum barbearia-app.tar.gz | tee barbearia-app.tar.gz.sha256
+          ls -lh barbearia-app.tar.gz
+
+      - name: Anexar ao release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" barbearia-app.tar.gz barbearia-app.tar.gz.sha256 \
+            --repo "${{ github.repository }}" --prerelease \
+            --title "Imagem ${{ github.ref_name }}" \
+            --notes "Imagem Docker da demonstração (commit ${{ github.sha }})."
