@@ -19,36 +19,36 @@ export function SignupCard({ host }: { host: string }) {
   const slug = toSlug(name) || 'suabarbearia'
   return (
     <div className="relative">
-      <div className="absolute -top-4 left-6 rotate-[-3deg] rounded-lg border-2 border-[#0B1B3F] bg-[#123A9C] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-[3px_3px_0_#0B1B3F]">
+      <div className="absolute -top-3 left-6 rounded-md border border-[#E9B872]/40 bg-[#161514] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#E9B872]">
         Comece por aqui
       </div>
-      <div className="rounded-2xl border-2 border-[#0B1B3F] bg-[#FFFFFF] p-6 pt-8 text-[#0B1B3F] shadow-[8px_8px_0_#D0142C]">
-        <p className="mb-4 flex items-center justify-center gap-1.5 text-xs text-[#0B1B3F]/60">
+      <div className="rounded-lg border border-[#F4F1EC]/10 bg-[#F4F1EC] p-6 pt-8 text-[#161514] shadow-[0_30px_70px_-30px_rgba(233,184,114,0.35)]">
+        <p className="mb-4 flex items-center justify-center gap-1.5 text-xs text-[#161514]/60">
           <Clock className="h-3.5 w-3.5" /> Pronto em 2 minutos
         </p>
-        <label className="text-xs font-semibold text-[#0B1B3F]/70" htmlFor="lp-nome">Nome da barbearia</label>
+        <label className="text-xs font-semibold text-[#161514]/70" htmlFor="lp-nome">Nome da barbearia</label>
         <input
           id="lp-nome"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Ex.: Barbearia do Zé"
-          className="mt-1 w-full rounded-xl border-2 border-[#0B1B3F]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#123A9C]"
+          className="mt-1 w-full rounded-md border border-[#161514]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#56633A]"
         />
-        <div className="mt-3 rounded-xl border border-dashed border-[#0B1B3F]/25 bg-white/60 px-4 py-3 text-xs">
-          <span className="text-[#0B1B3F]/55">Seu link de agendamento:</span>
-          <div className="mt-0.5 truncate font-mono text-[13px] font-semibold text-[#123A9C]">
-            {host}/book/<span className="text-[#D0142C]">{slug}</span>
+        <div className="mt-3 rounded-md border border-dashed border-[#161514]/25 bg-white/60 px-4 py-3 text-xs">
+          <span className="text-[#161514]/55">Seu link de agendamento:</span>
+          <div className="mt-0.5 truncate font-mono text-[13px] font-semibold text-[#56633A]">
+            {host}/book/<span className="text-[#9A4129]">{slug}</span>
           </div>
         </div>
         <Link href="/register" className={`${btnRed} mt-4 w-full py-3.5 text-base`}>
           Começar grátis <ArrowRight className="h-4 w-4" />
         </Link>
-        <div className="mt-3 flex justify-center gap-4 text-xs text-[#0B1B3F]/70">
+        <div className="mt-3 flex justify-center gap-4 text-xs text-[#161514]/70">
           <span>✓ Conta criada na hora</span>
           <span>✓ Sem cartão de crédito</span>
         </div>
-        <p className="mt-4 text-center text-xs text-[#0B1B3F]/60">
-          Já tem conta? <Link href="/login" className="font-semibold text-[#0B1B3F] underline">Entrar</Link>
+        <p className="mt-4 text-center text-xs text-[#161514]/60">
+          Já tem conta? <Link href="/login" className="font-semibold text-[#161514] underline">Entrar</Link>
         </p>
       </div>
     </div>

@@ -85,9 +85,30 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-pole, .landing-pole-v { animation: none; }
 }
+/* Exposed brick fading out of the dark, lit by a warm lamp (industrial theme) */
 .landing-pattern {
   background-image: url('/landing/pattern.svg');
-  background-size: 220px 220px;
+  background-size: 96px 48px;
+  -webkit-mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, rgba(0,0,0,0.55) 35%, transparent 70%);
+  mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, rgba(0,0,0,0.55) 35%, transparent 70%);
+}
+@media (max-width: 767px) {
+  /* on a phone the wall stays behind the top of the hero, away from the text */
+  .landing-pattern {
+    -webkit-mask-image: radial-gradient(150% 38% at 100% 0%, #000 0%, rgba(0,0,0,0.4) 45%, transparent 80%);
+    mask-image: radial-gradient(150% 38% at 100% 0%, #000 0%, rgba(0,0,0,0.4) 45%, transparent 80%);
+  }
+}
+.landing-glow {
+  background:
+    radial-gradient(520px circle at 88% 6%, rgba(233,184,114,0.26), transparent 62%),
+    radial-gradient(380px circle at 8% 100%, rgba(180,84,58,0.16), transparent 65%);
+}
+/* Burnt cement: a faint mottled wash over the flat grey */
+.landing-cement {
+  background-image:
+    radial-gradient(900px 500px at 12% 0%, rgba(255,255,255,0.35), transparent 60%),
+    radial-gradient(700px 420px at 92% 100%, rgba(22,21,20,0.07), transparent 60%);
 }
 
 /* Type: Clash Grotesk (titles, loaded from Fontshare by app/page.tsx), Sora (text), Roboto (numbers) */

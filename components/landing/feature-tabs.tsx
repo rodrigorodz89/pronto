@@ -57,8 +57,8 @@ export function FeatureTabs() {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={`rounded-full border-2 px-5 py-2 text-sm font-bold transition ${
-              tab === k ? 'border-white bg-white text-[#0B1B3F]' : 'border-[#FFFFFF]/20 text-[#FFFFFF]/80 hover:border-[#FFFFFF]/50'
+            className={`rounded-full border px-5 py-2 text-sm font-bold transition ${
+              tab === k ? 'border-[#E9B872] bg-[#E9B872] text-[#161514]' : 'border-[#F4F1EC]/20 text-[#F4F1EC]/80 hover:border-[#F4F1EC]/50'
             }`}
           >
             {TABS[k].label}
@@ -67,22 +67,22 @@ export function FeatureTabs() {
       </div>
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#BFD0FF]">
-            <span className="h-2 w-2 rounded-full bg-[#D0142C]" /> {t.tag}
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E9B872]">
+            <span className="h-2 w-2 rounded-full bg-[#B4543A]" /> {t.tag}
           </span>
-          <h3 className="mt-4 font-display text-4xl font-bold leading-tight text-[#FFFFFF] md:text-5xl">
+          <h3 className="mt-4 font-display text-4xl font-bold leading-tight text-[#F4F1EC] md:text-5xl">
             {t.title[0]}<br /><span className={hl}>{t.title[1]}</span>
           </h3>
-          <p className="mt-4 max-w-md text-[#FFFFFF]/70">{t.body}</p>
+          <p className="mt-4 max-w-md text-[#F4F1EC]/70">{t.body}</p>
           <Link href="/register" className={`${btnRedOnDark} mt-6`}>Começar agora <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <ol className="space-y-5">
           {t.items.map(([title, body], i) => (
             <li key={title} className="flex gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-white/60 font-bold text-white">{i + 1}</span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/60 font-bold text-white">{i + 1}</span>
               <span>
-                <span className="block font-bold text-[#FFFFFF]">{title}</span>
-                <span className="block text-sm text-[#FFFFFF]/60">{body}</span>
+                <span className="block font-bold text-[#F4F1EC]">{title}</span>
+                <span className="block text-sm text-[#F4F1EC]/60">{body}</span>
               </span>
             </li>
           ))}
