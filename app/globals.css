@@ -71,12 +71,12 @@
 
 /* Landing page (fork Duollab): barber-pole stripes and hero pattern */
 .landing-pole {
-  background: repeating-linear-gradient(-45deg, #B3261E 0 14px, #FBF7F0 14px 28px, #1F3A93 28px 42px, #FBF7F0 42px 56px);
+  background: repeating-linear-gradient(-45deg, #D0142C 0 14px, #FFFFFF 14px 28px, #123A9C 28px 42px, #FFFFFF 42px 56px);
   background-size: 79.2px 100%;
   animation: landing-pole 2.4s linear infinite;
 }
 .landing-pole-v {
-  background: repeating-linear-gradient(-30deg, #B3261E 0 4px, #FBF7F0 4px 8px, #1F3A93 8px 12px, #FBF7F0 12px 16px);
+  background: repeating-linear-gradient(-30deg, #D0142C 0 4px, #FFFFFF 4px 8px, #123A9C 8px 12px, #FFFFFF 12px 16px);
   background-size: 100% 32px;
   animation: landing-pole-v 1.6s linear infinite;
 }
@@ -90,4 +90,7 @@
   background-size: 220px 220px;
 }
 
-.landing .font-serif { font-family: var(--font-display), Georgia, "Times New Roman", serif; }
+/* Type: Clash Grotesk (titles, loaded from Fontshare by app/page.tsx), Sora (text), Roboto (numbers) */
+.landing { font-family: var(--font-sora), system-ui, sans-serif; }
+.landing .font-display { font-family: "Clash Grotesk", var(--font-sora), system-ui, sans-serif; letter-spacing: -0.01em; }
+.landing .font-num { font-family: var(--font-roboto), system-ui, sans-serif; }
