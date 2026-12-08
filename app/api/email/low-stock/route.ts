@@ -117,6 +117,7 @@ export async function POST(req: NextRequest) {
     }
 
     await sendLowStockAlert({
+      lang: biz?.notification_language,
       to: recipientEmail,
       businessName: biz!.name,
       items: [{

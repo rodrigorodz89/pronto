@@ -110,8 +110,8 @@ export async function GET(req: NextRequest) {
     const service  = a.services  as unknown as { name: string } | null
     const employee = a.employees as unknown as { name: string } | null
     const tz = biz?.timezone ?? 'UTC'
-    const date = formatEmailDate(a.starts_at, tz)
-    const time = formatEmailTime(a.starts_at, tz)
+    const date = formatEmailDate(a.starts_at, tz, biz?.notification_language)
+    const time = formatEmailTime(a.starts_at, tz, biz?.notification_language)
 
     // Telegram → клиенту (владельцу reminder не нужен — он уже получил уведомление при создании записи)
     if (biz?.telegram_bot_token && client?.telegram_id) {
@@ -138,6 +138,7 @@ export async function GET(req: NextRequest) {
     if (client?.email) {
       try {
         await sendReminder({
+          lang: biz?.notification_language,
           to: client.email, clientName: client.name,
           businessName: biz?.name ?? '', serviceName: service?.name ?? '—',
           date, time,
@@ -180,8 +181,8 @@ export async function GET(req: NextRequest) {
     const service  = a.services  as unknown as { name: string } | null
     const employee = a.employees as unknown as { name: string } | null
     const tz = biz?.timezone ?? 'UTC'
-    const date = formatEmailDate(a.starts_at, tz)
-    const time = formatEmailTime(a.starts_at, tz)
+    const date = formatEmailDate(a.starts_at, tz, biz?.notification_language)
+    const time = formatEmailTime(a.starts_at, tz, biz?.notification_language)
 
     // Telegram → клиенту (владельцу reminder не нужен — он уже получил уведомление при создании записи)
     if (biz?.telegram_bot_token && client?.telegram_id) {
@@ -208,6 +209,7 @@ export async function GET(req: NextRequest) {
     if (client?.email) {
       try {
         await sendReminder({
+          lang: biz?.notification_language,
           to: client.email, clientName: client.name,
           businessName: biz?.name ?? '', serviceName: service?.name ?? '—',
           date, time,
@@ -279,6 +281,7 @@ export async function GET(req: NextRequest) {
     // Email → клиенту
     if (client?.email) {
       await sendThankYou({
+        lang: biz?.notification_language,
         to: client.email, clientName: client.name,
         businessName: biz?.name ?? '',
         serviceName: service?.name ?? '—',
@@ -338,6 +341,7 @@ export async function GET(req: NextRequest) {
     // Email → клиенту
     if (c.email) {
       await sendReactivation({
+        lang: biz?.notification_language,
         to: c.email, clientName: c.name,
         businessName: biz?.name ?? '',
         bookingUrl,
@@ -394,6 +398,7 @@ export async function GET(req: NextRequest) {
     // Email → клиенту
     if (c.email) {
       await sendBirthday({
+        lang: biz?.notification_language,
         to: c.email, clientName: c.name,
         businessName: biz?.name ?? '',
         bookingUrl,

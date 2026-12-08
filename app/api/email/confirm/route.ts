@@ -102,8 +102,8 @@ export async function POST(req: NextRequest) {
       .single()
 
     const tz = biz?.timezone ?? 'UTC'
-    const date = formatEmailDate(appt.starts_at, tz)
-    const time = formatEmailTime(appt.starts_at, tz)
+    const date = formatEmailDate(appt.starts_at, tz, biz?.notification_language)
+    const time = formatEmailTime(appt.starts_at, tz, biz?.notification_language)
 
     // ── Telegram → владельцу ────────────────────────────────────────────────
     if (biz?.telegram_bot_token && biz?.telegram_chat_id) {
@@ -241,6 +241,7 @@ export async function POST(req: NextRequest) {
     })
 
     await sendBookingConfirmation({
+      lang: biz?.notification_language,
       to: recipientEmail,
       clientName: client?.name ?? 'Guest',
       businessName: biz?.name ?? 'Your appointment',
