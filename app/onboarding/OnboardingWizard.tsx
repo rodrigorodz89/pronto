@@ -178,7 +178,7 @@ export function OnboardingWizard({ initialSlug, initialName, isSaas, rootDomain 
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div data-painel="escuro" className="min-h-screen bg-[#0B0C0E] flex items-center justify-center px-4">
       <div className="w-full max-w-lg">
         <div className="text-center mb-8">
           <div className="text-2xl font-bold text-blue-600 mb-1">{t('logo')}</div>

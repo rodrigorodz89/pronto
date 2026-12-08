@@ -7,3 +7,5 @@ authors, licensed under the Apache License, Version 2.0
 (http://www.apache.org/licenses/LICENSE-2.0). From BarberLab we took the look
 (dark palette with a green accent, service cards with icons, cover header);
 the code was written for this project and the booking logic is Pronto's.
+The same dark palette was later applied to the owner's panel, sign-in and
+onboarding screens (tailwind.painel.ts); no BarberLab code was copied.

@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Plus, Pencil, Trash2, Check, Loader2, CheckCircle2, AlertCircle, Users, Eye, EyeOff } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { MODULES, ModuleKey } from '@/lib/modules'
+import { formatCurrency } from '@/lib/utils'
 import { WhatsAppConnect } from './whatsapp-connect'
 
 const clean = (s: string, max = 500) => s?.trim().slice(0, max) ?? ''
@@ -858,7 +859,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                     <tr key={s.id} className="border-b border-gray-100 hover:bg-gray-50 last:border-0">
                       <td className="px-4 py-3 font-medium text-gray-900">{s.name}</td>
                       <td className="px-4 py-3 text-gray-500 hidden sm:table-cell">{s.category ?? '—'}</td>
-                      <td className="px-4 py-3 text-right">{biz.currency} {s.price}</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{formatCurrency(Number(s.price), biz.currency || 'BRL')}</td>
                       <td className="px-4 py-3 text-right text-gray-500">{s.duration_min} min</td>
                       <td className="px-4 py-3 text-right text-gray-500 hidden sm:table-cell">
                         {(s.capacity ?? 1) > 1 ? (

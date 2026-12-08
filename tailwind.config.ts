@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import { painelColors, painelTheme } from './tailwind.painel'
 
 const config: Config = {
   darkMode: ['class'],
@@ -16,6 +17,8 @@ const config: Config = {
     },
     extend: {
       colors: {
+        // Fork Duollab: palettes as variables, dark inside the panel (tailwind.painel.ts)
+        ...painelColors,
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -71,7 +74,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), painelTheme],
 }
 
 export default config

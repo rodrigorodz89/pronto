@@ -51,16 +51,12 @@ function wallclockToUtc(year: number, month: number, day: number, hour: number, 
   return new Date(Date.UTC(year, month - 1, day, hour, minute) - offsetMs)
 }
 
-const EMPLOYEE_PALETTE = [
-  { bg: '#bbf7d0', text: '#14532d' },
-  { bg: '#bae6fd', text: '#0c4a6e' },
-  { bg: '#ddd6fe', text: '#3b0764' },
-  { bg: '#fecdd3', text: '#881337' },
-  { bg: '#fde68a', text: '#713f12' },
-  { bg: '#99f6e4', text: '#134e4a' },
-]
+// Fork Duollab: theme variables (tailwind.painel.ts), so cards are pastel on
+// the light theme and dark tints with light text on the dark panel.
+const tone = (fam: string) => ({ bg: `rgb(var(--c-${fam}-200))`, text: `rgb(var(--c-${fam}-900))` })
+const EMPLOYEE_PALETTE = ['green', 'sky', 'violet', 'rose', 'amber', 'teal'].map(tone)
 
-const NO_EMPLOYEE_COLOR = { bg: '#f1f5f9', text: '#475569' }
+const NO_EMPLOYEE_COLOR = { bg: 'rgb(var(--c-gray-100))', text: 'rgb(var(--c-gray-600))' }
 
 function getEmployeeColor(employeeId: string | null | undefined) {
   if (!employeeId) return NO_EMPLOYEE_COLOR
