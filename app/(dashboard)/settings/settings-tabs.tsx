@@ -943,7 +943,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                   {employees.map((e) => (
                     <tr key={e.id} className="border-b border-gray-100 hover:bg-gray-50 last:border-0">
                       <td className="px-4 py-3 font-medium text-gray-900">{e.name}</td>
-                      <td className="px-4 py-3 text-gray-500 hidden sm:table-cell capitalize">{e.role}</td>
+                      <td className="px-4 py-3 text-gray-500 hidden sm:table-cell first-letter:uppercase">{!e.role || e.role === 'employee' ? t('employees.defaultRole') : e.role}</td>
                       <td className="px-4 py-3 text-gray-500 hidden md:table-cell">{e.email ?? '—'}</td>
                       <td className="px-4 py-3 text-gray-500 hidden lg:table-cell">{e.phone ?? '—'}</td>
                       <td className="px-4 py-3 text-right">
@@ -1199,13 +1199,12 @@ export function SettingsTabs({ business: initial, services: initServices, employ
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <h2 className="font-semibold text-gray-900 mb-2">{t('tabs.billing')}</h2>
             <p className="text-sm text-gray-500 mb-4">
-              You are running the self-hosted version of Pronto. All features are available without subscription.
+              {t('billing.selfHostedBody')}
             </p>
             <div className="bg-green-50 border border-green-200 rounded-xl p-4">
-              <p className="text-sm font-medium text-green-800 mb-1">Self-hosted — All features unlocked</p>
+              <p className="text-sm font-medium text-green-800 mb-1">{t('billing.selfHostedTitle')}</p>
               <p className="text-sm text-green-700">
-                All Pro/Agency features are available to you at no charge.
-                Manage your instance via Docker Compose.
+                {t('billing.selfHostedNote')}
               </p>
             </div>
           </div>
@@ -1370,7 +1369,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                     type={showPw ? 'text' : 'password'}
                     value={pwForm.newPassword}
                     onChange={(e) => setPwForm((f) => ({ ...f, newPassword: e.target.value }))}
-                    placeholder="Min. 8 characters"
+                    placeholder={t('account.newPasswordPlaceholder')}
                     className="w-full border border-gray-200 rounded-lg pl-3 pr-9 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <button type="button" onClick={() => setShowPw((v) => !v)}

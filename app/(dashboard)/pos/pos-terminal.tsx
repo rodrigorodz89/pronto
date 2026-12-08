@@ -208,7 +208,8 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
 
   const subtotal = cart.reduce((sum, i) => sum + i.service.price * i.qty, 0)
   const total = Math.max(0, subtotal - discount)
-  const categories = Array.from(new Set(activeServices.map((s) => s.category ?? 'Other')))
+  const otherCategory = t('categoryOther')
+  const categories = Array.from(new Set(activeServices.map((s) => s.category || otherCategory)))
 
   // ─── Checkout ─────────────────────────────────────────────────────────────
   async function checkout() {
@@ -465,7 +466,7 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
               <div key={cat}>
                 <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">{cat}</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {activeServices.filter((s) => (s.category ?? 'Other') === cat).map((s) => (
+                  {activeServices.filter((s) => (s.category || otherCategory) === cat).map((s) => (
                     <button
                       key={s.id}
                       onClick={() => addToCart(s)}

@@ -107,7 +107,7 @@
       "sending": "Enviando...",
       "forgotLink": "Esqueceu sua senha?",
       "sentHeading": "Verifique seu e-mail",
-      "sentBody": "Enviamos um link para redefinir a senha para {email}. Clique para definir uma nova.",
+      "sentBody": "Enviamos um link para redefinir a senha para <b>{email}</b>. Clique nele para definir uma nova.",
       "noEmail": "Não chegou? Verifique o spam ou",
       "tryAgain": "tente novamente",
       "backToLogin": "← Voltar ao login"
@@ -118,7 +118,12 @@
       "newPasswordPlaceholder": "Mín. 8 caracteres",
       "confirmLabel": "Confirmar senha",
       "confirmPlaceholder": "Repita a nova senha",
-      "submitButton": "Atualizar senha"
+      "submitButton": "Atualizar senha",
+      "errors": {
+        "short": "A senha precisa ter pelo menos 8 caracteres.",
+        "mismatch": "As senhas não são iguais.",
+        "failed": "Não foi possível atualizar a senha. O link pode ter expirado: peça um novo."
+      }
     }
   },
   "onboarding": {
@@ -537,7 +542,10 @@
       "upgrade": "Fazer upgrade →",
       "currentPlan": "Plano atual",
       "successMessage": "Assinatura ativada! Obrigado por fazer o upgrade.",
-      "errorMessage": "Algo deu errado. Por favor tente novamente ou entre em contato com o suporte."
+      "errorMessage": "Algo deu errado. Por favor tente novamente ou entre em contato com o suporte.",
+      "selfHostedBody": "Nesta instalação todos os recursos estão liberados, sem assinatura.",
+      "selfHostedTitle": "Todos os recursos liberados",
+      "selfHostedNote": "Os recursos dos planos Pro e Agência estão disponíveis sem custo."
     },
     "account": {
       "heading": "Minha conta",
@@ -556,7 +564,8 @@
       "pwNoMatch": "As senhas não coincidem",
       "pwSuccess": "Senha atualizada com sucesso",
       "emailInvalid": "Digite um endereço de e-mail válido",
-      "emailConfirmSent": "Confirmação enviada para {email}. Clique no link do e-mail para concluir a alteração."
+      "emailConfirmSent": "Confirmação enviada para {email}. Clique no link do e-mail para concluir a alteração.",
+      "newPasswordPlaceholder": "Mín. 8 caracteres"
     },
     "workingHours": {
       "heading": "Horário de funcionamento",
@@ -681,7 +690,8 @@
       "deleteYes": "Remover",
       "deleteNo": "Cancelar",
       "limitBannerTitle": "Limite de membros da equipe atingido.",
-      "limitBannerDesc": "Faça upgrade para o Starter para adicionar até 5 membros da equipe."
+      "limitBannerDesc": "Faça upgrade para o Starter para adicionar até 5 membros da equipe.",
+      "defaultRole": "Funcionário"
     },
     "notifications": {
       "heading": "Canais de notificação",

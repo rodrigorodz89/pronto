@@ -107,7 +107,7 @@
       "sending": "Sending...",
       "forgotLink": "Forgot password?",
       "sentHeading": "Check your email",
-      "sentBody": "We sent a password reset link to {email}. Click it to set a new password.",
+      "sentBody": "We sent a password reset link to <b>{email}</b>. Click it to set a new password.",
       "noEmail": "No email? Check your spam folder or",
       "tryAgain": "try again",
       "backToLogin": "← Back to sign in"
@@ -118,7 +118,12 @@
       "newPasswordPlaceholder": "Min. 8 characters",
       "confirmLabel": "Confirm password",
       "confirmPlaceholder": "Repeat new password",
-      "submitButton": "Update password"
+      "submitButton": "Update password",
+      "errors": {
+        "short": "Password must be at least 8 characters.",
+        "mismatch": "Passwords don't match.",
+        "failed": "Couldn't update the password. The link may have expired: request a new one."
+      }
     }
   },
   "onboarding": {
@@ -537,7 +542,10 @@
       "upgrade": "Upgrade →",
       "currentPlan": "Current plan",
       "successMessage": "Subscription activated! Thank you for upgrading.",
-      "errorMessage": "Something went wrong. Please try again or contact support."
+      "errorMessage": "Something went wrong. Please try again or contact support.",
+      "selfHostedBody": "All features are unlocked on this installation, no subscription needed.",
+      "selfHostedTitle": "All features unlocked",
+      "selfHostedNote": "Pro and Agency plan features are available at no charge."
     },
     "account": {
       "heading": "My account",
@@ -556,7 +564,8 @@
       "pwNoMatch": "Passwords do not match",
       "pwSuccess": "Password updated successfully",
       "emailInvalid": "Enter a valid email address",
-      "emailConfirmSent": "Confirmation sent to {email}. Click the link in the email to complete the change."
+      "emailConfirmSent": "Confirmation sent to {email}. Click the link in the email to complete the change.",
+      "newPasswordPlaceholder": "Min. 8 characters"
     },
     "workingHours": {
       "heading": "Working Hours",
@@ -681,7 +690,8 @@
       "deleteYes": "Remove",
       "deleteNo": "Cancel",
       "limitBannerTitle": "Team member limit reached.",
-      "limitBannerDesc": "Upgrade to Starter to add up to 5 team members."
+      "limitBannerDesc": "Upgrade to Starter to add up to 5 team members.",
+      "defaultRole": "Employee"
     },
     "notifications": {
       "heading": "Notification channels",

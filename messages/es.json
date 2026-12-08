@@ -107,7 +107,7 @@
       "sending": "Enviando...",
       "forgotLink": "¿Olvidaste tu contraseña?",
       "sentHeading": "Revisa tu correo",
-      "sentBody": "Enviamos un enlace para restablecer la contraseña a {email}. Haz clic para establecer una nueva.",
+      "sentBody": "Enviamos un enlace para restablecer la contraseña a <b>{email}</b>. Haz clic para establecer una nueva.",
       "noEmail": "¿No llegó? Revisa tu carpeta de spam o",
       "tryAgain": "inténtalo de nuevo",
       "backToLogin": "← Volver al inicio de sesión"
@@ -118,7 +118,12 @@
       "newPasswordPlaceholder": "Mín. 8 caracteres",
       "confirmLabel": "Confirmar contraseña",
       "confirmPlaceholder": "Repite la nueva contraseña",
-      "submitButton": "Actualizar contraseña"
+      "submitButton": "Actualizar contraseña",
+      "errors": {
+        "short": "La contraseña debe tener al menos 8 caracteres.",
+        "mismatch": "Las contraseñas no coinciden.",
+        "failed": "No se pudo actualizar la contraseña. El enlace puede haber caducado: pide uno nuevo."
+      }
     }
   },
   "onboarding": {
@@ -537,7 +542,10 @@
       "upgrade": "Mejorar plan →",
       "currentPlan": "Plan actual",
       "successMessage": "¡Suscripción activada! Gracias por mejorar tu plan.",
-      "errorMessage": "Algo salió mal. Por favor intenta de nuevo o contacta soporte."
+      "errorMessage": "Algo salió mal. Por favor intenta de nuevo o contacta soporte.",
+      "selfHostedBody": "En esta instalación todas las funciones están desbloqueadas, sin suscripción.",
+      "selfHostedTitle": "Todas las funciones desbloqueadas",
+      "selfHostedNote": "Las funciones de los planes Pro y Agencia están disponibles sin coste."
     },
     "account": {
       "heading": "Mi cuenta",
@@ -556,7 +564,8 @@
       "pwNoMatch": "Las contraseñas no coinciden",
       "pwSuccess": "Contraseña actualizada correctamente",
       "emailInvalid": "Ingresa una dirección de correo válida",
-      "emailConfirmSent": "Confirmación enviada a {email}. Haz clic en el enlace del correo para completar el cambio."
+      "emailConfirmSent": "Confirmación enviada a {email}. Haz clic en el enlace del correo para completar el cambio.",
+      "newPasswordPlaceholder": "Mín. 8 caracteres"
     },
     "workingHours": {
       "heading": "Horario laboral",
@@ -681,7 +690,8 @@
       "deleteYes": "Eliminar",
       "deleteNo": "Cancelar",
       "limitBannerTitle": "Límite de miembros del equipo alcanzado.",
-      "limitBannerDesc": "Mejora al plan Starter para agregar hasta 5 miembros del equipo."
+      "limitBannerDesc": "Mejora al plan Starter para agregar hasta 5 miembros del equipo.",
+      "defaultRole": "Empleado"
     },
     "notifications": {
       "heading": "Canales de notificación",

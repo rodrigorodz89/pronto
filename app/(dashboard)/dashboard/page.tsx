@@ -94,7 +94,7 @@ export default async function DashboardPage() {
   }
   const breakdownParts = (['confirmed', 'pending', 'completed'] as const)
     .filter((s) => (statusBreakdown[s] ?? 0) > 0)
-    .map((s) => `${statusBreakdown[s]} ${s}`)
+    .map((s) => `${statusBreakdown[s]} ${t(`appointmentStatus.${s}`)}`)
 
   const statusColors: Record<string, string> = {
     pending: 'bg-yellow-100 text-yellow-700',

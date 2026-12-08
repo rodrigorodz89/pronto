@@ -468,9 +468,9 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
             </button>
             {showLegend && (
               <div className="absolute right-0 top-8 z-30 w-56 bg-white rounded-xl border border-gray-200 shadow-lg p-3">
-                <div className="text-xs font-semibold text-gray-500 uppercase mb-2">Team colors</div>
+                <div className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('calendar.teamColors')}</div>
                 {employees.length === 0 ? (
-                  <p className="text-xs text-gray-400">No team members yet</p>
+                  <p className="text-xs text-gray-400">{t('calendar.noTeamMembers')}</p>
                 ) : (
                   <div className="space-y-1.5 mb-3">
                     {employees.map((emp) => {
@@ -484,17 +484,17 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
                     })}
                     <div className="flex items-center gap-2">
                       <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: NO_EMPLOYEE_COLOR.bg, border: '1px solid rgba(0,0,0,0.1)' }} />
-                      <span className="text-xs text-gray-500 truncate">Unassigned</span>
+                      <span className="text-xs text-gray-500 truncate">{t('detail.unassigned')}</span>
                     </div>
                   </div>
                 )}
                 <div className="border-t border-gray-100 pt-2 mt-1">
-                  <div className="text-xs font-semibold text-gray-500 uppercase mb-2">Appointment status</div>
+                  <div className="text-xs font-semibold text-gray-500 uppercase mb-2">{t('calendar.appointmentStatus')}</div>
                   <div className="space-y-1.5">
                     {Object.entries(STATUS_STRIPE).map(([status, color]) => (
                       <div key={status} className="flex items-center gap-2">
                         <span className="w-1 h-4 rounded-full shrink-0" style={{ backgroundColor: color }} />
-                        <span className="text-xs text-gray-700 capitalize">{status.replace('_', ' ')}</span>
+                        <span className="text-xs text-gray-700 first-letter:uppercase">{t(`status.${status}`)}</span>
                       </div>
                     ))}
                   </div>
@@ -739,7 +739,7 @@ export function BookingCalendar({ businessId, slug, timezone, appointments: init
                   onChange={(e) => assignEmployee(selectedAppt.id, e.target.value)}
                   className="mt-1 w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="">Unassigned</option>
+                  <option value="">{t('detail.unassigned')}</option>
                   {employees.map((emp) => (
                     <option key={emp.id} value={emp.id}>{emp.name}</option>
                   ))}

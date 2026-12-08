@@ -8,18 +8,19 @@ export async function updatePassword(formData: FormData) {
   const confirm = formData.get('confirm') as string
 
   if (password.length < 8) {
-    redirect('/reset-password?error=Password+must+be+at+least+8+characters')
+    redirect('/reset-password?error=short')
   }
 
   if (password !== confirm) {
-    redirect("/reset-password?error=Passwords+don%27t+match")
+    redirect('/reset-password?error=mismatch')
   }
 
   const supabase = await createClient()
   const { error } = await supabase.auth.updateUser({ password })
 
   if (error) {
-    redirect(`/reset-password?error=${encodeURIComponent(error.message)}`)
+    console.error('[reset-password] updateUser error:', error.message)
+    redirect('/reset-password?error=failed')
   }
 
   redirect('/dashboard')

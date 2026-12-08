@@ -85,7 +85,7 @@ export default async function POSPage(props: { searchParams: Promise<SearchParam
         title={t('title')}
         actions={
           <Link href="/pos/history" className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 border border-gray-200 rounded-lg px-3 py-1.5 hover:bg-gray-50 transition-colors">
-            <History className="w-4 h-4" /> Sales history
+            <History className="w-4 h-4" /> {t('salesHistory')}
           </Link>
         }
       />
