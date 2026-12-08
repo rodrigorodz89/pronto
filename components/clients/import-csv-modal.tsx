@@ -5,15 +5,13 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { Button } from '@/components/ui/button'
 import { X, Upload, CheckCircle, AlertCircle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { CLIENT_COLUMNS, detectColumns, readTable, rowsToClients, type ClientColumns, type ClientRow } from '@/lib/import-table'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-interface ParsedRow {
-  name: string
-  phone: string
-  email: string
-  notes: string
-}
+// Reading and column detection live in lib/import-table (fork Duollab): CSV with , ; or tab,
+// Excel files, Windows-1252 text and headers in pt/es/it/en.
+type ParsedRow = ClientRow
 
 type Step = 'platform' | 'upload' | 'result'
 
@@ -42,108 +40,6 @@ const FIELD_LABEL_KEYS = {
   notes: 'previewNotes',
 } as const
 
-// ─── CSV parser (no external libraries) ─────────────────────────────────────
-
-function parseCSV(text: string): string[][] {
-  const rows: string[][] = []
-  let row: string[] = []
-  let field = ''
-  let inQuotes = false
-  let i = 0
-
-  while (i < text.length) {
-    const ch = text[i]
-    const next = text[i + 1]
-
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        // escaped quote
-        field += '"'
-        i += 2
-        continue
-      } else if (ch === '"') {
-        inQuotes = false
-        i++
-        continue
-      } else {
-        field += ch
-        i++
-        continue
-      }
-    }
-
-    if (ch === '"') {
-      inQuotes = true
-      i++
-      continue
-    }
-
-    if (ch === ',') {
-      row.push(field.trim())
-      field = ''
-      i++
-      continue
-    }
-
-    if (ch === '\r' && next === '\n') {
-      row.push(field.trim())
-      if (row.some((c) => c !== '')) rows.push(row)
-      row = []
-      field = ''
-      i += 2
-      continue
-    }
-
-    if (ch === '\n' || ch === '\r') {
-      row.push(field.trim())
-      if (row.some((c) => c !== '')) rows.push(row)
-      row = []
-      field = ''
-      i++
-      continue
-    }
-
-    field += ch
-    i++
-  }
-
-  // last row
-  if (field.length > 0 || row.length > 0) {
-    row.push(field.trim())
-    if (row.some((c) => c !== '')) rows.push(row)
-  }
-
-  return rows
-}
-
-// ─── Column detection ─────────────────────────────────────────────────────────
-
-function detectColumns(headers: string[]): { name: number; phone: number; email: number; notes: number } {
-  const idx = (keywords: string[]) => {
-    for (const kw of keywords) {
-      const i = headers.findIndex((h) => h.toLowerCase().includes(kw.toLowerCase()))
-      if (i !== -1) return i
-    }
-    return -1
-  }
-
-  return {
-    name:  idx(['name', 'full name', 'client name', 'customer name', 'contact name', 'first name']),
-    phone: idx(['phone', 'mobile', 'cell', 'telephone', 'tel', 'number']),
-    email: idx(['email', 'e-mail', 'mail']),
-    notes: idx(['notes', 'note', 'comments', 'comment', 'memo']),
-  }
-}
-
-function rowsToClients(rows: string[][], colMap: ReturnType<typeof detectColumns>): ParsedRow[] {
-  return rows.map((row) => ({
-    name:  colMap.name  >= 0 ? (row[colMap.name]  ?? '') : '',
-    phone: colMap.phone >= 0 ? (row[colMap.phone] ?? '') : '',
-    email: colMap.email >= 0 ? (row[colMap.email] ?? '') : '',
-    notes: colMap.notes >= 0 ? (row[colMap.notes] ?? '') : '',
-  }))
-}
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ImportCsvModal({ open, onClose, onImported }: Props) {
@@ -152,7 +48,7 @@ export function ImportCsvModal({ open, onClose, onImported }: Props) {
   const [platform, setPlatform]       = useState<string | null>(null)
   const [dragging, setDragging]       = useState(false)
   const [parsedRows, setParsedRows]   = useState<ParsedRow[]>([])
-  const [colMap, setColMap]           = useState<ReturnType<typeof detectColumns> | null>(null)
+  const [colMap, setColMap]           = useState<ClientColumns | null>(null)
   const [headers, setHeaders]         = useState<string[]>([])
   const [rowCount, setRowCount]       = useState(0)
   const [noPhoneWarn, setNoPhoneWarn] = useState(false)
@@ -177,28 +73,32 @@ export function ImportCsvModal({ open, onClose, onImported }: Props) {
   }
 
   // Process file
-  const processFile = useCallback((file: File) => {
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      const text = e.target?.result as string
-      const matrix = parseCSV(text)
-      if (matrix.length < 2) {
-        setImportError(t('errors.emptyFile'))
-        return
-      }
-      const hdrs = matrix[0]
-      const dataRows = matrix.slice(1)
-      const map = detectColumns(hdrs)
-      setHeaders(hdrs)
-      setColMap(map)
-      setRowCount(dataRows.length)
-      setParsedRows(rowsToClients(dataRows, map))
-      setNoPhoneWarn(map.phone === -1)
-      setImportError(null)
-      setStep('upload')
+  const processFile = useCallback(async (file: File) => {
+    let matrix: string[][]
+    try {
+      matrix = await readTable(file)
+    } catch {
+      setImportError(t('errors.readFailed'))
+      return
     }
-    reader.onerror = () => setImportError(t('errors.readFailed'))
-    reader.readAsText(file, 'UTF-8')
+    if (matrix.length < 2) {
+      setImportError(t('errors.emptyFile'))
+      return
+    }
+    const hdrs = matrix[0]
+    const dataRows = matrix.slice(1)
+    const map = detectColumns(hdrs, CLIENT_COLUMNS)
+    if (map.name === -1) {
+      setImportError(t('errors.noNameColumn'))
+      return
+    }
+    setHeaders(hdrs)
+    setColMap(map)
+    setRowCount(dataRows.length)
+    setParsedRows(rowsToClients(hdrs, dataRows, map))
+    setNoPhoneWarn(map.phone === -1)
+    setImportError(null)
+    setStep('upload')
   }, [t])
 
   function handleFileInput(e: React.ChangeEvent<HTMLInputElement>) {
@@ -313,7 +213,7 @@ export function ImportCsvModal({ open, onClose, onImported }: Props) {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".csv,text/csv"
+                  accept=".csv,text/csv,.xlsx,.xls"
                   className="hidden"
                   onChange={handleFileInput}
                 />

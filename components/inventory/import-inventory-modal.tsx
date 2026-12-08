@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import * as XLSX from 'xlsx'
+import { PRODUCT_COLUMNS, detectColumns, readTable, type ProductColumns } from '@/lib/import-table'
 import { Button } from '@/components/ui/button'
 import { X, Upload, CheckCircle, AlertCircle, Download } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -29,116 +30,15 @@ interface Props {
   onImported: (count: number) => void
 }
 
-// ─── CSV delimiter detection ──────────────────────────────────────────────────
+// Reading and column detection live in lib/import-table (fork Duollab): CSV with , ; or tab,
+// Excel files, Windows-1252 text and headers in pt/es/it/en.
 
-function detectDelimiter(firstLine: string): string {
-  const commaCount     = (firstLine.match(/,/g)  ?? []).length
-  const semicolonCount = (firstLine.match(/;/g)  ?? []).length
-  return semicolonCount > commaCount ? ';' : ','
+const FIELD_LABEL_KEY: Record<keyof ParsedRow, string> = {
+  name: 'name', sku: 'sku', barcode: 'barcode', category: 'category', unit: 'unit',
+  quantity: 'quantity', cost_price: 'costPrice', sell_price: 'sellPrice', description: 'description',
 }
 
-// ─── CSV parser (RFC 4180, no external libraries) ────────────────────────────
-
-function parseCSV(text: string, delimiter = ','): string[][] {
-  const rows: string[][] = []
-  let row: string[] = []
-  let field = ''
-  let inQuotes = false
-  let i = 0
-
-  while (i < text.length) {
-    const ch   = text[i]
-    const next = text[i + 1]
-
-    if (inQuotes) {
-      if (ch === '"' && next === '"') { field += '"'; i += 2; continue }
-      if (ch === '"') { inQuotes = false; i++; continue }
-      field += ch; i++; continue
-    }
-
-    if (ch === '"') { inQuotes = true; i++; continue }
-
-    if (ch === delimiter) {
-      row.push(field.trim()); field = ''; i++; continue
-    }
-
-    if (ch === '\r' && next === '\n') {
-      row.push(field.trim())
-      if (row.some((c) => c !== '')) rows.push(row)
-      row = []; field = ''; i += 2; continue
-    }
-
-    if (ch === '\n' || ch === '\r') {
-      row.push(field.trim())
-      if (row.some((c) => c !== '')) rows.push(row)
-      row = []; field = ''; i++; continue
-    }
-
-    field += ch; i++
-  }
-
-  if (field.length > 0 || row.length > 0) {
-    row.push(field.trim())
-    if (row.some((c) => c !== '')) rows.push(row)
-  }
-
-  return rows
-}
-
-// ─── File parser — CSV + XLSX/XLS ─────────────────────────────────────────────
-
-async function parseFile(file: File): Promise<string[][]> {
-  const ext = file.name.split('.').pop()?.toLowerCase()
-
-  if (ext === 'xlsx' || ext === 'xls') {
-    const buffer = await file.arrayBuffer()
-    const wb = XLSX.read(buffer, { type: 'array' })
-    const ws = wb.Sheets[wb.SheetNames[0]]
-    return XLSX.utils.sheet_to_json<string[]>(ws, { header: 1, defval: '' })
-  }
-
-  // CSV
-  const text = await file.text()
-  const firstLine = text.split(/\r?\n/)[0] ?? ''
-  const delimiter = detectDelimiter(firstLine)
-  return parseCSV(text, delimiter)
-}
-
-// ─── Column detection ─────────────────────────────────────────────────────────
-
-const COLUMN_KEYWORDS: Record<keyof ParsedRow, string[]> = {
-  name:        ['name', 'product', 'item'],
-  sku:         ['sku', 'code'],
-  barcode:     ['barcode', 'ean', 'upc'],
-  category:    ['category', 'group'],
-  unit:        ['unit', 'uom'],
-  quantity:    ['quantity', 'qty', 'stock'],
-  cost_price:  ['cost price', 'cost_price', 'cost'],
-  sell_price:  ['sell price', 'sell_price', 'selling price', 'retail price', 'sale price'],
-  description: ['description', 'notes'],
-}
-
-function detectColumns(headers: string[]): Record<keyof ParsedRow, number> {
-  const normalized = headers.map((h) => String(h).toLowerCase().trim())
-  const result = {} as Record<keyof ParsedRow, number>
-  for (const [field, keywords] of Object.entries(COLUMN_KEYWORDS)) {
-    let found = -1
-    for (const kw of keywords) {
-      const idx = normalized.findIndex((h) => h === kw.toLowerCase())
-      if (idx !== -1) { found = idx; break }
-    }
-    if (found === -1) {
-      for (const kw of keywords) {
-        const idx = normalized.findIndex((h) => h.includes(kw.toLowerCase()))
-        if (idx !== -1) { found = idx; break }
-      }
-    }
-    result[field as keyof ParsedRow] = found
-  }
-  return result
-}
-
-function rowsToParsed(rows: string[][], colMap: Record<keyof ParsedRow, number>): ParsedRow[] {
+function rowsToParsed(rows: string[][], colMap: ProductColumns): ParsedRow[] {
   return rows.map((row) => {
     const get = (field: keyof ParsedRow) =>
       colMap[field] >= 0 ? String(row[colMap[field]] ?? '') : ''
@@ -164,7 +64,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
   const [step, setStep]                     = useState<Step>('upload')
   const [dragging, setDragging]             = useState(false)
   const [parsedRows, setParsedRows]         = useState<ParsedRow[]>([])
-  const [colMap, setColMap]                 = useState<Record<keyof ParsedRow, number> | null>(null)
+  const [colMap, setColMap]                 = useState<ProductColumns | null>(null)
   const [headers, setHeaders]               = useState<string[]>([])
   const [rowCount, setRowCount]             = useState(0)
   const [loading, setLoading]               = useState(false)
@@ -185,9 +85,11 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
   }
 
   function downloadTemplate() {
+    // Column names in the user's language; the importer reads them back in any of the 4 languages.
+    const tc = (k: string) => t(`import.templateColumns.${k}`)
     const headers = [
-      ['Name', 'SKU', 'Barcode', 'Category', 'Unit',
-       'Quantity', 'Cost price', 'Sell price', 'Description'],
+      [tc('name'), tc('sku'), tc('barcode'), tc('category'), tc('unit'),
+       tc('quantity'), tc('costPrice'), tc('sellPrice'), tc('description')],
     ]
     const ws = XLSX.utils.aoa_to_sheet(headers)
     ws['!cols'] = [
@@ -195,21 +97,21 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
       { wch: 10 }, { wch: 12 }, { wch: 12 }, { wch: 40 },
     ]
     const wb = XLSX.utils.book_new()
-    XLSX.utils.book_append_sheet(wb, ws, 'Products')
+    XLSX.utils.book_append_sheet(wb, ws, t('import.templateSheet'))
     XLSX.writeFile(wb, 'pronto-products-template.xlsx')
   }
 
   const processFile = useCallback(async (file: File) => {
     setImportError(null)
     try {
-      const matrix = await parseFile(file)
+      const matrix = await readTable(file)
       if (matrix.length < 2) {
         setImportError(t('import.emptyFile'))
         return
       }
       const hdrs     = matrix[0].map(String)
       const dataRows = matrix.slice(1).map((r) => r.map(String))
-      const map      = detectColumns(hdrs)
+      const map      = detectColumns(hdrs, PRODUCT_COLUMNS)
 
       if (map.name === -1) {
         setImportError(t('import.noNameColumn'))
@@ -279,7 +181,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
           {/* Header */}
           <div className="flex items-center justify-between mb-5">
             <Dialog.Title className="text-lg font-semibold text-gray-900">
-              Import Products
+              {t('import.title')}
             </Dialog.Title>
             <button onClick={handleClose} className="text-gray-400 hover:text-gray-600 transition-colors">
               <X className="w-5 h-5" />
@@ -350,12 +252,12 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
                   onClick={() => { setStep('upload'); setImportError(null) }}
                   className="ml-auto text-xs text-blue-600 hover:underline"
                 >
-                  Change file
+                  {t('import.changeFile')}
                 </button>
               </div>
 
               <div className="flex flex-wrap gap-2 mb-3">
-                {(Object.keys(COLUMN_KEYWORDS) as (keyof ParsedRow)[]).map((field) => (
+                {(Object.keys(PRODUCT_COLUMNS) as (keyof ParsedRow)[]).map((field) => (
                   <span
                     key={field}
                     className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded-full font-medium
@@ -363,7 +265,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
                         ? 'bg-green-100 text-green-700'
                         : 'bg-gray-100 text-gray-400'}`}
                   >
-                    {colMap[field] >= 0 ? '✓' : '—'} {field}
+                    {colMap[field] >= 0 ? '✓' : '—'} {t(`import.templateColumns.${FIELD_LABEL_KEY[field]}`)}
                     {colMap[field] >= 0 && (
                       <span className="opacity-60">← {headers[colMap[field]]}</span>
                     )}
@@ -376,8 +278,8 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
                   <thead>
                     <tr className="bg-gray-50 border-b border-gray-200">
                       {PREVIEW_FIELDS.map((f) => (
-                        <th key={f} className="px-3 py-2 text-left font-medium text-gray-500 capitalize">
-                          {f.replace('_', ' ')}
+                        <th key={f} className="px-3 py-2 text-left font-medium text-gray-500">
+                          {t(`import.templateColumns.${FIELD_LABEL_KEY[f]}`)}
                         </th>
                       ))}
                     </tr>
@@ -410,7 +312,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
 
               <div className="flex gap-2 justify-end">
                 <Button variant="outline" size="sm" onClick={() => setStep('upload')}>
-                  Back
+                  {t('import.back')}
                 </Button>
                 <Button
                   size="sm"
@@ -429,7 +331,6 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
               <CheckCircle className="w-12 h-12 text-green-600 mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('import.result')}</h3>
               <p className="text-gray-600 mb-1">
-                <span className="font-semibold text-green-700">{resultImported}</span>{' '}
                 {t('import.imported', { count: resultImported })}
               </p>
               {resultSkipped > 0 && (
@@ -437,7 +338,7 @@ export function ImportInventoryModal({ open, onClose, onImported }: Props) {
                   {t('import.skipped', { count: resultSkipped })}
                 </p>
               )}
-              <Button onClick={handleClose} className="mt-2">Done</Button>
+              <Button onClick={handleClose} className="mt-2">{t('import.done')}</Button>
             </div>
           )}
 

@@ -350,7 +350,22 @@
       "limitReached": "Límite del plan alcanzado. Actualiza tu plan para importar más productos.",
       "emptyFile": "El archivo parece estar vacío o no se pudo procesar.",
       "readFailed": "No se pudo leer el archivo.",
-      "noNameColumn": "No se encontró la columna \"nombre\". Revisa los encabezados del archivo."
+      "noNameColumn": "No se encontró la columna de nombre. Revisa que la primera fila tenga los títulos (ej. Nombre, Precio).",
+      "templateSheet": "Productos",
+      "templateColumns": {
+        "name": "Nombre",
+        "sku": "SKU",
+        "barcode": "Código de barras",
+        "category": "Categoría",
+        "unit": "Unidad",
+        "quantity": "Cantidad",
+        "costPrice": "Precio de costo",
+        "sellPrice": "Precio de venta",
+        "description": "Descripción"
+      },
+      "changeFile": "Cambiar archivo",
+      "done": "Listo",
+      "back": "Volver"
     },
     "searchPlaceholder": "Buscar por nombre o SKU…",
     "itemsTotal": "{count} productos en total",
@@ -921,11 +936,11 @@
     "importCsvButton": "Importar CSV",
     "importClients": "Importar clientes",
     "upgradeToImport": "Mejora tu plan para importar más clientes",
-    "title": "Importar clientes desde CSV",
+    "title": "Importar clientes",
     "selectPlatform": "Selecciona desde dónde estás importando para ver las instrucciones de exportación:",
     "howToExport": "Cómo exportar: ",
-    "dropZone": "Arrastra el archivo CSV aquí o haz clic para buscar",
-    "dropZoneFormats": "Acepta archivos .csv",
+    "dropZone": "Arrastra tu archivo CSV o Excel aquí o haz clic para buscar",
+    "dropZoneFormats": "Acepta .csv, .xlsx y .xls",
     "rowsFound": "{count} {count, plural, one {fila encontrada} other {filas encontradas}}",
     "changeFile": "Cambiar archivo",
     "noPhoneWarn": "No se detectó columna de teléfono. Los clientes se importarán sin número de teléfono (sin deduplicación).",
@@ -948,14 +963,15 @@
       "booksy": "Customers → More Options → Export → CSV",
       "mindbody": "Reports → Clients → Mailing Lists → Export → CSV",
       "square": "Customers → Customer Directory → Export",
-      "other": "Exporta tu lista de clientes como CSV con columnas: name, phone, email"
+      "other": "Exporta tu lista de clientes en CSV o Excel con columnas como: nombre, teléfono, email"
     },
     "errors": {
       "emptyFile": "El archivo parece estar vacío o no se pudo procesar.",
       "readFailed": "No se pudo leer el archivo.",
       "importFailed": "No se pudo importar. Inténtalo de nuevo.",
       "network": "Error de conexión. Inténtalo de nuevo.",
-      "freeLimit": "Has alcanzado el límite de {limit} clientes del plan Gratis. Mejora al plan Starter para importar clientes ilimitados."
+      "freeLimit": "Has alcanzado el límite de {limit} clientes del plan Gratis. Mejora al plan Starter para importar clientes ilimitados.",
+      "noNameColumn": "No se encontró la columna de nombre. Revisa que la primera fila tenga los títulos (ej. Nombre, Teléfono)."
     }
   },
   "datePicker": {

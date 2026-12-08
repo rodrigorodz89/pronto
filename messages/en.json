@@ -350,7 +350,22 @@
       "limitReached": "Plan limit reached. Upgrade to import more products.",
       "emptyFile": "File appears empty or could not be parsed.",
       "readFailed": "Failed to read file.",
-      "noNameColumn": "No \"name\" column found. Please check your file headers."
+      "noNameColumn": "No name column found. Check that the first row has the column titles (e.g. Name, Price).",
+      "templateSheet": "Products",
+      "templateColumns": {
+        "name": "Name",
+        "sku": "SKU",
+        "barcode": "Barcode",
+        "category": "Category",
+        "unit": "Unit",
+        "quantity": "Quantity",
+        "costPrice": "Cost price",
+        "sellPrice": "Sell price",
+        "description": "Description"
+      },
+      "changeFile": "Change file",
+      "done": "Done",
+      "back": "Back"
     },
     "searchPlaceholder": "Search by name or SKU…",
     "itemsTotal": "{count} items total",
@@ -921,11 +936,11 @@
     "importCsvButton": "Import CSV",
     "importClients": "Import Clients",
     "upgradeToImport": "Upgrade to import more clients",
-    "title": "Import clients from CSV",
+    "title": "Import clients",
     "selectPlatform": "Select where you're importing from to get export instructions:",
     "howToExport": "How to export: ",
-    "dropZone": "Drop CSV file here or click to browse",
-    "dropZoneFormats": "Supports .csv files",
+    "dropZone": "Drop your CSV or Excel file here or click to browse",
+    "dropZoneFormats": "Accepts .csv, .xlsx and .xls",
     "rowsFound": "{count} row{count, plural, one {} other {s}} found",
     "changeFile": "Change file",
     "noPhoneWarn": "No phone column detected. Clients will be imported without phone numbers (no deduplication).",
@@ -948,14 +963,15 @@
       "booksy": "Customers → More Options → Export → CSV",
       "mindbody": "Reports → Clients → Mailing Lists → Export → CSV",
       "square": "Customers → Customer Directory → Export",
-      "other": "Export your client list as CSV with columns: name, phone, email"
+      "other": "Export your client list as CSV or Excel with columns such as: name, phone, email"
     },
     "errors": {
       "emptyFile": "File appears empty or could not be parsed.",
       "readFailed": "Failed to read file.",
       "importFailed": "Import failed. Please try again.",
       "network": "Network error. Please try again.",
-      "freeLimit": "You've reached the {limit}-client limit on the Free plan. Upgrade to Starter to import unlimited clients."
+      "freeLimit": "You've reached the {limit}-client limit on the Free plan. Upgrade to Starter to import unlimited clients.",
+      "noNameColumn": "No name column found. Check that the first row has the column titles (e.g. Name, Phone)."
     }
   },
   "datePicker": {

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { parseLocaleNumber } from '@/lib/import-table'
 
 const clean = (s: string, max = 500) => s?.trim().slice(0, max) ?? ''
 
@@ -15,10 +16,10 @@ interface ImportRow {
   description?: string
 }
 
+// Brazilian files write "R$ 1.234,50"; the old replace(',', '.') read that as 1.234 (fork Duollab).
 function parseNum(val: string | undefined): number | null {
   if (!val) return null
-  const n = parseFloat(String(val).replace(',', '.'))
-  return isNaN(n) ? null : n
+  return parseLocaleNumber(val)
 }
 
 export async function POST(req: NextRequest) {

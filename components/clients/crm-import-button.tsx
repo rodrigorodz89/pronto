@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { ImportCsvModal } from './import-csv-modal'
 import { Upload } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 export function CrmImportButton() {
+  const t = useTranslations('csvImport')
   const [open, setOpen] = useState(false)
   const router = useRouter()
 
@@ -18,7 +20,7 @@ export function CrmImportButton() {
     <>
       <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
         <Upload className="w-4 h-4 mr-1" />
-        Import CSV
+        {t('importClients')}
       </Button>
       <ImportCsvModal
         open={open}
