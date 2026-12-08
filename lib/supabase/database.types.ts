@@ -53,6 +53,12 @@ export type Database = {
           enabled_modules: string[] | null
           created_at: string
           updated_at: string
+          pix_key: string | null
+          pix_name: string | null
+          pix_city: string | null
+          loyalty_enabled: boolean
+          loyalty_visits: number
+          loyalty_reward: string
         }
         Insert: {
           id?: string
@@ -97,6 +103,12 @@ export type Database = {
           enabled_modules?: string[] | null
           created_at?: string
           updated_at?: string
+          pix_key?: string | null
+          pix_name?: string | null
+          pix_city?: string | null
+          loyalty_enabled?: boolean
+          loyalty_visits?: number
+          loyalty_reward?: string
         }
         Update: {
           id?: string
@@ -141,6 +153,12 @@ export type Database = {
           enabled_modules?: string[] | null
           created_at?: string
           updated_at?: string
+          pix_key?: string | null
+          pix_name?: string | null
+          pix_city?: string | null
+          loyalty_enabled?: boolean
+          loyalty_visits?: number
+          loyalty_reward?: string
         }
         Relationships: {
           foreignKeyName: string
@@ -162,6 +180,7 @@ export type Database = {
           avatar_url: string | null
           is_active: boolean
           created_at: string
+          commission_pct: number
         }
         Insert: {
           id?: string
@@ -174,6 +193,7 @@ export type Database = {
           avatar_url?: string | null
           is_active?: boolean
           created_at?: string
+          commission_pct?: number
         }
         Update: {
           id?: string
@@ -186,6 +206,7 @@ export type Database = {
           avatar_url?: string | null
           is_active?: boolean
           created_at?: string
+          commission_pct?: number
         }
         Relationships: [
           {
@@ -396,6 +417,10 @@ export type Database = {
           items: Json
           receipt_number: string | null
           created_at: string
+          commission_base: number | null
+          commission_pct: number
+          commission_amount: number
+          subscription_id: string | null
         }
         Insert: {
           id?: string
@@ -409,6 +434,10 @@ export type Database = {
           items?: Json
           receipt_number?: string | null
           created_at?: string
+          commission_base?: number | null
+          commission_pct?: number
+          commission_amount?: number
+          subscription_id?: string | null
         }
         Update: {
           id?: string
@@ -422,6 +451,10 @@ export type Database = {
           items?: Json
           receipt_number?: string | null
           created_at?: string
+          commission_base?: number | null
+          commission_pct?: number
+          commission_amount?: number
+          subscription_id?: string | null
         }
         Relationships: [
           {
@@ -563,6 +596,105 @@ export type Database = {
             referencedColumns: ["id"]
           }
         ]
+      }
+      subscription_plans: {
+        Row: {
+          id: string
+          business_id: string
+          name: string
+          price: number
+          uses_per_month: number | null
+          service_ids: string[]
+          description: string | null
+          is_active: boolean
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          business_id: string
+          name: string
+          price?: number
+          uses_per_month?: number | null
+          service_ids?: string[]
+          description?: string | null
+          is_active?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          business_id?: string
+          name?: string
+          price?: number
+          uses_per_month?: number | null
+          service_ids?: string[]
+          description?: string | null
+          is_active?: boolean
+          created_at?: string
+        }
+        Relationships: []
+      }
+      client_subscriptions: {
+        Row: {
+          id: string
+          business_id: string
+          client_id: string
+          plan_id: string
+          status: string
+          current_period_start: string
+          next_charge_date: string
+          last_charge_sent_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          business_id: string
+          client_id: string
+          plan_id: string
+          status?: string
+          current_period_start?: string
+          next_charge_date?: string
+          last_charge_sent_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          business_id?: string
+          client_id?: string
+          plan_id?: string
+          status?: string
+          current_period_start?: string
+          next_charge_date?: string
+          last_charge_sent_at?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      loyalty_redemptions: {
+        Row: {
+          id: string
+          business_id: string
+          client_id: string
+          transaction_id: string | null
+          reward: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          business_id: string
+          client_id: string
+          transaction_id?: string | null
+          reward: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          business_id?: string
+          client_id?: string
+          transaction_id?: string | null
+          reward?: string
+          created_at?: string
+        }
+        Relationships: []
       }
       notification_log: {
         Row: {

@@ -191,7 +191,9 @@
       "pmCash": "Contanti",
       "pmCard": "Carta",
       "pmTransfer": "Bonifico",
-      "pmOnline": "Online"
+      "pmOnline": "Online",
+      "pmPix": "Pix",
+      "pmSubscription": "Abbonamento"
     },
     "appointmentStatus": {
       "pending": "in attesa",
@@ -222,9 +224,11 @@
     "itemNotFound": "Articolo non trovato",
     "discountLabel": "Sconto",
     "paymentMethods": {
-      "cash": "contanti",
-      "card": "carta",
-      "transfer": "bonifico"
+      "cash": "Contanti",
+      "card": "Carta",
+      "transfer": "Bonifico",
+      "pix": "Pix",
+      "subscription": "Abbonamento"
     },
     "totalLabel": "Totale",
     "processing": "Elaborazione in corso…",
@@ -262,6 +266,19 @@
       "notes": "Note",
       "skip": "Non ora",
       "save": "Salva cliente"
+    },
+    "confirmPix": "Conferma Pix ricevuto",
+    "useSubscription": "Usa l'abbonamento",
+    "perks": {
+      "overdue": "Quota scaduta: l'abbonamento non vale fino al pagamento.",
+      "unlimited": "Uso illimitato questo mese",
+      "remaining": "{remaining} di {limit} utilizzi disponibili questo mese",
+      "loyalty": "Fedeltà: {stamps} di {goal}",
+      "applyReward": "Usa premio",
+      "removeReward": "Togli premio",
+      "rewardReady": "Premio disponibile: {reward}",
+      "noPixKey": "Registra la chiave Pix del barbiere per generare il codice QR.",
+      "setupPix": "Configura"
     }
   },
   "crm": {
@@ -597,7 +614,23 @@
       "coverErrorRemove": "Impossibile rimuovere la foto di copertina.",
       "coverRemove": "Rimuovi copertina",
       "coverRemoving": "Rimozione…",
-      "currencyOther": "Altra (inserisci)"
+      "currencyOther": "Altra (inserisci)",
+      "pix": {
+        "title": "Pix",
+        "hint": "La chiave del barbiere stesso. La cassa genera il codice QR con l'importo della vendita e il denaro arriva direttamente sul tuo conto, senza intermediari.",
+        "key": "Chiave Pix",
+        "keyPlaceholder": "CPF, CNPJ, cellulare, email o chiave casuale",
+        "invalid": "Chiave non riconosciuta",
+        "name": "Nome del beneficiario",
+        "city": "Città",
+        "type": {
+          "cpf": "CPF",
+          "cnpj": "CNPJ",
+          "phone": "Cellulare",
+          "email": "Email",
+          "evp": "Chiave casuale"
+        }
+      }
     },
     "services": {
       "empty": "Ancora nessun servizio",
@@ -631,7 +664,8 @@
         "name": "Nome",
         "role": "Ruolo",
         "contact": "Email",
-        "phone": "Telefono"
+        "phone": "Telefono",
+        "commission": "Commissione"
       },
       "addHeading": "Aggiungi dipendente",
       "editHeading": "Modifica dipendente",
@@ -639,7 +673,8 @@
         "name": "Nome completo",
         "role": "Ruolo",
         "email": "Email",
-        "phone": "Telefono"
+        "phone": "Telefono",
+        "commission": "Commissione (%)"
       },
       "addButton": "Aggiungi dipendente",
       "updateButton": "Aggiorna",
@@ -702,7 +737,8 @@
         "thankYou": "Ringraziamento — dopo la visita",
         "reactivation": "Riattivazione — nessuna visita da 30 giorni",
         "birthday": "Auguri di compleanno",
-        "lowStock": "Avviso scorte in esaurimento (email)"
+        "lowStock": "Avviso scorte in esaurimento (email)",
+        "clubCharge": "Quota del club — alla scadenza, con Pix (WhatsApp)"
       },
       "waTemplates": {
         "heading": "Modelli WhatsApp",
@@ -801,7 +837,9 @@
     "signOut": "Disconnetti",
     "shareFeedback": "Invia feedback",
     "openMenu": "Apri menu",
-    "closeMenu": "Chiudi menu"
+    "closeMenu": "Chiudi menu",
+    "club": "Club e fedeltà",
+    "reports": "Report"
   },
   "publicBooking": {
     "bookAnAppointment": "Prenota un appuntamento",
@@ -1019,6 +1057,16 @@
       "paid": "pagata",
       "cancelled": "annullata",
       "no_show": "mancata presentazione"
+    },
+    "perks": {
+      "club": "Club in abbonamento",
+      "overdue": "Quota scaduta",
+      "unlimited": "{used} utilizzi questo mese (illimitato)",
+      "usage": "{used} di {limit} utilizzi questo mese",
+      "nextCharge": "scade il {date}",
+      "loyalty": "Fedeltà: {stamps} di {goal}",
+      "reward": "Premio: {reward}",
+      "ready": "Premio disponibile: {reward}"
     }
   },
   "transactions": {
@@ -1039,7 +1087,9 @@
       "card": "Carta",
       "cash": "Contanti",
       "transfer": "Bonifico",
-      "online": "Online"
+      "online": "Online",
+      "pix": "Pix",
+      "subscription": "Abbonamento"
     },
     "table": {
       "receipt": "Ricevuta",
@@ -1265,5 +1315,147 @@
     "dbError": "Impossibile salvare. Riprova.",
     "serverError": "Errore del server. Riprova.",
     "invalidLocale": "Lingua non valida."
+  },
+  "pix": {
+    "invalidKey": "Chiave Pix non valida. Controllala nelle Impostazioni.",
+    "qrAlt": "Codice QR Pix",
+    "receiver": "Beneficiario: {name}",
+    "copy": "Copia codice Pix",
+    "copied": "Copiato!"
+  },
+  "club": {
+    "title": "Club e fedeltà",
+    "noPix": "Registra la chiave Pix del barbiere per riscuotere le quote via WhatsApp.",
+    "setupPix": "Configura",
+    "summary": {
+      "subscribers": "Abbonati",
+      "monthly": "Entrate mensili del club",
+      "overdue": "Quote scadute"
+    },
+    "subs": {
+      "title": "Abbonati",
+      "empty": "Nessun abbonato ancora.",
+      "client": "Cliente",
+      "plan": "Piano",
+      "usage": "Utilizzi del mese",
+      "usedUnlimited": "{used} (illimitato)",
+      "nextCharge": "Scadenza",
+      "late": "scaduta",
+      "chargeSentAt": "Richiesta inviata il {date}",
+      "cash": "Contanti",
+      "card": "Carta",
+      "registerPayment": "Ricevuto",
+      "sendCharge": "Richiedi su WhatsApp",
+      "cancel": "Annulla",
+      "cancelConfirm": "Annullare l'abbonamento di {client}?",
+      "paid": "Pagamento registrato. Nuovo mese attivato.",
+      "error": "Impossibile salvare. Riprova.",
+      "alreadySubscribed": "Questo cliente ha già un abbonamento.",
+      "feeItem": "Quota del club: {plan}",
+      "addTitle": "Nuovo abbonato",
+      "needPlan": "Crea un piano qui sotto per registrare abbonati.",
+      "pickClient": "Scegli il cliente",
+      "pickPlan": "Scegli il piano",
+      "start": "Inizio",
+      "addButton": "Aggiungi abbonato"
+    },
+    "charge": {
+      "sent": "Richiesta inviata via WhatsApp.",
+      "no_pix_key": "Registra la chiave Pix nelle Impostazioni.",
+      "no_phone": "Cliente senza telefono registrato.",
+      "not_connected": "Il WhatsApp del barbiere non è connesso.",
+      "error": "Impossibile inviare la richiesta."
+    },
+    "plans": {
+      "title": "Piani",
+      "empty": "Nessun piano ancora. Crea il primo qui sotto.",
+      "perMonth": "al mese",
+      "unlimited": "Uso illimitato",
+      "uses": "{n, plural, one {# utilizzo al mese} other {# utilizzi al mese}}",
+      "allServices": "tutti i servizi",
+      "activate": "Riattiva",
+      "deactivate": "Disattiva",
+      "addTitle": "Nuovo piano",
+      "editTitle": "Modifica piano",
+      "name": "Nome",
+      "namePlaceholder": "Es.: Club Taglio + Barba",
+      "price": "Quota mensile",
+      "usesLabel": "Utilizzi al mese",
+      "usesPlaceholder": "Vuoto = illimitato",
+      "services": "Servizi inclusi",
+      "servicesHint": "Senza selezionarne nessuno, il piano vale per tutti i servizi.",
+      "description": "Descrizione",
+      "descriptionPlaceholder": "Facoltativa",
+      "cancel": "Annulla",
+      "save": "Salva piano",
+      "add": "Crea piano"
+    },
+    "loyalty": {
+      "title": "Programma fedeltà",
+      "hint": "Ogni vendita pagata di un cliente registrato vale un timbro. A tessera completa, la cassa propone il premio.",
+      "enabled": "Attiva la fedeltà",
+      "visits": "Timbri per vincere",
+      "reward": "Premio",
+      "defaultReward": "Un taglio gratis",
+      "example": "Ogni {visits} visite pagate, il cliente ottiene: {reward}.",
+      "save": "Salva",
+      "saved": "Salvato"
+    }
+  },
+  "reports": {
+    "title": "Report",
+    "periods": {
+      "7d": "7 giorni",
+      "30d": "30 giorni",
+      "month": "Questo mese",
+      "lastMonth": "Mese scorso",
+      "3m": "90 giorni"
+    },
+    "from": "Dal",
+    "to": "Al",
+    "apply": "Applica",
+    "empty": "Nessuna vendita in questo periodo.",
+    "noEmployee": "Senza barbiere",
+    "kpi": {
+      "revenue": "Entrate",
+      "sales": "Vendite",
+      "avgTicket": "Scontrino medio",
+      "commission": "Commissioni",
+      "net": "Resta al negozio",
+      "club": "Quote del club",
+      "clubUses": "{n, plural, one {# utilizzo dell'abbonamento} other {# utilizzi dell'abbonamento}}"
+    },
+    "byDay": {
+      "title": "Entrate per giorno",
+      "best": "Giorno migliore: {value}"
+    },
+    "commission": {
+      "title": "Commissione per barbiere",
+      "hint": "Calcolata al momento di ogni vendita, con la percentuale che il barbiere aveva quel giorno. Per gli utilizzi dell'abbonamento, la base è il prezzo del servizio.",
+      "barber": "Barbiere",
+      "sales": "Vendite",
+      "base": "Produzione",
+      "pct": "% attuale",
+      "amount": "Commissione",
+      "house": "Negozio",
+      "total": "Totale"
+    },
+    "services": {
+      "title": "Servizi più venduti",
+      "name": "Servizio",
+      "qty": "Q.tà",
+      "revenue": "Entrate"
+    },
+    "methods": {
+      "title": "Metodi di pagamento",
+      "count": "{n, plural, one {# vendita} other {# vendite}}"
+    },
+    "clients": {
+      "title": "Migliori clienti",
+      "empty": "Nessuna vendita con cliente registrato.",
+      "name": "Cliente",
+      "visits": "Visite",
+      "total": "Totale"
+    }
   }
 }

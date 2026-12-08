@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Plus, Pencil, Trash2, Check, Loader2, CheckCircle2, AlertCircle, Users, Eye, EyeOff } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { MODULES, ModuleKey } from '@/lib/modules'
+import { normalizePixKey } from '@/lib/pix'
 import { formatCurrency } from '@/lib/utils'
 import { WhatsAppConnect } from './whatsapp-connect'
 
@@ -20,6 +21,7 @@ interface Business {
   telegram_bot_token: string | null; viber_bot_token: string | null
   owner_whatsapp: string | null
   email_provider: string | null
+  pix_key?: string | null; pix_name?: string | null; pix_city?: string | null
   smtp_host: string | null; smtp_port: number | null; smtp_user: string | null
   smtp_pass: string | null; smtp_from: string | null
   resend_api_key: string | null
@@ -38,7 +40,7 @@ interface Business {
   enabled_modules: string[] | null
 }
 interface Service { id: string; name: string; description: string | null; price: number; duration_min: number; category: string | null; is_active: boolean; capacity: number }
-interface Employee { id: string; name: string; role: string; email: string | null; phone: string | null; is_active: boolean }
+interface Employee { id: string; name: string; role: string; email: string | null; phone: string | null; is_active: boolean; commission_pct?: number }
 interface DayHours { day_of_week: number; is_open: boolean; open_time: string; close_time: string; break_start?: string | null; break_end?: string | null }
 
 const DEFAULT_HOURS: DayHours[] = [0, 1, 2, 3, 4, 5, 6].map((dow) => ({
@@ -270,6 +272,9 @@ export function SettingsTabs({ business: initial, services: initServices, employ
       smtp_host: biz.smtp_host, smtp_port: biz.smtp_port, smtp_user: biz.smtp_user,
       smtp_pass: biz.smtp_pass, smtp_from: biz.smtp_from,
       resend_api_key: biz.resend_api_key,
+      pix_key: biz.pix_key ? normalizePixKey(biz.pix_key)?.key ?? null : null,
+      pix_name: biz.pix_name ? clean(biz.pix_name, 25) || null : null,
+      pix_city: biz.pix_city ? clean(biz.pix_city, 15) || null : null,
       meta_whatsapp_phone_number_id: biz.meta_whatsapp_phone_number_id,
       meta_whatsapp_access_token: biz.meta_whatsapp_access_token,
       wa_template_confirmation: biz.wa_template_confirmation,
@@ -318,14 +323,15 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     if (!empForm.name) return
     const empName = clean(empForm.name, 100)
     if (!empName) return
-    const sanitizedEmp = { ...empForm, name: empName }
+    const pct = Math.min(100, Math.max(0, Number(empForm.commission_pct) || 0))
+    const sanitizedEmp = { ...empForm, name: empName, commission_pct: pct }
     if (editingEmp) {
       await supabase.from('employees').update(sanitizedEmp).eq('id', editingEmp)
       setEmployees((prev) => prev.map((e) => e.id === editingEmp ? { ...e, ...sanitizedEmp } as Employee : e))
     } else {
       const { data } = await supabase.from('employees').insert({
         business_id: biz.id, name: empName, role: empForm.role ?? 'employee',
-        email: empForm.email ?? null, phone: empForm.phone ?? null,
+        email: empForm.email ?? null, phone: empForm.phone ?? null, commission_pct: pct,
       }).select().single()
       if (data) setEmployees((prev) => [...prev, data as Employee])
     }
@@ -435,6 +441,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
     t('notifications.triggers.reactivation'),
     t('notifications.triggers.birthday'),
     t('notifications.triggers.lowStock'),
+    t('notifications.triggers.clubCharge'),
   ]
 
   return (
@@ -629,6 +636,35 @@ export function SettingsTabs({ business: initial, services: initServices, employ
               ))}
             </div>
             <p className="text-xs text-gray-400 mt-1">{t('general.notificationLanguageHint')}</p>
+          </div>
+          {/* Pix (fork Duollab): key used by the POS QR Code and the club charges */}
+          <div className="pt-2 border-t border-gray-100">
+            <div className="text-sm font-semibold text-gray-900 mt-3">{t('general.pix.title')}</div>
+            <p className="text-xs text-gray-400 mb-2">{t('general.pix.hint')}</p>
+            <div className="grid sm:grid-cols-3 gap-3">
+              <div className="sm:col-span-3">
+                <label className="text-xs font-medium text-gray-500">{t('general.pix.key')}</label>
+                <input value={biz.pix_key ?? ''} onChange={(e) => setBiz((b) => ({ ...b, pix_key: e.target.value }))}
+                  placeholder={t('general.pix.keyPlaceholder')}
+                  className="w-full mt-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                {biz.pix_key && (() => {
+                  const k = normalizePixKey(biz.pix_key)
+                  return <p className={`text-xs mt-1 ${k ? 'text-green-600' : 'text-red-500'}`}>{k ? t(`general.pix.type.${k.type}`) + ': ' + k.key : t('general.pix.invalid')}</p>
+                })()}
+              </div>
+              <div className="sm:col-span-2">
+                <label className="text-xs font-medium text-gray-500">{t('general.pix.name')}</label>
+                <input value={biz.pix_name ?? ''} maxLength={25} onChange={(e) => setBiz((b) => ({ ...b, pix_name: e.target.value }))}
+                  placeholder={biz.name}
+                  className="w-full mt-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label className="text-xs font-medium text-gray-500">{t('general.pix.city')}</label>
+                <input value={biz.pix_city ?? ''} maxLength={15} onChange={(e) => setBiz((b) => ({ ...b, pix_city: e.target.value }))}
+                  placeholder="São Paulo"
+                  className="w-full mt-1 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
           </div>
           <div className="pt-2">
             <div className="text-xs font-medium text-gray-500 mb-1">{t('general.bookingUrlLabel')}</div>
@@ -843,6 +879,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                     <th className="text-left px-4 py-3 font-medium hidden sm:table-cell">{t('employees.table.role')}</th>
                     <th className="text-left px-4 py-3 font-medium hidden md:table-cell">{t('employees.table.contact')}</th>
                     <th className="text-left px-4 py-3 font-medium hidden lg:table-cell">{t('employees.table.phone')}</th>
+                    <th className="text-right px-4 py-3 font-medium">{t('employees.table.commission')}</th>
                     <th className="px-4 py-3" />
                   </tr>
                 </thead>
@@ -853,6 +890,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                       <td className="px-4 py-3 text-gray-500 hidden sm:table-cell first-letter:uppercase">{!e.role || e.role === 'employee' ? t('employees.defaultRole') : e.role}</td>
                       <td className="px-4 py-3 text-gray-500 hidden md:table-cell">{e.email ?? '—'}</td>
                       <td className="px-4 py-3 text-gray-500 hidden lg:table-cell">{e.phone ?? '—'}</td>
+                      <td className="px-4 py-3 text-right text-gray-700 tabular-nums">{Number(e.commission_pct ?? 0).toLocaleString('pt-BR')}%</td>
                       <td className="px-4 py-3 text-right">
                         {confirmDeleteEmpId === e.id ? (
                           <div className="flex justify-end items-center gap-2">
@@ -881,6 +919,7 @@ export function SettingsTabs({ business: initial, services: initServices, employ
                 { key: 'role', label: t('employees.fields.role'), type: 'text' },
                 { key: 'email', label: t('employees.fields.email'), type: 'email' },
                 { key: 'phone', label: t('employees.fields.phone'), type: 'tel' },
+                { key: 'commission_pct', label: t('employees.fields.commission'), type: 'number' },
               ] as { key: keyof Employee; label: string; type: string }[]).map(({ key, label, type }) => (
                 <div key={key}>
                   <label className="text-xs font-medium text-gray-500">{label}</label>

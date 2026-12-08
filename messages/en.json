@@ -191,7 +191,9 @@
       "pmCash": "Cash",
       "pmCard": "Card",
       "pmTransfer": "Transfer",
-      "pmOnline": "Online"
+      "pmOnline": "Online",
+      "pmPix": "Pix",
+      "pmSubscription": "Membership"
     },
     "appointmentStatus": {
       "pending": "pending",
@@ -222,9 +224,11 @@
     "itemNotFound": "Item not found",
     "discountLabel": "Discount",
     "paymentMethods": {
-      "cash": "cash",
-      "card": "card",
-      "transfer": "transfer"
+      "cash": "Cash",
+      "card": "Card",
+      "transfer": "Transfer",
+      "pix": "Pix",
+      "subscription": "Membership"
     },
     "totalLabel": "Total",
     "processing": "Processing…",
@@ -262,6 +266,19 @@
       "notes": "Notes",
       "skip": "Skip",
       "save": "Save client"
+    },
+    "confirmPix": "Confirm Pix received",
+    "useSubscription": "Use membership",
+    "perks": {
+      "overdue": "Fee overdue: the membership is on hold until payment.",
+      "unlimited": "Unlimited use this month",
+      "remaining": "{remaining} of {limit} uses left this month",
+      "loyalty": "Loyalty: {stamps} of {goal}",
+      "applyReward": "Use reward",
+      "removeReward": "Remove reward",
+      "rewardReady": "Reward unlocked: {reward}",
+      "noPixKey": "Add the shop's Pix key to generate the QR code.",
+      "setupPix": "Set up"
     }
   },
   "crm": {
@@ -597,7 +614,23 @@
       "coverErrorRemove": "Failed to remove cover photo.",
       "coverRemove": "Remove cover",
       "coverRemoving": "Removing…",
-      "currencyOther": "Other (enter manually)"
+      "currencyOther": "Other (enter manually)",
+      "pix": {
+        "title": "Pix",
+        "hint": "The shop's own key. The POS generates the QR code with the sale amount and the money goes straight to your account, with no intermediary.",
+        "key": "Pix key",
+        "keyPlaceholder": "CPF, CNPJ, mobile, email or random key",
+        "invalid": "Key not recognized",
+        "name": "Receiver name",
+        "city": "City",
+        "type": {
+          "cpf": "CPF",
+          "cnpj": "CNPJ",
+          "phone": "Mobile",
+          "email": "Email",
+          "evp": "Random key"
+        }
+      }
     },
     "services": {
       "empty": "No services yet",
@@ -631,7 +664,8 @@
         "name": "Name",
         "role": "Role",
         "contact": "Email",
-        "phone": "Phone"
+        "phone": "Phone",
+        "commission": "Commission"
       },
       "addHeading": "Add employee",
       "editHeading": "Edit employee",
@@ -639,7 +673,8 @@
         "name": "Full name",
         "role": "Role",
         "email": "Email",
-        "phone": "Phone"
+        "phone": "Phone",
+        "commission": "Commission (%)"
       },
       "addButton": "Add employee",
       "updateButton": "Update",
@@ -702,7 +737,8 @@
         "thankYou": "Thank-you — after visit",
         "reactivation": "Re-activation — 30 days no visit",
         "birthday": "Birthday greeting",
-        "lowStock": "Low-stock alert (email)"
+        "lowStock": "Low-stock alert (email)",
+        "clubCharge": "Club fee — on the due date, with Pix (WhatsApp)"
       },
       "waTemplates": {
         "heading": "WhatsApp Templates",
@@ -801,7 +837,9 @@
     "signOut": "Sign out",
     "shareFeedback": "Share feedback",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "club": "Club & loyalty",
+    "reports": "Reports"
   },
   "publicBooking": {
     "bookAnAppointment": "Book an appointment",
@@ -1019,6 +1057,16 @@
       "paid": "paid",
       "cancelled": "cancelled",
       "no_show": "no show"
+    },
+    "perks": {
+      "club": "Membership club",
+      "overdue": "Fee overdue",
+      "unlimited": "{used} uses this month (unlimited)",
+      "usage": "{used} of {limit} uses this month",
+      "nextCharge": "due on {date}",
+      "loyalty": "Loyalty: {stamps} of {goal}",
+      "reward": "Reward: {reward}",
+      "ready": "Reward unlocked: {reward}"
     }
   },
   "transactions": {
@@ -1039,7 +1087,9 @@
       "card": "Card",
       "cash": "Cash",
       "transfer": "Transfer",
-      "online": "Online"
+      "online": "Online",
+      "pix": "Pix",
+      "subscription": "Membership"
     },
     "table": {
       "receipt": "Receipt",
@@ -1265,5 +1315,147 @@
     "dbError": "Could not save. Please try again.",
     "serverError": "Server error. Please try again.",
     "invalidLocale": "Invalid language."
+  },
+  "pix": {
+    "invalidKey": "Invalid Pix key. Check it in Settings.",
+    "qrAlt": "Pix QR code",
+    "receiver": "Receiver: {name}",
+    "copy": "Copy Pix code",
+    "copied": "Copied!"
+  },
+  "club": {
+    "title": "Club & loyalty",
+    "noPix": "Add the shop's Pix key to charge membership fees over WhatsApp.",
+    "setupPix": "Set up",
+    "summary": {
+      "subscribers": "Members",
+      "monthly": "Monthly club revenue",
+      "overdue": "Overdue fees"
+    },
+    "subs": {
+      "title": "Members",
+      "empty": "No members yet.",
+      "client": "Client",
+      "plan": "Plan",
+      "usage": "Uses this month",
+      "usedUnlimited": "{used} (unlimited)",
+      "nextCharge": "Due date",
+      "late": "overdue",
+      "chargeSentAt": "Charge sent on {date}",
+      "cash": "Cash",
+      "card": "Card",
+      "registerPayment": "Paid",
+      "sendCharge": "Charge on WhatsApp",
+      "cancel": "Cancel",
+      "cancelConfirm": "Cancel {client}'s membership?",
+      "paid": "Payment recorded. New month started.",
+      "error": "Could not save. Try again.",
+      "alreadySubscribed": "This client already has a membership.",
+      "feeItem": "Club fee: {plan}",
+      "addTitle": "New member",
+      "needPlan": "Create a plan below to add members.",
+      "pickClient": "Choose the client",
+      "pickPlan": "Choose the plan",
+      "start": "Start",
+      "addButton": "Add member"
+    },
+    "charge": {
+      "sent": "Charge sent over WhatsApp.",
+      "no_pix_key": "Add the Pix key in Settings.",
+      "no_phone": "Client has no phone number.",
+      "not_connected": "The shop's WhatsApp is not connected.",
+      "error": "Could not send the charge."
+    },
+    "plans": {
+      "title": "Plans",
+      "empty": "No plans yet. Create the first one below.",
+      "perMonth": "per month",
+      "unlimited": "Unlimited use",
+      "uses": "{n, plural, one {# use per month} other {# uses per month}}",
+      "allServices": "all services",
+      "activate": "Reactivate",
+      "deactivate": "Deactivate",
+      "addTitle": "New plan",
+      "editTitle": "Edit plan",
+      "name": "Name",
+      "namePlaceholder": "E.g. Cut + Beard Club",
+      "price": "Monthly fee",
+      "usesLabel": "Uses per month",
+      "usesPlaceholder": "Empty = unlimited",
+      "services": "Included services",
+      "servicesHint": "With none selected, the plan covers every service.",
+      "description": "Description",
+      "descriptionPlaceholder": "Optional",
+      "cancel": "Cancel",
+      "save": "Save plan",
+      "add": "Create plan"
+    },
+    "loyalty": {
+      "title": "Loyalty program",
+      "hint": "Each paid sale of a registered client earns one stamp. When the card is full, the POS offers the reward.",
+      "enabled": "Enable loyalty",
+      "visits": "Stamps to earn",
+      "reward": "Reward",
+      "defaultReward": "One free haircut",
+      "example": "Every {visits} paid visits, the client earns: {reward}.",
+      "save": "Save",
+      "saved": "Saved"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "periods": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "month": "This month",
+      "lastMonth": "Last month",
+      "3m": "90 days"
+    },
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "empty": "No sales in this period.",
+    "noEmployee": "No barber",
+    "kpi": {
+      "revenue": "Revenue",
+      "sales": "Sales",
+      "avgTicket": "Average ticket",
+      "commission": "Commissions",
+      "net": "Kept by the shop",
+      "club": "Club fees",
+      "clubUses": "{n, plural, one {# membership use} other {# membership uses}}"
+    },
+    "byDay": {
+      "title": "Revenue per day",
+      "best": "Best day: {value}"
+    },
+    "commission": {
+      "title": "Commission per barber",
+      "hint": "Calculated at the time of each sale, with the barber's percentage on that day. For membership uses, the base is the service price.",
+      "barber": "Barber",
+      "sales": "Sales",
+      "base": "Production",
+      "pct": "Current %",
+      "amount": "Commission",
+      "house": "Shop",
+      "total": "Total"
+    },
+    "services": {
+      "title": "Best-selling services",
+      "name": "Service",
+      "qty": "Qty",
+      "revenue": "Revenue"
+    },
+    "methods": {
+      "title": "Payment methods",
+      "count": "{n, plural, one {# sale} other {# sales}}"
+    },
+    "clients": {
+      "title": "Best clients",
+      "empty": "No sales with a registered client.",
+      "name": "Client",
+      "visits": "Visits",
+      "total": "Total"
+    }
   }
 }

@@ -9,11 +9,10 @@
  *  3. Thank-you     — appointments completed in the last 2h
  *  4. Re-activation — clients with last_visit_at exactly 30 days ago
  *  5. Birthday      — clients whose birthday is today
+ *  6. Club charge   — monthly fee of the subscription club on the due date (fork Duollab)
  *
  * Каждое событие отправляется через все доступные каналы:
  *  - Email     → клиенту
- *  - Telegram  → владельцу (если настроен) и клиенту (если привязан)
- *  - Viber     → владельцу (если настроен) и клиенту (если привязан viber_user_id)
  *  - WhatsApp  → client (whatsapp_number, else phone) from the business's own number via WAHA (fork Duollab)
  */
 
@@ -29,8 +28,11 @@ import {
 } from '@/lib/email'
 import { sendWhatsAppMessage } from '@/lib/whatsapp'
 import { waLang, waReminder, waThankYou, waReactivation, waBirthday } from '@/lib/wa-messages'
+import { sendSubscriptionCharge } from '@/lib/subscription-charge'
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
+/** Days after the due date before an unpaid club subscription becomes 'overdue'. */
+const CLUB_GRACE_DAYS = 3
 
 export async function GET(req: NextRequest) {
   // Принимаем секрет только через заголовок Authorization: Bearer {secret}
@@ -303,6 +305,47 @@ export async function GET(req: NextRequest) {
       })
     }
     results.push(`birthday:${c.id}`)
+  }
+
+  // ── 6. Clube de assinatura: cobrança da mensalidade (fork Duollab) ───────────
+  // On the due date (business timezone, 9h–20h) the client gets the fee with a
+  // Pix "copia e cola". One message per cycle: last_charge_sent_at tells whether
+  // this cycle was already charged (by this cron or by the "Cobrar" button).
+  // CLUB_GRACE_DAYS days after the due date without payment → 'overdue' (stops working at the POS).
+  const { data: dueSubs, error: errClub } = await supabase
+    .from('client_subscriptions')
+    .select('id, business_id, status, next_charge_date, last_charge_sent_at')
+    .in('status', ['active', 'overdue'])
+    .lte('next_charge_date', new Date(now.getTime() + 24 * 3600_000).toISOString().slice(0, 10))
+  debug.club = { count: dueSubs?.length ?? 0, error: errClub?.message ?? null }
+
+  const clubBiz = new Map<string, Awaited<ReturnType<typeof loadClubBiz>>>()
+  async function loadClubBiz(id: string) {
+    const { data } = await supabase.from('businesses')
+      .select('id, name, currency, timezone, notification_language, pix_key, pix_name, pix_city, meta_whatsapp_phone_number_id, meta_whatsapp_access_token')
+      .eq('id', id).single()
+    return data
+  }
+
+  for (const sub of dueSubs ?? []) {
+    if (!clubBiz.has(sub.business_id)) clubBiz.set(sub.business_id, await loadClubBiz(sub.business_id))
+    const biz = clubBiz.get(sub.business_id)
+    if (!biz) continue
+    const tz = biz.timezone ?? 'America/Sao_Paulo'
+    const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(now)
+    const localHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(now))
+    if (sub.next_charge_date > localDate) continue
+
+    const daysLate = Math.round((Date.parse(localDate) - Date.parse(sub.next_charge_date)) / 86_400_000)
+    if (sub.status === 'active' && daysLate > CLUB_GRACE_DAYS) {
+      await supabase.from('client_subscriptions').update({ status: 'overdue' }).eq('id', sub.id)
+      results.push(`club_overdue:${sub.id}`)
+    }
+
+    const alreadyCharged = !!sub.last_charge_sent_at && sub.last_charge_sent_at.slice(0, 10) >= sub.next_charge_date
+    if (alreadyCharged || localHour < 9 || localHour >= 20 || !biz.pix_key) continue
+    const r = await sendSubscriptionCharge(supabase, biz, sub.id)
+    if (r.ok) results.push(`club_charge:${sub.id}`)
   }
 
   return NextResponse.json({ ok: true, sent: results.length, results, debug })

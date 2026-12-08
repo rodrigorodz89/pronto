@@ -8,6 +8,8 @@ import { redirect } from 'next/navigation'
 import { getAuthUser } from '@/lib/auth-user'
 import { getBusinessForOwner } from '@/lib/business'
 
+const METHODS = ['cash', 'card', 'transfer', 'online', 'pix', 'subscription']
+
 export default async function TransactionHistoryPage(
   props: {
     searchParams: Promise<{ method?: string; from?: string; to?: string; client?: string }>
@@ -49,7 +51,8 @@ export default async function TransactionHistoryPage(
       .ilike('name', `%${q}%`)
 
     const ids = matched?.map((c) => c.id) ?? []
-    const walkInMatch = 'walk-in'.includes(q.toLowerCase()) || q.toLowerCase().includes('walk')
+    // sales without a registered client match the translated label ("cliente avulso")
+    const walkInMatch = q.length >= 3 && t('walkIn').toLowerCase().includes(q.toLowerCase())
 
     if (ids.length > 0 && walkInMatch) {
       // Matching clients OR walk-ins
@@ -74,6 +77,8 @@ export default async function TransactionHistoryPage(
     { value: '', label: t('filters.allMethods') },
     { value: 'cash', label: t('filters.cash') },
     { value: 'card', label: t('filters.card') },
+    { value: 'pix', label: t('paymentMethods.pix') },
+    { value: 'subscription', label: t('paymentMethods.subscription') },
     { value: 'transfer', label: t('filters.transfer') },
   ]
 
@@ -144,7 +149,7 @@ export default async function TransactionHistoryPage(
                           : <span className="text-gray-400">—</span>}
                       </td>
                       <td className="px-4 py-3 hidden sm:table-cell">
-                        <span className="capitalize text-gray-600">{tx.payment_method}</span>
+                        <span className="text-gray-600">{METHODS.includes(tx.payment_method) ? t(`paymentMethods.${tx.payment_method}`) : tx.payment_method}</span>
                       </td>
                       <td className="px-4 py-3 text-right font-semibold text-gray-900">
                         {formatCurrency(tx.amount, business.currency)}

@@ -24,6 +24,7 @@ export default async function POSPage(props: { searchParams: Promise<SearchParam
   const business = await getBusinessForOwner(user!.id)
 
   if (!business) redirect('/onboarding')
+  const t = await getTranslations('pos')
 
   const [{ data: services }, { data: employees }, { data: clients }] = await Promise.all([
     supabase
@@ -64,7 +65,7 @@ export default async function POSPage(props: { searchParams: Promise<SearchParam
       .maybeSingle()
 
     if (appt) {
-      const clientName = (appt.clients as { name: string } | null)?.name ?? 'Walk-in'
+      const clientName = (appt.clients as { name: string } | null)?.name ?? t('walkIn')
       const serviceName = (appt.services as { name: string } | null)?.name ?? ''
       const tz = business.timezone ?? 'UTC'
       bookingContext = {
@@ -77,7 +78,6 @@ export default async function POSPage(props: { searchParams: Promise<SearchParam
     }
   }
 
-  const t = await getTranslations('pos')
 
   return (
     <>
@@ -96,6 +96,8 @@ export default async function POSPage(props: { searchParams: Promise<SearchParam
         employees={employees ?? []}
         clients={clients ?? []}
         bookingContext={bookingContext}
+        pix={business.pix_key ? { key: business.pix_key, name: business.pix_name || business.name, city: business.pix_city || 'BRASIL' } : null}
+        loyalty={{ enabled: business.loyalty_enabled, visits: business.loyalty_visits, reward: business.loyalty_reward }}
       />
     </>
   )

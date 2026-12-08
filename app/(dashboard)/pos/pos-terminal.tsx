@@ -16,7 +16,11 @@ import {
   RefreshCw,
   CloudOff,
   CalendarDays,
+  Crown,
+  Gift,
 } from 'lucide-react'
+import { PixBox, type PixConfig } from '@/components/pos/pix-box'
+import { getLoyaltyStatus, getSubscriptionStatus, subscriptionCovers, type LoyaltyStatus, type SubscriptionStatus } from '@/lib/perks'
 import { useTranslations } from 'next-intl'
 import {
   cacheData,
@@ -34,7 +38,7 @@ interface Service { id: string; name: string; price: number; duration_min: numbe
 interface Employee { id: string; name: string }
 interface Client { id: string; name: string; phone: string | null }
 interface CartItem { service: Service; qty: number }
-type PaymentMethod = 'cash' | 'card' | 'transfer'
+type PaymentMethod = 'cash' | 'card' | 'pix' | 'subscription' | 'transfer'
 
 interface BookingContext {
   bookingId: string
@@ -51,9 +55,11 @@ interface POSTerminalProps {
   employees: Employee[]
   clients: Client[]
   bookingContext?: BookingContext
+  pix?: PixConfig | null
+  loyalty?: { enabled: boolean; visits: number; reward: string }
 }
 
-export function POSTerminal({ businessId, currency, services: initialServices, employees: initialEmployees, clients: initialClients, bookingContext }: POSTerminalProps) {
+export function POSTerminal({ businessId, currency, services: initialServices, employees: initialEmployees, clients: initialClients, bookingContext, pix = null, loyalty = { enabled: false, visits: 10, reward: '' } }: POSTerminalProps) {
   const supabase = createClient()
   const router = useRouter()
   const t = useTranslations('pos')
@@ -72,6 +78,12 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
   // bookingId to update appointment status after checkout
   const [activeBookingId] = useState(bookingContext?.bookingId ?? '')
   const [showBookingBanner, setShowBookingBanner] = useState(!!bookingContext)
+
+  // Clube de assinatura / fidelidade of the selected client (fork Duollab)
+  const [subStatus, setSubStatus] = useState<SubscriptionStatus | null>(null)
+  const [loyaltyStatus, setLoyaltyStatus] = useState<LoyaltyStatus | null>(null)
+  const [rewardApplied, setRewardApplied] = useState(false)
+  const [perksTick, setPerksTick] = useState(0)
 
   // Walk-in → save as client
   const [showSaveModal, setShowSaveModal] = useState(false)
@@ -146,6 +158,26 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
     }
   }, [])
 
+  // ─── Selected client: subscription balance and loyalty stamps ────────────
+  useEffect(() => {
+    let alive = true
+    if (!selectedClient || !isOnline) {
+      Promise.resolve().then(() => { if (alive) { setSubStatus(null); setLoyaltyStatus(null); setRewardApplied(false) } })
+      return () => { alive = false }
+    }
+    Promise.all([
+      getSubscriptionStatus(supabase, selectedClient),
+      getLoyaltyStatus(supabase, selectedClient, loyalty),
+    ]).then(([sub, loy]) => {
+      if (!alive) return
+      setSubStatus(sub)
+      setLoyaltyStatus(loy)
+      setRewardApplied(false)
+    }).catch(() => {})
+    return () => { alive = false }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedClient, isOnline, perksTick])
+
   // ─── When going offline: load data from IndexedDB if props are empty ───
   useEffect(() => {
     if (!isOnline && activeServices.length === 0) {
@@ -207,7 +239,13 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
   }
 
   const subtotal = cart.reduce((sum, i) => sum + i.service.price * i.qty, 0)
-  const total = Math.max(0, subtotal - discount)
+  const canUseSubscription = isOnline && subscriptionCovers(subStatus, cart.map((i) => ({ serviceId: i.service.id, qty: i.qty })))
+  const method: PaymentMethod = paymentMethod === 'subscription' && !canUseSubscription ? 'cash' : paymentMethod
+  const total = method === 'subscription' ? 0 : Math.max(0, subtotal - discount)
+  const rewardValue = cart.length ? Math.max(...cart.map((i) => i.service.price)) : 0
+  function toggleReward() {
+    if (rewardApplied) { setDiscount(0); setRewardApplied(false) } else { setDiscount(Math.min(rewardValue, subtotal)); setRewardApplied(true) }
+  }
   const otherCategory = t('categoryOther')
   const categories = Array.from(new Set(activeServices.map((s) => s.category || otherCategory)))
 
@@ -230,7 +268,7 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
           client_id: selectedClient || null,
           employee_id: selectedEmployee || null,
           amount: total,
-          payment_method: paymentMethod,
+          payment_method: method,
           items,
         })
         setReceiptNumber(queued.local_receipt)
@@ -245,14 +283,22 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
             client_id: selectedClient || null,
             employee_id: selectedEmployee || null,
             amount: total,
-            payment_method: paymentMethod,
+            payment_method: method,
             status: 'completed',
             items,
+            // subscription use or loyalty reward: the sale is discounted but the barber earns on the service price
+            commission_base: method === 'subscription' || rewardApplied ? subtotal : null,
+            subscription_id: method === 'subscription' ? subStatus?.id ?? null : null,
           })
           .select('receipt_number, id')
           .single()
 
         if (error) throw error
+        if (rewardApplied && selectedClient && loyaltyStatus) {
+          await supabase.from('loyalty_redemptions').insert({
+            business_id: businessId, client_id: selectedClient, transaction_id: data.id, reward: loyaltyStatus.reward,
+          })
+        }
         setReceiptNumber(data.receipt_number ?? '')
         router.refresh()
 
@@ -278,6 +324,9 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
       setSuccess(true)
       setCart([])
       setDiscount(0)
+      setRewardApplied(false)
+      setPaymentMethod('cash')
+      setPerksTick((n) => n + 1)
       setSelectedClient('')
       setShowBookingBanner(false)
     } catch (err) {
@@ -517,6 +566,33 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
               </select>
             </div>
 
+            {subStatus && (
+              <div className={`rounded-lg border px-3 py-2 text-xs ${subStatus.status === 'active' ? 'border-violet-200 bg-violet-50 text-violet-900' : 'border-red-200 bg-red-50 text-red-800'}`}>
+                <div className="flex items-center gap-1.5 font-semibold"><Crown className="h-3.5 w-3.5" />{subStatus.planName}</div>
+                <div className="mt-0.5">
+                  {subStatus.status === 'overdue'
+                    ? t('perks.overdue')
+                    : subStatus.remaining === null
+                      ? t('perks.unlimited')
+                      : t('perks.remaining', { remaining: subStatus.remaining, limit: subStatus.limit ?? 0 })}
+                </div>
+              </div>
+            )}
+
+            {loyaltyStatus && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 font-semibold"><Gift className="h-3.5 w-3.5" />{t('perks.loyalty', { stamps: loyaltyStatus.stamps, goal: loyaltyStatus.goal })}</span>
+                  {loyaltyStatus.ready && cart.length > 0 && method !== 'subscription' && (
+                    <button type="button" onClick={toggleReward} className="rounded-md bg-amber-500 px-2 py-0.5 font-semibold text-white hover:bg-amber-600">
+                      {rewardApplied ? t('perks.removeReward') : t('perks.applyReward')}
+                    </button>
+                  )}
+                </div>
+                {loyaltyStatus.ready && <div className="mt-0.5">{t('perks.rewardReady', { reward: loyaltyStatus.reward })}</div>}
+              </div>
+            )}
+
             {activeEmployees.length > 0 && (
               <div>
                 <label className="text-xs font-medium text-gray-500 uppercase">{t('employeeLabel')}</label>
@@ -561,7 +637,7 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
               ))
             )}
 
-            {cart.length > 0 && (
+            {cart.length > 0 && method !== 'subscription' && (
               <div>
                 <label className="text-xs font-medium text-gray-500 uppercase">{t('discountLabel')}</label>
                 <input
@@ -578,19 +654,24 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
           </div>
 
           <div className="p-4 border-t border-gray-100 space-y-3">
-            <div className="grid grid-cols-3 gap-1">
-              {(['cash', 'card', 'transfer'] as PaymentMethod[]).map((m) => (
+            <div className={`grid gap-1 ${canUseSubscription ? 'grid-cols-4' : 'grid-cols-3'}`}>
+              {(['cash', 'card', 'pix', ...(canUseSubscription ? ['subscription'] : [])] as PaymentMethod[]).map((m) => (
                 <button
                   key={m}
                   onClick={() => setPaymentMethod(m)}
-                  className={`py-2 rounded-lg text-xs font-medium capitalize transition-colors ${
-                    paymentMethod === m ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  className={`py-2 rounded-lg text-xs font-medium transition-colors ${
+                    method === m ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
                   {t(`paymentMethods.${m}`)}
                 </button>
               ))}
             </div>
+            {method === 'pix' && cart.length > 0 && total > 0 && (
+              pix
+                ? <PixBox pix={pix} amount={total} compact />
+                : <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('perks.noPixKey')} <a href="/settings" className="font-semibold underline">{t('perks.setupPix')}</a></p>
+            )}
             <div className="flex items-center justify-between">
               <span className="text-sm text-gray-500">{t('totalLabel')}</span>
               <span className="text-xl font-bold text-gray-900">{formatCurrency(total, currency)}</span>
@@ -603,7 +684,7 @@ export function POSTerminal({ businessId, currency, services: initialServices, e
               {loading
                 ? t('processing')
                 : isOnline
-                  ? t('chargeButton')
+                  ? method === 'pix' ? t('confirmPix') : method === 'subscription' ? t('useSubscription') : t('chargeButton')
                   : t('saveOffline', { amount: formatCurrency(total, currency) })}
             </Button>
           </div>

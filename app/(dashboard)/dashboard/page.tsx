@@ -10,6 +10,8 @@ import { OnboardingChecklist } from '@/components/onboarding-checklist'
 import { getAuthUser } from '@/lib/auth-user'
 import { getBusinessForOwner } from '@/lib/business'
 
+const PM_KEYS: Record<string, string> = { cash: 'pmCash', card: 'pmCard', transfer: 'pmTransfer', online: 'pmOnline', pix: 'pmPix', subscription: 'pmSubscription' }
+
 const STATUS_STRIPE: Record<string, string> = {
   pending:   '#94a3b8',
   confirmed: '#16a34a',
@@ -262,8 +264,8 @@ export default async function DashboardPage() {
                         <div className="text-sm font-medium text-gray-900">
                           {(tx.clients as { name: string } | null)?.name ?? t('recentSales.walkIn')}
                         </div>
-                        <div className="text-xs text-gray-500 capitalize">
-                          {tx.payment_method} · {formatInBusinessTimezone(tx.created_at, business.timezone)}
+                        <div className="text-xs text-gray-500">
+                          {PM_KEYS[tx.payment_method] ? t(`recentSales.${PM_KEYS[tx.payment_method]}`) : tx.payment_method} · {formatInBusinessTimezone(tx.created_at, business.timezone)}
                         </div>
                       </div>
                       <span className="text-sm font-semibold text-gray-900">

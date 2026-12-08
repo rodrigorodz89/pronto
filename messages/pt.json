@@ -187,11 +187,13 @@
       "viewAll": "Transações →",
       "empty": "Nenhuma venda ainda.",
       "makeFirst": "Registrar primeira venda",
-      "walkIn": "Sem agendamento",
+      "walkIn": "Cliente avulso",
       "pmCash": "Dinheiro",
       "pmCard": "Cartão",
       "pmTransfer": "Transferência",
-      "pmOnline": "Online"
+      "pmOnline": "Online",
+      "pmPix": "Pix",
+      "pmSubscription": "Assinatura"
     },
     "appointmentStatus": {
       "pending": "pendente",
@@ -208,7 +210,7 @@
     "categoryOther": "Outro",
     "cart": "Carrinho",
     "clientLabel": "Cliente",
-    "walkIn": "Sem agendamento",
+    "walkIn": "Cliente avulso",
     "employeeLabel": "Funcionário",
     "anyEmployee": "Qualquer um",
     "emptyCart": "Toque em um serviço para adicionar",
@@ -222,9 +224,11 @@
     "itemNotFound": "Produto não encontrado",
     "discountLabel": "Desconto",
     "paymentMethods": {
-      "cash": "dinheiro",
-      "card": "cartão",
-      "transfer": "transferência"
+      "cash": "Dinheiro",
+      "card": "Cartão",
+      "transfer": "Transferência",
+      "pix": "Pix",
+      "subscription": "Assinatura"
     },
     "totalLabel": "Total",
     "processing": "Processando…",
@@ -262,6 +266,19 @@
       "notes": "Observações",
       "skip": "Agora não",
       "save": "Salvar cliente"
+    },
+    "confirmPix": "Confirmar Pix recebido",
+    "useSubscription": "Usar a assinatura",
+    "perks": {
+      "overdue": "Mensalidade em atraso: a assinatura não vale até o pagamento.",
+      "unlimited": "Uso ilimitado neste mês",
+      "remaining": "{remaining} de {limit} usos disponíveis neste mês",
+      "loyalty": "Fidelidade: {stamps} de {goal}",
+      "applyReward": "Usar prêmio",
+      "removeReward": "Tirar prêmio",
+      "rewardReady": "Prêmio liberado: {reward}",
+      "noPixKey": "Cadastre a chave Pix da barbearia para gerar o QR Code.",
+      "setupPix": "Configurar"
     }
   },
   "crm": {
@@ -439,7 +456,7 @@
       "cancelled": "cancelado",
       "no_show": "não compareceu"
     },
-    "walkIn": "Sem agendamento",
+    "walkIn": "Cliente avulso",
     "form": {
       "heading": "Novo agendamento",
       "serviceLabel": "Serviço *",
@@ -597,7 +614,23 @@
       "coverErrorRemove": "Falha ao remover a foto de capa.",
       "coverRemove": "Remover capa",
       "coverRemoving": "Removendo…",
-      "currencyOther": "Outra (digitar)"
+      "currencyOther": "Outra (digitar)",
+      "pix": {
+        "title": "Pix",
+        "hint": "A chave da própria barbearia. O caixa gera o QR Code com o valor da venda e o dinheiro cai direto na sua conta, sem intermediário.",
+        "key": "Chave Pix",
+        "keyPlaceholder": "CPF, CNPJ, celular, e-mail ou chave aleatória",
+        "invalid": "Chave não reconhecida",
+        "name": "Nome do recebedor",
+        "city": "Cidade",
+        "type": {
+          "cpf": "CPF",
+          "cnpj": "CNPJ",
+          "phone": "Celular",
+          "email": "E-mail",
+          "evp": "Chave aleatória"
+        }
+      }
     },
     "services": {
       "empty": "Nenhum serviço ainda",
@@ -631,7 +664,8 @@
         "name": "Nome",
         "role": "Função",
         "contact": "E-mail",
-        "phone": "Telefone"
+        "phone": "Telefone",
+        "commission": "Comissão"
       },
       "addHeading": "Adicionar funcionário",
       "editHeading": "Editar funcionário",
@@ -639,7 +673,8 @@
         "name": "Nome completo",
         "role": "Função",
         "email": "E-mail",
-        "phone": "Telefone"
+        "phone": "Telefone",
+        "commission": "Comissão (%)"
       },
       "addButton": "Adicionar funcionário",
       "updateButton": "Atualizar",
@@ -702,7 +737,8 @@
         "thankYou": "Agradecimento — após a visita",
         "reactivation": "Reativação — 30 dias sem visita",
         "birthday": "Mensagem de aniversário",
-        "lowStock": "Alerta de estoque baixo (e-mail)"
+        "lowStock": "Alerta de estoque baixo (e-mail)",
+        "clubCharge": "Mensalidade do clube — no vencimento, com Pix (WhatsApp)"
       },
       "waTemplates": {
         "heading": "Templates do WhatsApp",
@@ -801,7 +837,9 @@
     "signOut": "Sair",
     "shareFeedback": "Compartilhar opinião",
     "openMenu": "Abrir menu",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "club": "Clube e fidelidade",
+    "reports": "Relatórios"
   },
   "publicBooking": {
     "bookAnAppointment": "Agendar um horário",
@@ -1019,6 +1057,16 @@
       "paid": "pago",
       "cancelled": "cancelado",
       "no_show": "não compareceu"
+    },
+    "perks": {
+      "club": "Clube de assinatura",
+      "overdue": "Mensalidade em atraso",
+      "unlimited": "{used} usos neste mês (ilimitado)",
+      "usage": "{used} de {limit} usos neste mês",
+      "nextCharge": "vence em {date}",
+      "loyalty": "Fidelidade: {stamps} de {goal}",
+      "reward": "Prêmio: {reward}",
+      "ready": "Prêmio liberado: {reward}"
     }
   },
   "transactions": {
@@ -1039,7 +1087,9 @@
       "card": "Cartão",
       "cash": "Dinheiro",
       "transfer": "Transferência",
-      "online": "Online"
+      "online": "Online",
+      "pix": "Pix",
+      "subscription": "Assinatura"
     },
     "table": {
       "receipt": "Recibo",
@@ -1050,7 +1100,7 @@
       "amount": "Valor",
       "date": "Data"
     },
-    "walkIn": "Sem agendamento",
+    "walkIn": "Cliente avulso",
     "unassigned": "—",
     "empty": "Nenhuma venda ainda",
     "total": "Total do período:",
@@ -1265,5 +1315,147 @@
     "dbError": "Não foi possível salvar. Tente de novo.",
     "serverError": "Erro no servidor. Tente de novo.",
     "invalidLocale": "Idioma inválido."
+  },
+  "pix": {
+    "invalidKey": "Chave Pix inválida. Confira em Configurações.",
+    "qrAlt": "QR Code do Pix",
+    "receiver": "Recebedor: {name}",
+    "copy": "Copiar Pix copia e cola",
+    "copied": "Copiado!"
+  },
+  "club": {
+    "title": "Clube e fidelidade",
+    "noPix": "Cadastre a chave Pix da barbearia para cobrar as mensalidades pelo WhatsApp.",
+    "setupPix": "Configurar",
+    "summary": {
+      "subscribers": "Assinantes",
+      "monthly": "Receita mensal do clube",
+      "overdue": "Mensalidades vencidas"
+    },
+    "subs": {
+      "title": "Assinantes",
+      "empty": "Nenhum assinante ainda.",
+      "client": "Cliente",
+      "plan": "Plano",
+      "usage": "Usos no mês",
+      "usedUnlimited": "{used} (ilimitado)",
+      "nextCharge": "Vencimento",
+      "late": "vencida",
+      "chargeSentAt": "Cobrança enviada em {date}",
+      "cash": "Dinheiro",
+      "card": "Cartão",
+      "registerPayment": "Recebi",
+      "sendCharge": "Cobrar no WhatsApp",
+      "cancel": "Cancelar",
+      "cancelConfirm": "Cancelar a assinatura de {client}?",
+      "paid": "Pagamento registrado. Novo mês liberado.",
+      "error": "Não foi possível salvar. Tente de novo.",
+      "alreadySubscribed": "Este cliente já tem uma assinatura.",
+      "feeItem": "Mensalidade do clube: {plan}",
+      "addTitle": "Novo assinante",
+      "needPlan": "Crie um plano abaixo para cadastrar assinantes.",
+      "pickClient": "Escolha o cliente",
+      "pickPlan": "Escolha o plano",
+      "start": "Início",
+      "addButton": "Adicionar assinante"
+    },
+    "charge": {
+      "sent": "Cobrança enviada pelo WhatsApp.",
+      "no_pix_key": "Cadastre a chave Pix em Configurações.",
+      "no_phone": "Cliente sem telefone cadastrado.",
+      "not_connected": "O WhatsApp da barbearia não está conectado.",
+      "error": "Não foi possível enviar a cobrança."
+    },
+    "plans": {
+      "title": "Planos",
+      "empty": "Nenhum plano ainda. Crie o primeiro abaixo.",
+      "perMonth": "por mês",
+      "unlimited": "Uso ilimitado",
+      "uses": "{n, plural, one {# uso por mês} other {# usos por mês}}",
+      "allServices": "todos os serviços",
+      "activate": "Reativar",
+      "deactivate": "Desativar",
+      "addTitle": "Novo plano",
+      "editTitle": "Editar plano",
+      "name": "Nome",
+      "namePlaceholder": "Ex.: Clube Corte + Barba",
+      "price": "Mensalidade",
+      "usesLabel": "Usos por mês",
+      "usesPlaceholder": "Vazio = ilimitado",
+      "services": "Serviços incluídos",
+      "servicesHint": "Sem marcar nenhum, o plano vale para todos os serviços.",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Opcional",
+      "cancel": "Cancelar",
+      "save": "Salvar plano",
+      "add": "Criar plano"
+    },
+    "loyalty": {
+      "title": "Programa de fidelidade",
+      "hint": "Cada venda paga de um cliente cadastrado vale um selo. Ao completar a cartela, o caixa oferece o prêmio.",
+      "enabled": "Ativar a fidelidade",
+      "visits": "Selos para ganhar",
+      "reward": "Prêmio",
+      "defaultReward": "Um corte grátis",
+      "example": "A cada {visits} visitas pagas, o cliente ganha: {reward}.",
+      "save": "Salvar",
+      "saved": "Salvo"
+    }
+  },
+  "reports": {
+    "title": "Relatórios",
+    "periods": {
+      "7d": "7 dias",
+      "30d": "30 dias",
+      "month": "Este mês",
+      "lastMonth": "Mês passado",
+      "3m": "90 dias"
+    },
+    "from": "De",
+    "to": "Até",
+    "apply": "Aplicar",
+    "empty": "Nenhuma venda neste período.",
+    "noEmployee": "Sem barbeiro",
+    "kpi": {
+      "revenue": "Receita",
+      "sales": "Vendas",
+      "avgTicket": "Ticket médio",
+      "commission": "Comissões",
+      "net": "Fica na casa",
+      "club": "Mensalidades do clube",
+      "clubUses": "{n, plural, one {# uso da assinatura} other {# usos da assinatura}}"
+    },
+    "byDay": {
+      "title": "Receita por dia",
+      "best": "Melhor dia: {value}"
+    },
+    "commission": {
+      "title": "Comissão por barbeiro",
+      "hint": "Calculada na hora de cada venda, com o percentual que o barbeiro tinha naquele dia. No uso da assinatura, a base é o preço do serviço.",
+      "barber": "Barbeiro",
+      "sales": "Vendas",
+      "base": "Produção",
+      "pct": "% atual",
+      "amount": "Comissão",
+      "house": "Casa",
+      "total": "Total"
+    },
+    "services": {
+      "title": "Serviços mais vendidos",
+      "name": "Serviço",
+      "qty": "Qtd.",
+      "revenue": "Receita"
+    },
+    "methods": {
+      "title": "Formas de pagamento",
+      "count": "{n, plural, one {# venda} other {# vendas}}"
+    },
+    "clients": {
+      "title": "Melhores clientes",
+      "empty": "Nenhuma venda com cliente cadastrado.",
+      "name": "Cliente",
+      "visits": "Visitas",
+      "total": "Total"
+    }
   }
 }

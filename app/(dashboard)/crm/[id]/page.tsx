@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { getAuthUser } from '@/lib/auth-user'
 import { getBusinessForOwner } from '@/lib/business'
+import { getLoyaltyStatus, getSubscriptionStatus } from '@/lib/perks'
 
 export default async function ClientDetailPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
@@ -34,6 +35,11 @@ export default async function ClientDetailPage(props: { params: Promise<{ id: st
     .order('starts_at', { ascending: false })
     .limit(20)
 
+  const [subscription, loyalty] = await Promise.all([
+    getSubscriptionStatus(supabase, client.id),
+    getLoyaltyStatus(supabase, client.id, { enabled: business.loyalty_enabled, visits: business.loyalty_visits, reward: business.loyalty_reward }),
+  ])
+
   return (
     <>
       <Header
@@ -50,6 +56,8 @@ export default async function ClientDetailPage(props: { params: Promise<{ id: st
         currency={business.currency}
         timezone={business.timezone}
         businessId={business.id}
+        subscription={subscription}
+        loyalty={loyalty}
       />
     </>
   )

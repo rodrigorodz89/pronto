@@ -237,3 +237,21 @@ export function waOwnerNewBooking(lang: WaLang, a: Omit<Appt, 'businessName' | '
 export function waTest(lang: WaLang, businessName: string): string {
   return S[lang].test(businessName)
 }
+
+// ─── Clube de assinatura: monthly charge with Pix "copia e cola" ─────────────
+const CHARGE: Record<WaLang, { title: string; body: (plan: string, amount: string) => string; pay: string; thanks: (biz: string) => string }> = {
+  pt: { title: '💈 *Mensalidade do clube*', body: (p, a) => `Sua mensalidade do plano *${p}* (${a}) está disponível.`, pay: 'Pague pelo Pix copia e cola abaixo:', thanks: (b) => `Obrigado! — ${b}` },
+  en: { title: '💈 *Club membership*', body: (p, a) => `Your *${p}* membership (${a}) is due.`, pay: 'Pay with the Pix code below:', thanks: (b) => `Thank you! — ${b}` },
+  es: { title: '💈 *Cuota del club*', body: (p, a) => `Tu cuota del plan *${p}* (${a}) está disponible.`, pay: 'Paga con el código Pix de abajo:', thanks: (b) => `¡Gracias! — ${b}` },
+  it: { title: '💈 *Quota del club*', body: (p, a) => `La quota del piano *${p}* (${a}) è disponibile.`, pay: 'Paga con il codice Pix qui sotto:', thanks: (b) => `Grazie! — ${b}` },
+}
+
+/** Two messages: the text, then the Pix code alone (easy to copy on the phone). */
+export function waSubscriptionCharge(lang: WaLang, o: { clientName: string; planName: string; amount: string; businessName: string; pixCode: string }): [string, string] {
+  const s = S[lang], c = CHARGE[lang]
+  return [join([c.title, '', s.hi(o.clientName), c.body(o.planName, o.amount), '', c.pay]) , o.pixCode]
+}
+
+export function waSubscriptionThanks(lang: WaLang, businessName: string): string {
+  return CHARGE[lang].thanks(businessName)
+}

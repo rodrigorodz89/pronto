@@ -8,7 +8,8 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Pencil, Trash2, CalendarDays, DollarSign, Clock, UserCheck } from 'lucide-react'
+import { Pencil, Trash2, CalendarDays, DollarSign, Clock, UserCheck, Crown, Gift } from 'lucide-react'
+import type { LoyaltyStatus, SubscriptionStatus } from '@/lib/perks'
 import { DatePicker } from '@/components/ui/date-picker'
 
 interface Appointment {
@@ -44,6 +45,8 @@ interface Props {
   currency: string
   timezone: string
   businessId: string
+  subscription?: SubscriptionStatus | null
+  loyalty?: LoyaltyStatus | null
 }
 
 const statusColors: Record<string, string> = {
@@ -70,7 +73,7 @@ function validateBirthday(birthday: string, invalidMsg: string): string | null {
   return null
 }
 
-export function ClientDetailView({ client: initial, appointments, currency, timezone, businessId }: Props) {
+export function ClientDetailView({ client: initial, appointments, currency, timezone, businessId, subscription, loyalty }: Props) {
   const supabase = createClient()
   const router = useRouter()
   const t = useTranslations('clientDetail')
@@ -144,6 +147,41 @@ export function ClientDetailView({ client: initial, appointments, currency, time
           </Card>
         ))}
       </div>
+
+      {/* Clube e fidelidade (fork Duollab) */}
+      {(subscription || loyalty) && (
+        <div className="grid sm:grid-cols-2 gap-4">
+          {subscription && (
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-gray-900"><Crown className="w-4 h-4 text-violet-500" />{t('perks.club')}</div>
+                <div className="mt-1 text-sm text-gray-700">{subscription.planName}</div>
+                <div className={`text-xs ${subscription.status === 'overdue' ? 'text-red-600' : 'text-gray-500'}`}>
+                  {subscription.status === 'overdue'
+                    ? t('perks.overdue')
+                    : subscription.limit === null
+                      ? t('perks.unlimited', { used: subscription.used })
+                      : t('perks.usage', { used: subscription.used, limit: subscription.limit })}
+                  {' · '}{t('perks.nextCharge', { date: new Date(subscription.nextChargeDate + 'T12:00:00').toLocaleDateString('pt-BR') })}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+          {loyalty && (
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-gray-900"><Gift className="w-4 h-4 text-amber-500" />{t('perks.loyalty', { stamps: loyalty.stamps, goal: loyalty.goal })}</div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {Array.from({ length: loyalty.goal }, (_, i) => (
+                    <span key={i} className={`h-5 w-5 rounded-full border ${i < loyalty.stamps ? 'border-amber-500 bg-amber-500' : 'border-gray-300'}`} />
+                  ))}
+                </div>
+                <div className="mt-2 text-xs text-gray-500">{loyalty.ready ? t('perks.ready', { reward: loyalty.reward }) : t('perks.reward', { reward: loyalty.reward })}</div>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      )}
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Client info card */}
