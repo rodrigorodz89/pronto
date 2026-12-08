@@ -121,8 +121,8 @@ export default async function LandingPage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-[#161514] via-[#1C1B19] to-[#262523] text-[#F4F1EC]">
         <div className="landing-pattern absolute inset-0" />
         <div className="landing-glow absolute inset-0" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-          <div>
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#F4F1EC]/15 bg-[#F4F1EC]/5 px-3 py-1.5 text-xs font-semibold text-[#F4F1EC]/85">
               <PoleIcon className="scale-75" /> Feito para barbearias
             </span>
@@ -137,7 +137,7 @@ export default async function LandingPage() {
               <Link href="/register" className={btnRedOnDark}>Criar conta grátis <ArrowRight className="h-4 w-4" /></Link>
               <a href="#como-funciona" className={btnGhost}>Ver como funciona</a>
             </div>
-            <ul className="mt-8 grid gap-2 text-sm text-white/90 sm:grid-cols-2">
+            <ul className="mt-8 grid grid-cols-1 gap-2 text-sm text-white/90 sm:grid-cols-2">
               {['Agendamento online 24h pelo link', 'Confirmação e lembretes no WhatsApp', 'Caixa com Pix, cartão e dinheiro', 'Comissão, clube, fidelidade e relatórios'].map((i) => (
                 <li key={i} className="flex items-center gap-2"><span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#6B7A45] text-[10px] font-bold text-[#F4F1EC]">✓</span>{i}</li>
               ))}
@@ -152,7 +152,7 @@ export default async function LandingPage() {
       {/* ── Pains ───────────────────────────────────────────── */}
       <section className="px-5 py-20">
         <SectionTitle kicker="Se você tem barbearia, já passou por isso" title="A bagunça da agenda custa dinheiro todo dia" />
-        <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PAINS.map(([q, a], i) => (
             <div key={q} className={`${cardCls} p-5`}>
               {[CalendarX2, MessagesSquare, NotebookPen, CircleDollarSign].map((I, j) => j === i && <I key={j} className="mb-4 h-7 w-7 text-[#9A4129]" />)}
@@ -165,7 +165,7 @@ export default async function LandingPage() {
 
       {/* ── The turn ───────────────────────────────────────── */}
       <section className="border-y border-[#161514]/15 bg-[#D3CFC8] px-5 py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#9A4129]">A virada</p>
             <h2 className="font-display text-4xl font-bold leading-tight md:text-5xl">
@@ -209,7 +209,7 @@ export default async function LandingPage() {
       {/* ── Ecosystem ──────────────────────────────────────── */}
       <section id="funcionalidades" className="scroll-mt-20 border-t border-[#161514]/15 bg-[#D3CFC8] px-5 py-20">
         <SectionTitle kicker="Tudo conectado" title="A barbearia inteira num só sistema" sub="Agenda, WhatsApp, caixa, clientes e estoque conversando entre si. Mais controle, menos retrabalho." />
-        <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ECOSYSTEM.map(({ icon: I, title, body }, i) => (
             <div key={title} className={`${cardCls} p-6`}>
               <div className="flex items-center justify-between">
@@ -237,7 +237,7 @@ export default async function LandingPage() {
       {/* ── Scenes ─────────────────────────────────────────── */}
       <section className="px-5 py-20">
         <SectionTitle kicker="Resultado na prática" title="Cada recurso existe por um motivo" sub="Encher a agenda, reduzir as faltas e colocar o caixa sob controle." />
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SCENES.map(({ icon: I, tag, title, body }, i) => (
             <div key={title} className={`${cardCls} p-6`}>
               <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white ${i % 2 ? 'bg-[#B4543A]' : 'bg-[#56633A]'}`}><I className="h-3.5 w-3.5" />{tag}</span>
@@ -251,7 +251,7 @@ export default async function LandingPage() {
       {/* ── Inside the app ─────────────────────────────────── */}
       <section className="bg-[#262523] px-5 py-20">
         <SectionTitle dark kicker="Por dentro do sistema" title="Do agendamento ao caixa, tudo num lugar só" />
-        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           <div className={darkCard}>
             <p className="text-xs font-bold uppercase tracking-wider text-[#E9B872]">Relatórios</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
@@ -283,7 +283,7 @@ export default async function LandingPage() {
           </div>
           <div className={darkCard}>
             <p className="text-xs font-bold uppercase tracking-wider text-[#E9B872]">Fidelidade e clube</p>
-            <div className="mt-4 flex gap-1.5">
+            <div className="mt-4 flex flex-wrap gap-1.5">
               {Array.from({ length: 10 }).map((_, i) => (
                 <span key={i} className={`flex h-6 w-6 items-center justify-center rounded-full border ${i < 7 ? 'border-[#E9B872] bg-[#E9B872] text-[#161514]' : 'border-[#F4F1EC]/25'}`}>{i < 7 ? <Star className="h-3 w-3" /> : i === 9 ? <Gift className="h-3 w-3 text-white" /> : null}</span>
               ))}

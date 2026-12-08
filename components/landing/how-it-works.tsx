@@ -106,7 +106,7 @@ export function HowItWorks() {
   }, [auto])
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-2">
+    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
       <Phone step={step} />
       <div className="space-y-3">
         {STEPS.map((s, i) => (

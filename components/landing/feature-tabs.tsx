@@ -65,7 +65,7 @@ export function FeatureTabs() {
           </button>
         ))}
       </div>
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#E9B872]">
             <span className="h-2 w-2 rounded-full bg-[#B4543A]" /> {t.tag}

@@ -18,7 +18,8 @@ export function SignupCard({ host }: { host: string }) {
   const [name, setName] = useState('')
   const slug = toSlug(name) || 'suabarbearia'
   return (
-    <div className="relative">
+    // min-w-0 + a link that wraps: a long host must never widen the page on a phone
+    <div className="relative min-w-0">
       <div className="absolute -top-3 left-6 rounded-md border border-[#E9B872]/40 bg-[#161514] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#E9B872]">
         Comece por aqui
       </div>
@@ -36,16 +37,16 @@ export function SignupCard({ host }: { host: string }) {
         />
         <div className="mt-3 rounded-md border border-dashed border-[#161514]/25 bg-white/60 px-4 py-3 text-xs">
           <span className="text-[#161514]/55">Seu link de agendamento:</span>
-          <div className="mt-0.5 truncate font-mono text-[13px] font-semibold text-[#56633A]">
+          <div className="mt-0.5 break-all font-mono text-[13px] font-semibold text-[#56633A]">
             {host}/book/<span className="text-[#9A4129]">{slug}</span>
           </div>
         </div>
         <Link href="/register" className={`${btnRed} mt-4 w-full py-3.5 text-base`}>
           Começar grátis <ArrowRight className="h-4 w-4" />
         </Link>
-        <div className="mt-3 flex justify-center gap-4 text-xs text-[#161514]/70">
-          <span>✓ Conta criada na hora</span>
-          <span>✓ Sem cartão de crédito</span>
+        <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-[#161514]/70">
+          <span className="whitespace-nowrap">✓ Conta criada na hora</span>
+          <span className="whitespace-nowrap">✓ Sem cartão de crédito</span>
         </div>
         <p className="mt-4 text-center text-xs text-[#161514]/60">
           Já tem conta? <Link href="/login" className="font-semibold text-[#161514] underline">Entrar</Link>

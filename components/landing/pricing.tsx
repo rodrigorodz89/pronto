@@ -52,7 +52,7 @@ export function Pricing() {
         <span className="rounded-full bg-[#B4543A] px-2.5 py-1 text-xs font-bold text-white">-20% no anual</span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {PLANS.map((p) => {
           const monthly = annual ? p.price * 0.8 : p.price
           return (
